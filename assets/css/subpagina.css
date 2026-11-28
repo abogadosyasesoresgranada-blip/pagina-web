@@ -82,6 +82,10 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .contenido h3 { font-size: 1.15rem; color: var(--navy-mid); margin: 1.8rem 0 0.5rem; }
 .contenido ul, .contenido ol { padding-left: 22px; }
 .contenido li { margin-bottom: 8px; }
+/* Viñetas en las listas del texto: default.css quita el marcador a todas las listas.
+   Solo listas sin clase (no afecta a .pasos, el índice, el menú ni las migas). */
+.contenido ul:not([class]) > li { list-style: disc outside; }
+.contenido ul:not([class]) > li::marker { color: #806018; }
 .contenido strong { color: var(--navy); }
 .entradilla { font-size: 1.08rem; color: var(--text-body); border-left: 3px solid var(--gold); padding-left: 18px; }
 

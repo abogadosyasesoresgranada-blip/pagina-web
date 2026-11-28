@@ -155,8 +155,10 @@ for my $f (glob "$ROOT/*.html") {
   $t = pie($t);
   $t =~ s{\n?<!-- blog:inicio -->.*?<!-- blog:fin -->}{}s;
   if (my $arts = $por_land{$base}) {
-    my $li = join '', map { qq{<li style="margin-bottom:8px"><a class="enlace-tema" href="/blog/$_.html">$meta{$_}{ancla}</a></li>} } @$arts;
-    my $blk = qq{\n<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh" id="articulos-blog" style="padding:8px 0 48px"><div class="container-rh"><h2 id="articulos-blog-titulo" style="text-align:center">Artículos del blog sobre este tema</h2><ul style="max-width:760px;margin:18px auto 0;padding-left:1.2rem;line-height:1.6">$li</ul><p style="text-align:center;margin-top:14px"><a class="enlace-tema" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin -->};
+    # Tarjetas: materia, título (ancla o H1), resumen (meta description) y llamada a leer. Estilos: .blog-rel en assets/css/style.css
+    my $li = join '', map { my $m = $meta{$_};
+      qq{<li class="blog-rel-card"><a class="blog-rel-link" href="/blog/$_.html"><span class="blog-rel-tag">$m->{sec}</span><span class="blog-rel-title">$m->{ancla}</span><span class="blog-rel-desc">$m->{desc}</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li>} } @$arts;
+    my $blk = qq{\n<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid">$li</ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin -->};
     $t =~ s{(id="servicios-relacionados".*?</section>)}{$1$blk}s or push @avisos, "$base: sin sección servicios-relacionados, no se ha añadido el bloque del blog";
   }
   print "$base (actualizado)\n" if $t ne $o and escribir($f, $t);

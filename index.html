@@ -925,9 +925,38 @@ details[open] .faq-chevron { transform: rotate(180deg); background: var(--gold);
 .faq-body strong { color: var(--navy); }
 .faq-body em { color: #806018; font-style: normal; font-weight: 600; }
 
-/* ── NOTICIAS TIRANT ─────────────────────────────────────── */
-.noticias-section { background: var(--cream); padding: 64px 0; border-top: 1px solid var(--gray-200); }
-.noticias-titulo { font-size: clamp(1.4rem, 3vw, 1.9rem); text-align: center; margin-bottom: 36px; }
+/* ── BLOG EN LA HOME ─────────────────────────────────────── */
+.blog-home { background: var(--cream); padding: 64px 0; border-top: 1px solid var(--gray-200); }
+.blog-home-titulo { font-size: clamp(1.4rem, 3vw, 1.9rem); text-align: center; margin-bottom: 8px; }
+.blog-home-sub { text-align: center; font-family: var(--font-ui); color: var(--text-muted); margin: 0 auto 32px; max-width: 620px; }
+.blog-home-carrusel { position: relative; }
+.blog-home-grid { list-style: none; margin: 0; padding: 6px 2px 14px; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.blog-home-grid::-webkit-scrollbar { display: none; }
+.blog-home-card { margin: 0; padding: 0; flex: 0 0 calc((100% - 44px) / 3); scroll-snap-align: start; }
+@media (max-width: 991px) { .blog-home-card { flex-basis: calc((100% - 22px) / 2); } }
+@media (max-width: 575px) { .blog-home-card { flex-basis: 86%; } }
+.blog-home-flecha { position: absolute; top: 38%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); background: var(--navy); color: var(--white); font-size: 1.7rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(10,22,40,0.25); transition: background var(--transition), opacity var(--transition); }
+.blog-home-flecha span { margin-top: -4px; }
+.blog-home-flecha:hover, .blog-home-flecha:focus-visible { background: var(--navy-mid); }
+.blog-home-flecha:disabled { opacity: 0.3; cursor: default; }
+.blog-home-prev { left: -14px; }
+.blog-home-next { right: -14px; }
+@media (max-width: 575px) { .blog-home-prev { left: -6px; } .blog-home-next { right: -6px; } .blog-home-flecha { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .blog-home-grid { scroll-behavior: auto; } }
+.blog-home-link { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); color: var(--navy); text-decoration: none; transition: transform var(--transition), box-shadow var(--transition); }
+.blog-home-link:hover, .blog-home-link:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(10,22,40,0.14); }
+.blog-home-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.blog-home-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 18px; flex: 1; }
+.blog-home-tag { align-self: flex-start; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #806018; background: #f6efdd; border-radius: 999px; padding: 4px 10px; }
+.blog-home-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.35; color: var(--navy); }
+.blog-home-desc { font-family: var(--font-ui); font-size: 0.92rem; font-weight: 400; line-height: 1.55; color: #5b6472; flex: 1; }
+.blog-home-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 700; color: #806018; }
+.blog-home-meta time { font-weight: 400; color: #6b7280; }
+.blog-home-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 28px; padding: 18px 24px; background: var(--navy); border-radius: var(--radius-md); }
+.blog-home-barra p { margin: 0; font-family: var(--font-ui); color: rgba(255,255,255,0.88); }
+.blog-home-barra strong { color: var(--white); }
+.blog-home-btn { display: inline-block; font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; color: var(--navy) !important; background: var(--gold); border-radius: var(--radius-sm); padding: 10px 20px; text-decoration: none; transition: filter var(--transition); }
+.blog-home-btn:hover, .blog-home-btn:focus-visible { filter: brightness(1.08); }
 
 /* ── FOOTER ──────────────────────────────────────────────── */
 .footer-area { background: var(--navy); color: rgba(255,255,255,0.8); padding: 56px 0 32px; }
@@ -1402,12 +1431,13 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </section>
 </div>
 <!-- ══════════════════════════════════════════════════
-         NOTICIAS TIRANT
+         BLOG (lo genera .herramientas/blog/blog.pl)
          ══════════════════════════════════════════════════ -->
-<section aria-label="Blog de noticias jurídicas y casos de éxito" class="noticias-section">
+<section aria-labelledby="blog-home-titulo" class="blog-home" id="blog">
 <div class="container-rh">
-<h2 class="noticias-titulo">Casos de éxito y noticias jurídicas de actualidad en Granada</h2>
-<div id="Noticias-jurídicas-y-casos-de-éxito-Robledillo-Herrera-Abogados"></div>
+<h2 class="blog-home-titulo" id="blog-home-titulo">Blog jurídico: últimos artículos</h2>
+<p class="blog-home-sub">Guías prácticas, sin tecnicismos, sobre los asuntos que más se consultan en el despacho.</p>
+<!-- blog-home:inicio --><div class="blog-home-carrusel"><button aria-controls="blog-home-pista" aria-label="Artículos anteriores" class="blog-home-flecha blog-home-prev" disabled type="button"><span aria-hidden="true">‹</span></button><ul aria-label="Artículos del blog" class="blog-home-grid" id="blog-home-pista" tabindex="0"><li class="blog-home-card"><a class="blog-home-link" href="/blog/cancelacion-antecedentes-penales.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/cancelacion-antecedentes-penales.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho penal</span><span class="blog-home-title">¿Cómo cancelar los antecedentes penales? Plazos, requisitos y trámite</span><span class="blog-home-desc">¿Cuándo se borran los antecedentes penales? Plazos del art. 136 CP, de 6 meses a 10 años, desde cuándo se cuentan y cómo pedir la cancelación.</span><span class="blog-home-meta"><time datetime="2026-11-28">28 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/reclamar-deuda-procedimiento-monitorio.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/reclamar-deuda-procedimiento-monitorio.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Civil e inmobiliario</span><span class="blog-home-title">Cómo reclamar una deuda impagada: requisitos y plazos del procedimiento monitorio</span><span class="blog-home-desc">Cómo reclamar una deuda impagada por el procedimiento monitorio: qué deudas admite, qué documentos exige, cuándo hace falta abogado y qué pasa si se opone.</span><span class="blog-home-meta"><time datetime="2026-11-24">24 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/desahucio-impago-alquiler-plazos-fases.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/desahucio-impago-alquiler-plazos-fases.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Civil e inmobiliario</span><span class="blog-home-title">Desahucio por impago de alquiler: cuándo demandar y fases del procedimiento judicial</span><span class="blog-home-desc">Desahucio por impago o fin de contrato de alquiler: cuándo demandar, requerimiento de pago, enervación, fases del juicio y lanzamiento tras el RDL 29/2026.</span><span class="blog-home-meta"><time datetime="2026-11-24">24 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/incumplimiento-contrato-resolucion-indemnizacion.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/incumplimiento-contrato-resolucion-indemnizacion.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Civil e inmobiliario</span><span class="blog-home-title">Incumplimiento de contrato: cómo exigir el cumplimiento o pedir la resolución e indemnización</span><span class="blog-home-desc">Si la otra parte incumple una compraventa, unas arras o un servicio: exigir el cumplimiento o resolver, el burofax, la mora y los daños que puede reclamar.</span><span class="blog-home-meta"><time datetime="2026-11-24">24 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/desheredar-hijo-causas.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/desheredar-hijo-causas.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Herencias y sucesiones</span><span class="blog-home-title">¿Se puede desheredar a un hijo? Causas legales, la falta de relación y cómo se impugna</span><span class="blog-home-desc">Cuándo se puede desheredar a un hijo (art. 853 CC), si basta la falta de relación, qué pasa si la causa no se prueba y el plazo para impugnarla.</span><span class="blog-home-meta"><time datetime="2026-11-23">23 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/desahucio-precario-familiar.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/desahucio-precario-familiar.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Civil e inmobiliario</span><span class="blog-home-title">Un familiar vive en mi casa y no se quiere ir: el desahucio por precario</span><span class="blog-home-desc">Hijo, hermano, expareja o coheredero que ocupa su vivienda sin pagar: qué es el precario, cómo se recupera la casa en Granada y qué requisitos hay.</span><span class="blog-home-meta"><time datetime="2026-11-22">22 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/alcoholemia-positiva-penas-juicio-rapido.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/alcoholemia-positiva-penas-juicio-rapido.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho penal</span><span class="blog-home-title">¿Qué pasa si me paran con alcoholemia positiva? Penas, juicio rápido y retirada del carné</span><span class="blog-home-desc">¿Le han parado con alcoholemia positiva? Cuándo es multa y cuándo delito, qué pena piden en el juicio rápido y cómo perder menos carné. Abogado en Granada.</span><span class="blog-home-meta"><time datetime="2026-11-21">21 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/denuncia-violencia-genero-primeras-72-horas.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/denuncia-violencia-genero-primeras-72-horas.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho penal</span><span class="blog-home-title">Me han denunciado por violencia de género: qué ocurre en las primeras 72 horas</span><span class="blog-home-desc">Denunciado por violencia de género: sus derechos si le detienen, qué pasa en el juzgado, la orden de alejamiento y qué no debe hacer. Abogado en Granada.</span><span class="blog-home-meta"><time datetime="2026-11-21">21 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/gastos-extraordinarios-pension-alimentos.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/gastos-extraordinarios-pension-alimentos.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho de familia</span><span class="blog-home-title">¿Quién paga la ortodoncia, el campamento o la universidad? Gastos extraordinarios tras el divorcio</span><span class="blog-home-desc">Ortodoncia, campamento, universidad: qué gastos de los hijos son extraordinarios tras el divorcio, cuáles necesitan acuerdo previo y cómo reclamarlos.</span><span class="blog-home-meta"><time datetime="2026-11-21">21 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/reducir-pension-alimentos-paro.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/reducir-pension-alimentos-paro.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho de familia</span><span class="blog-home-title">¿Puedo reducir la pensión de alimentos si me quedo en paro? La modificación de medidas</span><span class="blog-home-desc">Si se queda en paro puede pedir que le bajen la pensión de alimentos, pero no dejar de pagarla. Requisitos, procedimiento y errores que salen caros.</span><span class="blog-home-meta"><time datetime="2026-11-21">21 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/dispensa-declarar-416-lecrim.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/dispensa-declarar-416-lecrim.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho penal</span><span class="blog-home-title">¿Puede mi pareja negarse a declarar contra mí? La dispensa del art. 416 LECrim tras la reforma de 2021</span><span class="blog-home-desc">¿Puede su pareja negarse a declarar contra usted? La dispensa del art. 416 LECrim, sus cinco excepciones desde la reforma de 2021 y qué pasa si no declara.</span><span class="blog-home-meta"><time datetime="2026-11-21">21 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li><li class="blog-home-card"><a class="blog-home-link" href="/blog/pension-compensatoria-nueva-pareja.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/pension-compensatoria-nueva-pareja.svg" width="640"/><span class="blog-home-body"><span class="blog-home-tag">Derecho de familia</span><span class="blog-home-title">Mi ex tiene nueva pareja: ¿se extingue la pensión compensatoria?</span><span class="blog-home-desc">Si su ex convive con una nueva pareja puede extinguirse la pensión compensatoria (art. 101 CC). Qué cuenta como convivencia, cómo probarlo y cómo pedirlo.</span><span class="blog-home-meta"><time datetime="2026-11-21">21 de noviembre de 2026</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li></ul><button aria-controls="blog-home-pista" aria-label="Artículos siguientes" class="blog-home-flecha blog-home-next" type="button"><span aria-hidden="true">›</span></button></div><div class="blog-home-barra"><p>Hay <strong>15 artículos</strong> publicados sobre penal, familia, herencias y civil.</p><a class="blog-home-btn" href="/blog/">Ver todos los artículos del blog →</a></div><!-- blog-home:fin -->
 </div>
 </section>
 </main>
@@ -1483,48 +1513,16 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 <script defer="" src="/assets/js/main.js?v=2.2"></script>
 <script>
-  // Tirant (noticias): carga asíncrona y diferida. El script externo solo se descarga cuando el bloque
-  // de noticias se acerca al viewport, para no bloquear el renderizado ni retrasar main.js.
-  window.addEventListener("load", function () {
-    var c = document.getElementById("Noticias-jurídicas-y-casos-de-éxito-Robledillo-Herrera-Abogados");
-    if (!c) return;
-
-    // Las imágenes de noticias que lleguen sin alt se marcan como decorativas (alt vacío).
-    new MutationObserver(function () {
-      c.querySelectorAll("img:not([alt])").forEach(function (i) { i.alt = ""; });
-    }).observe(c, { childList: true, subtree: true });
-
-    var cargado = false;
-    function cargar() {
-      if (cargado) return;
-      cargado = true;
-      var s = document.createElement("script");
-      s.src = "https://cdn.tirant.com/marketing/marketing.js";
-      s.async = true;
-      s.onload = function () {
-        if (typeof TirantMarketing === "undefined") return;
-        new TirantMarketing({
-          apiKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJvZmZpY2VfaWQiOiA4N30.MZulsWNXbo4RnvqFnXUh_sdmgiPENOLmPOjYO6Av4zc",
-          containerId: "Noticias-jurídicas-y-casos-de-éxito-Robledillo-Herrera-Abogados",
-          officeId: 87,
-          openInModal: false,
-          backgroundColor: "#FFFFFF",
-          fontColor: "#000000",
-          locale: "es"
-        }).renderNews();
-      };
-      document.head.appendChild(s);
-    }
-
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { io.disconnect(); cargar(); }
-      }, { rootMargin: "400px" });
-      io.observe(c);
-    } else {
-      cargar();
-    }
-  });
+  // Carrusel del blog en la home: las flechas avanzan una tarjeta; también se puede arrastrar o deslizar.
+  (function () {
+    var p = document.getElementById("blog-home-pista"); if (!p) return;
+    var prev = document.querySelector(".blog-home-prev"), next = document.querySelector(".blog-home-next");
+    function paso() { var c = p.querySelector(".blog-home-card"); return c ? c.getBoundingClientRect().width + 22 : p.clientWidth; }
+    function estado() { prev.disabled = p.scrollLeft < 5; next.disabled = p.scrollLeft + p.clientWidth > p.scrollWidth - 5; }
+    prev.addEventListener("click", function () { p.scrollBy({ left: -paso(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { p.scrollBy({ left: paso(), behavior: "smooth" }); });
+    p.addEventListener("scroll", estado, { passive: true }); window.addEventListener("resize", estado); estado();
+  })();
 </script>
 <div aria-label="Barra de acciones rápidas" class="cta-sticky-mobile" role="group">
 <a aria-label="Llamar al 958 19 46 63" class="cta-btn" href="tel:+34958194663">📞 Llamar</a>

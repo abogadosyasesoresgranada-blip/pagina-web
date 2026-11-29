@@ -161,6 +161,16 @@ for my $f (glob "$ROOT/*.html") {
     my $blk = qq{\n<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid">$li</ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin -->};
     $t =~ s{(id="servicios-relacionados".*?</section>)}{$1$blk}s or push @avisos, "$base: sin sección servicios-relacionados, no se ha añadido el bloque del blog";
   }
+  # Home: carrusel con los 12 últimos artículos (3 a la vista en ordenador, flechas para pasar) con su ilustración (assets/img/blog/<slug>.svg; si falta, blog.svg) y barra de acceso al blog.
+  # Estilos: .blog-home en el <style> de index.html. Ilustraciones: perl .herramientas/blog/ilustraciones.pl
+  if ($base eq 'index.html' && $t =~ /<!-- blog-home:inicio -->/) {
+    my @ult = @orden[0 .. ($#orden < 11 ? $#orden : 11)];
+    my $cards = join '', map { my $m = $meta{$_}; my ($img) = grep { -e "$ROOT/assets/img/blog/$_" } "$_.webp", "$_.jpg", "$_.png", "$_.svg"; $img //= 'blog.svg';  # una foto (webp/jpg/png) tiene preferencia sobre la ilustración
+      qq{<li class="blog-home-card"><a class="blog-home-link" href="/blog/$_.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/$img" width="640"/><span class="blog-home-body"><span class="blog-home-tag">$m->{sec}</span><span class="blog-home-title">$m->{h1}</span><span class="blog-home-desc">$m->{desc}</span><span class="blog-home-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @ult;
+    my $total = scalar @orden;
+    my $home = qq{<!-- blog-home:inicio --><div class="blog-home-carrusel"><button aria-controls="blog-home-pista" aria-label="Artículos anteriores" class="blog-home-flecha blog-home-prev" disabled type="button"><span aria-hidden="true">‹</span></button><ul aria-label="Artículos del blog" class="blog-home-grid" id="blog-home-pista" tabindex="0">$cards</ul><button aria-controls="blog-home-pista" aria-label="Artículos siguientes" class="blog-home-flecha blog-home-next" type="button"><span aria-hidden="true">›</span></button></div><div class="blog-home-barra"><p>Hay <strong>$total artículos</strong> publicados sobre penal, familia, herencias y civil.</p><a class="blog-home-btn" href="/blog/">Ver todos los artículos del blog →</a></div><!-- blog-home:fin -->};
+    $t =~ s{<!-- blog-home:inicio -->.*?<!-- blog-home:fin -->}{$home}s;
+  }
   print "$base (actualizado)\n" if $t ne $o and escribir($f, $t);
 }
 

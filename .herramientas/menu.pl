@@ -20,9 +20,14 @@ my @MENU = (
   ['/abogado-de-familia-granada.html', 'Familia y divorcios', 'Abogado de familia en Granada', 'abogado de familia en Granada',
     [ ['/abogado-divorcios-granada.html', 'Divorcios'],
       ['/abogado-custodia-compartida-granada.html', 'Custodia compartida'],
-      ['/abogado-pension-alimentos-granada.html', 'Pensión de alimentos'],
-      ['/abogado-liquidacion-gananciales-granada.html', 'Liquidación de gananciales'],
       ['/abogado-regimen-visitas-granada.html', 'Régimen de visitas'],
+      ['/abogado-patria-potestad-granada.html', 'Patria potestad'],
+      ['/abogado-visitas-abuelos-granada.html', 'Visitas de los abuelos'],
+      ['/abogado-pension-alimentos-granada.html', 'Pensión de alimentos'],
+      ['/abogado-pension-alimentos-hijos-mayores-granada.html', 'Pensión de hijos mayores'],
+      ['/abogado-pension-compensatoria-granada.html', 'Pensión compensatoria'],
+      ['/abogado-vivienda-familiar-granada.html', 'Vivienda familiar'],
+      ['/abogado-liquidacion-gananciales-granada.html', 'Liquidación de gananciales'],
       ['/abogado-modificacion-medidas-granada.html', 'Modificación de medidas'] ],
     'familia', 'Ver todo Derecho de Familia',
     [qw(abogado-divorcios-granada abogado-custodia-compartida-granada abogado-pension-alimentos-granada
@@ -31,11 +36,13 @@ my @MENU = (
         abogado-liquidacion-gananciales-granada abogado-modificacion-medidas-granada)] ],
   ['/abogado-herencias-granada.html', 'Herencias', 'Abogado de herencias en Granada', 'abogado de herencias en Granada',
     [ ['/abogado-herencia-sin-testamento-granada.html', 'Herencia sin testamento'] ],
-    'herencias', 'Ver todo Herencias', [qw(abogado-herencia-sin-testamento-granada)] ],
+    'herencias', '', [qw(abogado-herencia-sin-testamento-granada)] ],
   ['/abogado-civil.html', 'Civil', 'Abogado civil en Granada', 'abogado civil e inmobiliario en Granada'],
   ['/abogado-derecho-administrativo.html', 'Administrativo', 'Abogado de derecho administrativo en Granada', 'abogado de derecho administrativo en Granada'],
   ['/contacto.html', 'Contacto', 'Contactar con Robledillo &amp; Herrera Abogados', ''],
 );
+# Destino de «Ver todo …» en cada submenú (por defecto, la página de la sección)
+my %TODO_ANCLA = (familia => '#todos-los-asuntos');
 my $ACT = ' aria-current="page" style="color:var(--gold);"';
 my $SEC = ' style="color:var(--gold);"';
 
@@ -50,10 +57,10 @@ sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/bl
       push @d, qq{<li><a href="$href"$marca title="$title">$txt$srh</a></li>};
       push @m, qq{<a href="$href"$marca>$txt$srh</a>}; next }
     my $sd = join "\n", (map { my ($u, $t) = @$_; my $a = $u eq $url ? ' aria-current="page"' : '';
-      qq{<li><a href="$u"$a>$t</a></li>} } @$sub), qq{<li class="sub-todo"><a href="$href">$todo</a></li>};
+      qq{<li><a href="$u"$a>$t</a></li>} } @$sub), ($todo ? qq{<li class="sub-todo"><a href="$href} . ($TODO_ANCLA{$id} // '') . qq{">$todo</a></li>} : ());
     my $sm = join '', (map { my ($u, $t) = @$_; my $a = $u eq $url ? ' aria-current="page"' : '';
-      qq{<a class="submenu-link" href="$u"$a>$t</a>} } @$sub), qq{<a class="submenu-link" href="$href">$todo</a>};
-    my $abierto = ($url eq $href || $en_seccion) ? 1 : 0;
+      qq{<a class="submenu-link" href="$u"$a>$t</a>} } @$sub), ($todo ? qq{<a class="submenu-link" href="$href} . ($TODO_ANCLA{$id} // '') . qq{">$todo</a>} : ());
+    my $abierto = 0;  # en el móvil los submenús salen siempre plegados (se abren con la flecha); la sección actual va marcada en dorado
     push @d, qq{<li class="has-sub"><a href="$href"$marca title="$title">$txt$srh</a><button aria-controls="sub-$id" aria-expanded="false" aria-label="Mostrar apartados de $txt" class="sub-toggle" type="button"><span aria-hidden="true" class="chev"></span></button>\n<ul class="submenu" id="sub-$id">\n$sd\n</ul></li>};
     push @m, qq{<div class="mobile-group"><div class="mobile-group-row"><a href="$href"$marca>$txt$srh</a><button aria-controls="msub-$id" aria-expanded="} . ($abierto ? 'true' : 'false') . qq{" aria-label="Mostrar apartados de $txt" class="mobile-sub-toggle" type="button"><span aria-hidden="true" class="chev"></span></button></div><div class="mobile-submenu" id="msub-$id"} . ($abierto ? '' : ' hidden') . qq{>$sm</div></div>};
   }

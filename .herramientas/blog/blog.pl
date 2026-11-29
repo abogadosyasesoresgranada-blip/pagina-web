@@ -116,13 +116,16 @@ for (glob "$ROOT/blog/*.html") { my ($x) = m{([^/\\]+)\.html$}; next if $x eq 'i
 my %pos; @pos{@pub} = 0 .. $#pub;
 my @orden = sort { $fecha{$b} cmp $fecha{$a} || $pos{$a} <=> $pos{$b} } @pub;
 my $ultima = @orden ? $fecha{$orden[0]} : hoy();
+# Imagen de un artículo: foto (webp/jpg/png) con su slug en assets/img/blog/; si no, su ilustración SVG; si no, la genérica.
+sub imagen { my $s = shift; my ($img) = grep { -e "$ROOT/assets/img/blog/$_" } "$s.webp", "$s.jpg", "$s.png", "$s.svg"; '/assets/img/blog/' . ($img // 'blog.svg') }
 sub esc { my $x = shift; $x =~ s/&(?!amp;|lt;|gt;|quot;|#)/&amp;/g; $x }
 
 # ---------- portada ----------
 { my $t = leer("$HERR/plantilla-portada.html");
   my $cards = join '', map { my $m = $meta{$_};
     my $tag = $m->{sec} =~ /penal/i ? 'tag-penal' : 'tag-familia';
-    qq{<article class="blog-card"><span class="tag $tag">$m->{sec}</span><h2><a href="/blog/$_.html">$m->{h1}</a></h2><p>$m->{desc}</p><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time></article>} } @orden;
+    my $src = imagen($_);
+    qq{<article class="blog-card"><a aria-hidden="true" href="/blog/$_.html" tabindex="-1"><img alt="" class="blog-card-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/></a><span class="tag $tag">$m->{sec}</span><h2><a href="/blog/$_.html">$m->{h1}</a></h2><p>$m->{desc}</p><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time></article>} } @orden;
   $t =~ s{(<div class="blog-grid">).*?(?=</div></div>\s*</main>)}{$1$cards}s or die "plantilla de portada sin blog-grid\n";
   $t =~ s{(<script type="application/ld\+json">)(.*?)(</script>)}{
     my ($a, $j, $c) = ($1, $2, $3); my $d = $J->decode($j);

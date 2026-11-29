@@ -97,6 +97,11 @@ for my $s (@pub) {
     my @g = grep { !($_->{'@type'} eq 'FAQPage' && !@faq) } @{ $d->{'@graph'} };
     $_->{mainEntity} = \@faq for grep { $_->{'@type'} eq 'FAQPage' } @g;
     $d->{'@graph'} = \@g; $a . $J->encode($d) . $c }se;
+  # Foto del artículo (la misma de la portada y de la home) en la imagen de la barra lateral, encima del nombre del abogado
+  $t =~ s{<figure class="post-foto">.*?</figure>\s*}{}s;
+  { my $src = imagen($s);
+    $t =~ s{(<div class="sidebar-abogado">)<img[^>]*>}{$1<img alt="" decoding="async" height="540" loading="lazy" src="$src" width="960"/>}
+      or push @avisos, "$s: sin imagen en la barra lateral (.sidebar-abogado), no se ha puesto la foto"; }
   # Datos para la portada, el sitemap y las páginas de servicio
   my ($h1)   = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s;
   my ($desc) = $t =~ m{<meta content="([^"]*)" name="description"/>};

@@ -67,7 +67,7 @@ Ficha estructurada para LLMs (identidad, E-E-A-T, honorarios, materias, enlaces)
 |---|---|---|---|---|---|
 | `/` (index.html) | Despacho de abogados en Granada \| Robledillo & Herrera | sí | 2.500 | 11 | `#portales-marquee`, noticias |
 | `abogado-penalista-granada.html` | Abogado penalista Granada 24 h \| Detenidos y juicio rápido | sí | **8.560** | 15 | `#protocolo-detencion` |
-| `abogado-de-familia-granada.html` | Abogado de familia en Granada | Abogados cerca de usted (desde el 03/12, acortado el mismo día; antes «… | Abogados de familia cerca de usted»,| Abogados de familia cerca de usted (desde el 03/12; antes «Custodia, pensiones y visitas» y, hasta el 29/11, «divorcios y custodias») | sí | 4.200 | 25 | `#divorcio` (destino de 301) |
+| `abogado-de-familia-granada.html` | Abogado de familia en Granada \| Abogados cerca de usted (desde el 03/12; ese día se acortó «… \| Abogados de familia cerca de usted»; antes «Custodia, pensiones y visitas» y, hasta el 29/11, «divorcios y custodias») | sí | 4.200 | 25 | `#divorcio` (destino de 301) |
 | `abogado-herencias-granada.html` | Abogado de herencias en Granada \| Testamentos y sucesiones | sí | 2.700 | 11 | `#bonificacion-sucesiones` |
 | `abogado-civil.html` | Abogado civil e inmobiliario en Granada \| Contratos | sí | 3.070 | 10 | `#rentabilidad`, `#conflictos-vecinales`, `#procedimiento-monitorio` |
 | `abogado-derecho-administrativo.html` | Abogado en derecho administrativo Granada | sí | 2.200 | 12 | — |

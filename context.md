@@ -304,4 +304,4 @@ _(Pendiente de definir con el cliente.)_
 - **03/12 — familia: retoques de la cabecera y de «cerca de mí»** (020c93c, 93ce364, 68628ca; último backup 20261203-192349):
   - Cabecera: «normalmente en 2 a 4 meses, y defensa en…» → «y tarda normalmente de 2 a 4 meses; también defensa en…».
   - H2 e índice de `#cerca-de-mi`: «el despacho en el Zaidín» → «despacho en el Zaidín».
-  - Cabecera: «si la otra parte no cede, se defiende en juicio» → «lo defendemos en juicio». Cambio hecho por el cliente: deja una primera persona del plural en la cabecera aunque el resto de la página usa «el despacho».
+  - Cabecera de familia y sección de familia de la portada: «se defiende en juicio» → «el despacho lo defiende en juicio» (el cliente probó antes «lo defendemos»; se prefirió no usar el plural, como en el resto de la página) (54231ff, backup 20261203-192658).

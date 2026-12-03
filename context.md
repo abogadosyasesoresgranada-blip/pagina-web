@@ -301,3 +301,7 @@ _(Pendiente de definir con el cliente.)_
   - menos repeticiones (de 31 a 21 «abogados de familia»), con varios H2 de nuevo en singular: «Su abogado de familia en Granada», «Abogado matrimonialista en Granada: por qué este despacho», «¿Cuánto cuesta un abogado de familia en Granada?».
 
   El plural se mantiene en el título, las metas, `#cerca-de-mi`, el título de las FAQ y las 2 FAQ nuevas. El JSON-LD de las FAQ 7 y 10 se ajustó al texto visible que había cambiado el cliente; las 12 coinciden. **Si el cliente edita la página a mano, revisar: «especialista», «nuestros», comparaciones, coincidencia de las FAQ visibles con el JSON-LD y lastmod del sitemap.** `faqcheck.pl` no lee el formato de FAQ de esta página: compararlas con un script propio (normalizar `</p>` como espacio).
+- **03/12 — familia: retoques de la cabecera y de «cerca de mí»** (020c93c, 93ce364, 68628ca; último backup 20261203-192349):
+  - Cabecera: «normalmente en 2 a 4 meses, y defensa en…» → «y tarda normalmente de 2 a 4 meses; también defensa en…».
+  - H2 e índice de `#cerca-de-mi`: «el despacho en el Zaidín» → «despacho en el Zaidín».
+  - Cabecera: «si la otra parte no cede, se defiende en juicio» → «lo defendemos en juicio». Cambio hecho por el cliente: deja una primera persona del plural en la cabecera aunque el resto de la página usa «el despacho».

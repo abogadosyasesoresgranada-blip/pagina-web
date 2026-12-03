@@ -67,7 +67,7 @@ Ficha estructurada para LLMs (identidad, E-E-A-T, honorarios, materias, enlaces)
 |---|---|---|---|---|---|
 | `/` (index.html) | Despacho de abogados en Granada \| Robledillo & Herrera | sí | 2.500 | 11 | `#portales-marquee`, noticias |
 | `abogado-penalista-granada.html` | Abogado penalista Granada 24 h \| Detenidos y juicio rápido | sí | **8.560** | 15 | `#protocolo-detencion` |
-| `abogado-de-familia-granada.html` | Abogado de familia en Granada \| Abogados de familia cerca de usted (desde el 03/12; antes «Custodia, pensiones y visitas» y, hasta el 29/11, «divorcios y custodias») | sí | 4.200 | 25 | `#divorcio` (destino de 301) |
+| `abogado-de-familia-granada.html` | Abogado de familia en Granada | Abogados cerca de usted (desde el 03/12, acortado el mismo día; antes «… | Abogados de familia cerca de usted»,| Abogados de familia cerca de usted (desde el 03/12; antes «Custodia, pensiones y visitas» y, hasta el 29/11, «divorcios y custodias») | sí | 4.200 | 25 | `#divorcio` (destino de 301) |
 | `abogado-herencias-granada.html` | Abogado de herencias en Granada \| Testamentos y sucesiones | sí | 2.700 | 11 | `#bonificacion-sucesiones` |
 | `abogado-civil.html` | Abogado civil e inmobiliario en Granada \| Contratos | sí | 3.070 | 10 | `#rentabilidad`, `#conflictos-vecinales`, `#procedimiento-monitorio` |
 | `abogado-derecho-administrativo.html` | Abogado en derecho administrativo Granada | sí | 2.200 | 12 | — |
@@ -305,3 +305,4 @@ _(Pendiente de definir con el cliente.)_
   - Cabecera: «normalmente en 2 a 4 meses, y defensa en…» → «y tarda normalmente de 2 a 4 meses; también defensa en…».
   - H2 e índice de `#cerca-de-mi`: «el despacho en el Zaidín» → «despacho en el Zaidín».
   - Cabecera de familia y sección de familia de la portada: «se defiende en juicio» → «el despacho lo defiende en juicio» (el cliente probó antes «lo defendemos»; se prefirió no usar el plural, como en el resto de la página) (54231ff, backup 20261203-192658).
+- **03/12 — familia: título y metadescripción más cortos** (el título tenía 66 caracteres y la descripción 183, y Google los cortaba). Título → «Abogado de familia en Granada | Abogados cerca de usted» (55). Descripción → «Abogados de familia en Granada (Zaidín), 15 años en La Caleta. Separación, custodia y pensiones; su abogado lleva el caso en persona. Valoración gratis.» (152; «separación» y no «divorcio» para no competir con la página de divorcios). Cambiados también el `name` y la `description` del WebPage en el JSON-LD. Las etiquetas `og:`/`twitter:` llevan su propio texto con la marca y se dejan como estaban.

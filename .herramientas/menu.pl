@@ -16,7 +16,9 @@ my $CSS_V = '2.6'; my $JS_V = '2.2';
 # Menú: [url, texto, title, texto oculto, submenú [[url, texto]], id, páginas de la sección]
 my @MENU = (
   ['/', 'El despacho', 'El despacho · Fernando J. Robledillo, abogado en Granada', ''],
-  ['/abogado-penalista-granada.html', 'Penal', 'Abogado penalista en Granada', 'abogado penalista en Granada'],
+  ['/abogado-penalista-granada.html', 'Penal', 'Abogado penalista en Granada', 'abogado penalista en Granada',
+    [ ['/abogado-violencia-genero-granada.html', 'Violencia de género'] ],
+    'penal', '', [qw(abogado-violencia-genero-granada)] ],
   ['/abogado-de-familia-granada.html', 'Familia y divorcios', 'Abogado de familia en Granada', 'abogado de familia en Granada',
     [ ['/abogado-divorcios-granada.html', 'Divorcios'],
       ['/abogado-custodia-compartida-granada.html', 'Custodia compartida'],

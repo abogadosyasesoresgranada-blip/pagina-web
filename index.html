@@ -660,6 +660,7 @@ p { font-family: var(--font-body); }
 
 .dark-card {
   position: relative;
+  z-index: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
   padding: 36px 28px;
@@ -678,7 +679,7 @@ p { font-family: var(--font-body); }
   content: '';
   position: absolute; inset: 0;
   background: linear-gradient(145deg, rgba(10,22,40,0.95) 0%, rgba(26,46,77,0.88) 100%);
-  z-index: 1;
+  z-index: -1;
 }
 
 .dark-card::after {
@@ -699,7 +700,6 @@ p { font-family: var(--font-body); }
 }
 
 .dark-card-content {
-  position: relative; z-index: 2;
   display: flex; flex-direction: column; height: 100%;
 }
 
@@ -745,6 +745,10 @@ p { font-family: var(--font-body); }
 }
 
 .dark-card:hover .dark-card-link { color: var(--gold-light); }
+/* Toda la tarjeta es clicable, pero el texto del enlace es solo la frase final */
+.dark-card-link::before { content: ''; position: absolute; inset: 0; z-index: 3; }
+.dark-card-link:focus-visible { outline: none; }
+.dark-card:has(.dark-card-link:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* ── FERNANDO SECTION ────────────────────────────────────── */
 .fernando-section {
@@ -1134,7 +1138,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 
 <p>¿Le preocupa que su asunto acabe en manos de un pasante, tener que repetir su historia cada vez que llama o conocer a su abogado el día antes del juicio? En muchos despachos ocurre. Aquí, no: soy yo, Fernando José Robledillo Melguizo, quien estudia personalmente su caso, redacta cada escrito y lo defiende en sala, de principio a fin. Por eso acepto un número limitado de asuntos: si me hago cargo del suyo, es porque puedo dedicarle el tiempo que necesita. Sus dudas las resuelvo yo, que conozco su expediente, y antes de empezar sabrá por escrito cuánto le va a costar.</p>
 
-<p>Litigo a diario en los Juzgados de La Caleta, en los de Plaza Nueva y en los de toda la provincia de Granada, con práctica centrada en cinco áreas: <a href="/abogado-penalista-granada.html">derecho penal</a>, <a href="/abogado-de-familia-granada.html">divorcios y familia</a>, <a href="/abogado-herencias-granada.html">herencias</a>, <a href="/abogado-civil.html">derecho civil e inmobiliario</a> y <a href="/abogado-derecho-administrativo.html">derecho administrativo</a>.</p>
+<p>Litigo a diario en los Juzgados de La Caleta, en los de Plaza Nueva y en los de toda la provincia de Granada, con práctica centrada en cinco áreas: <a href="/abogado-penalista-granada.html">derecho penal</a>, <a href="/abogado-divorcios-granada.html">divorcios</a> y <a href="/abogado-de-familia-granada.html">familia</a>, <a href="/abogado-herencias-granada.html">herencias</a>, <a href="/abogado-civil.html">derecho civil e inmobiliario</a> y <a href="/abogado-derecho-administrativo.html">derecho administrativo</a>.</p>
 </div>
 </div>
 <div class="col-lg-5 intro-foto text-center">
@@ -1151,54 +1155,54 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <h2 class="servicios-titulo" id="servicios-title">Despacho de abogados en Granada: áreas de especialidad</h2>
 
 <div class="servicios-dark-grid">
-<a aria-label="Abogado penalista en Granada" class="dark-card urgencias" href="/abogado-penalista-granada.html" style="background-image:none;">
+<div class="dark-card urgencias" style="background-image:none;">
 <div class="dark-card-content">
 <span class="card-tagline">🚨 Urgencias 24h · 610 18 49 63</span>
 <h3>Le han detenido o le van a tomar declaración</h3>
 <p>Lo que diga o calle ante la policía o el juez en las primeras horas pesa hasta el juicio. Tiene derecho a hablar con su abogado antes de declarar: úselo. Sea usted investigado o víctima, actuar bien desde el primer momento puede marcar la diferencia entre una condena y una absolución.</p>
-<span class="dark-card-link">Abogado penalista en Granada →</span>
+<a class="dark-card-link" href="/abogado-penalista-granada.html">Abogado penalista en Granada →</a>
 </div>
-</a>
-<a aria-label="Abogado de familia en Granada" class="dark-card" href="/abogado-de-familia-granada.html" style="background-image:none;">
+</div>
+<div class="dark-card" style="background-image:none;">
 <div class="dark-card-content">
 <span class="card-tagline">Divorcios · Custodia · Pensiones</span>
 <h3>Se separa y hay hijos o una casa de por medio</h3>
 <p>Lo que firme ahora marcará durante años cuánto tiempo pasa con sus hijos, quién se queda la vivienda y qué pensión paga o recibe cada mes. No lo haga por cansancio ni por quitarse el problema de encima. Primero se busca un acuerdo que le proteja y, si la otra parte no lo acepta, el despacho lo defiende en juicio sin ceder en lo importante.</p>
-<span class="dark-card-link">Abogado de familia en Granada →</span>
+<a class="dark-card-link" href="/abogado-de-familia-granada.html">Abogado de familia en Granada →</a>
 </div>
-</a>
-<a aria-label="Abogado de herencias en Granada" class="dark-card" href="/abogado-herencias-granada.html" style="background-image:none;">
+</div>
+<div class="dark-card" style="background-image:none;">
 <div class="dark-card-content">
 <span class="card-tagline">Bonificación 99% Impuesto de Sucesiones en Andalucía</span>
 <h3>Un fallecimiento y un reparto que no avanza</h3>
 <p>Hermanos que no se hablan, una casa que nadie se decide a vender, cuentas bloqueadas en el banco o papeles parados desde hace años mientras corren los plazos de Hacienda. Una herencia atascada se puede desbloquear, y cuanto antes se actúe, menos le costará.</p>
-<span class="dark-card-link">Abogado de herencias en Granada →</span>
+<a class="dark-card-link" href="/abogado-herencias-granada.html">Abogado de herencias en Granada →</a>
 </div>
-</a>
-<a aria-label="Abogado administrativo en Granada" class="dark-card" href="/abogado-derecho-administrativo.html" style="background-image:none;">
+</div>
+<div class="dark-card" style="background-image:none;">
 <div class="dark-card-content">
 <span class="card-tagline">Plazos fatales · 1 y 2 meses</span>
 <h3>Una multa, una sanción o una licencia denegada</h3>
 <p>Aquí el enemigo es el calendario. Si deja pasar el plazo para recurrir, la resolución queda firme aunque sea injusta y, en la práctica, ya no podrá discutirla. Conviene revisar la notificación hoy, no la semana que viene, para saber si merece la pena recurrir.</p>
-<span class="dark-card-link">Abogado administrativo en Granada →</span>
+<a class="dark-card-link" href="/abogado-derecho-administrativo.html">Abogado administrativo en Granada →</a>
 </div>
-</a>
-<a aria-label="Abogado civil en Granada" class="dark-card" href="/abogado-civil.html" style="background-image:none;">
+</div>
+<div class="dark-card" style="background-image:none;">
 <div class="dark-card-content">
 <span class="card-tagline">Monitorio · Desahucios · Deudas</span>
 <h3>Le deben dinero, no le pagan el alquiler o le han incumplido un contrato</h3>
 <p>La primera pregunta es si le compensa reclamar o si le saldrá más caro el collar que el perro. Antes de empezar, la respuesta llega con números: lo que puede recuperar, lo que le costará y cuánto tardará. Y si no le compensa, se le dice con claridad.</p>
-<span class="dark-card-link">Abogado civil en Granada →</span>
+<a class="dark-card-link" href="/abogado-civil.html">Abogado civil en Granada →</a>
 </div>
-</a>
-<a aria-label="Contactar con Fernando J. Robledillo" class="dark-card" href="/contacto.html" style="background:linear-gradient(145deg,#0a1628,#152340);">
+</div>
+<div class="dark-card" style="background:linear-gradient(145deg,#0a1628,#152340);">
 <div class="dark-card-content" style="justify-content:center;align-items:center;text-align:center;">
 <span style="font-size:2.5rem;display:block;margin-bottom:12px;">📞</span>
 <h3>¿Cuál es su situación jurídica?</h3>
 <p>Explique lo que le pasa por teléfono y en pocos minutos sabrá, sin compromiso, si su caso tiene solución, cómo se plantea y cuánto le va a costar.</p>
-<span class="dark-card-link" style="justify-content:center;">Solicitar valoración →</span>
+<a class="dark-card-link" href="/contacto.html" style="justify-content:center;">Solicitar valoración →</a>
 </div>
-</a>
+</div>
 </div>
 </div>
 </section>

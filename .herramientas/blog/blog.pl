@@ -38,6 +38,9 @@ sub hoy { my @t = localtime; sprintf '%04d-%02d-%02d', $t[5] + 1900, $t[4] + 1, 
 sub texto { my $h = shift; $h =~ s/<[^>]+>//g;
   my %e = (amp => '&', lt => '<', gt => '>', quot => '"', nbsp => ' ', '#39' => "'");
   $h =~ s/&(amp|lt|gt|quot|nbsp|#39);/$e{$1}/g; $h =~ s/\s+/ /g; $h =~ s/^ | $//g; $h }
+# Texto alternativo de la foto de un artículo: su título (H1) en texto plano, escapado para un atributo.
+# Bing Site Scan avisa de las imágenes con alt="" (05/12), y el alt ayuda en la búsqueda de imágenes.
+sub alt_foto { my $x = texto(shift // ''); $x =~ s/&/&amp;/g; $x =~ s/"/&quot;/g; $x =~ s/</&lt;/g; $x }
 
 # ---------- calendario ----------
 my $CAL = "$HERR/calendario.txt";
@@ -100,7 +103,8 @@ for my $s (@pub) {
   # Foto del artículo (la misma de la portada y de la home) en la imagen de la barra lateral, encima del nombre del abogado
   $t =~ s{<figure class="post-foto">.*?</figure>\s*}{}s;
   { my $src = imagen($s);
-    $t =~ s{(<div class="sidebar-abogado">)<img[^>]*>}{$1<img alt="" decoding="async" height="540" loading="lazy" src="$src" width="960"/>}
+    my ($hh) = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s; my $alt = alt_foto($hh);
+    $t =~ s{(<div class="sidebar-abogado">)<img[^>]*>}{$1<img alt="$alt" decoding="async" height="540" loading="lazy" src="$src" width="960"/>}
       or push @avisos, "$s: sin imagen en la barra lateral (.sidebar-abogado), no se ha puesto la foto"; }
   # Datos para la portada, el sitemap y las páginas de servicio
   my ($h1)   = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s;
@@ -129,8 +133,8 @@ sub esc { my $x = shift; $x =~ s/&(?!amp;|lt;|gt;|quot;|#)/&amp;/g; $x }
 { my $t = leer("$HERR/plantilla-portada.html");
   my $cards = join '', map { my $m = $meta{$_};
     my $tag = $m->{sec} =~ /penal/i ? 'tag-penal' : 'tag-familia';
-    my $src = imagen($_);
-    qq{<article class="blog-card"><a aria-hidden="true" href="/blog/$_.html" tabindex="-1"><img alt="" class="blog-card-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/></a><span class="tag $tag">$m->{sec}</span><h2><a href="/blog/$_.html">$m->{h1}</a></h2><p>$m->{desc}</p><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time></article>} } @orden;
+    my $src = imagen($_); my $alt = alt_foto($m->{h1});
+    qq{<article class="blog-card"><a aria-hidden="true" href="/blog/$_.html" tabindex="-1"><img alt="$alt" class="blog-card-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/></a><span class="tag $tag">$m->{sec}</span><h2><a href="/blog/$_.html">$m->{h1}</a></h2><p>$m->{desc}</p><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time></article>} } @orden;
   $t =~ s{(<div class="blog-grid">).*?(?=</div></div>\s*</main>)}{$1$cards}s or die "plantilla de portada sin blog-grid\n";
   $t =~ s{(<script type="application/ld\+json">)(.*?)(</script>)}{
     my ($a, $j, $c) = ($1, $2, $3); my $d = $J->decode($j);
@@ -174,7 +178,8 @@ for my $f (glob "$ROOT/*.html") {
   if ($base eq 'index.html' && $t =~ /<!-- blog-home:inicio -->/) {
     my @ult = @orden[0 .. ($#orden < 11 ? $#orden : 11)];
     my $cards = join '', map { my $m = $meta{$_}; my ($img) = grep { -e "$ROOT/assets/img/blog/$_" } "$_.webp", "$_.jpg", "$_.png", "$_.svg"; $img //= 'blog.svg';  # una foto (webp/jpg/png) tiene preferencia sobre la ilustración
-      qq{<li class="blog-home-card"><a class="blog-home-link" href="/blog/$_.html"><img alt="" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/$img" width="640"/><span class="blog-home-body"><span class="blog-home-tag">$m->{sec}</span><span class="blog-home-title">$m->{h1}</span><span class="blog-home-desc">$m->{desc}</span><span class="blog-home-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @ult;
+      my $alt = alt_foto($m->{h1});
+      qq{<li class="blog-home-card"><a class="blog-home-link" href="/blog/$_.html"><img alt="$alt" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/$img" width="640"/><span class="blog-home-body"><span class="blog-home-tag">$m->{sec}</span><span class="blog-home-title">$m->{h1}</span><span class="blog-home-desc">$m->{desc}</span><span class="blog-home-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @ult;
     my $total = scalar @orden;
     my $home = qq{<!-- blog-home:inicio --><div class="blog-home-carrusel"><button aria-controls="blog-home-pista" aria-label="Artículos anteriores" class="blog-home-flecha blog-home-prev" disabled type="button"><span aria-hidden="true">‹</span></button><ul aria-label="Artículos del blog" class="blog-home-grid" id="blog-home-pista" tabindex="0">$cards</ul><button aria-controls="blog-home-pista" aria-label="Artículos siguientes" class="blog-home-flecha blog-home-next" type="button"><span aria-hidden="true">›</span></button></div><div class="blog-home-barra"><p>Hay <strong>$total artículos</strong> publicados sobre penal, familia, herencias y civil.</p><a class="blog-home-btn" href="/blog/">Ver todos los artículos del blog →</a></div><!-- blog-home:fin -->};
     $t =~ s{<!-- blog-home:inicio -->.*?<!-- blog-home:fin -->}{$home}s;

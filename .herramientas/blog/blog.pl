@@ -40,6 +40,21 @@ sub texto { my $h = shift; $h =~ s/<[^>]+>//g;
   $h =~ s/&(amp|lt|gt|quot|nbsp|#39);/$e{$1}/g; $h =~ s/\s+/ /g; $h =~ s/^ | $//g; $h }
 # Texto alternativo de la foto de un artículo: su título (H1) en texto plano, escapado para un atributo.
 # Bing Site Scan avisa de las imágenes con alt="" (05/12), y el alt ayuda en la búsqueda de imágenes.
+# Quita de $t el <div> que empieza en $marca, con todo lo que contiene
+sub quitar_div {
+  my ($t, $marca) = @_;
+  my $ini = index($t, $marca); return $t if $ini < 0;
+  my ($pos, $prof) = ($ini, 0);
+  while ($t =~ m{(<div\b|</div>)}g) {
+    next if $-[0] < $ini;
+    $prof += $1 eq '</div>' ? -1 : 1;
+    if ($prof == 0) { $pos = $+[0]; last }
+  }
+  return $t if $prof;
+  my $resto = substr($t, $pos); $resto =~ s/^[ \t]*\n//;
+  return substr($t, 0, $ini) . $resto;
+}
+
 sub alt_foto { my $x = texto(shift // ''); $x =~ s/&/&amp;/g; $x =~ s/"/&quot;/g; $x =~ s/</&lt;/g; $x }
 
 # ---------- calendario ----------
@@ -100,12 +115,16 @@ for my $s (@pub) {
     my @g = grep { !($_->{'@type'} eq 'FAQPage' && !@faq) } @{ $d->{'@graph'} };
     $_->{mainEntity} = \@faq for grep { $_->{'@type'} eq 'FAQPage' } @g;
     $d->{'@graph'} = \@g; $a . $J->encode($d) . $c }se;
-  # Foto del artículo (la misma de la portada y de la home) en la imagen de la barra lateral, encima del nombre del abogado
+  # Foto del artículo (la misma de la portada y de la home): va en la cabecera, a dos columnas, como en las páginas de área.
+  # La tarjeta lateral del abogado, que antes llevaba la foto, se quita entera (el autor ya figura en la firma).
   $t =~ s{<figure class="post-foto">.*?</figure>\s*}{}s;
+  $t = quitar_div($t, '<div class="sidebar-abogado">');
   { my $src = imagen($s);
     my ($hh) = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s; my $alt = alt_foto($hh);
-    $t =~ s{(<div class="sidebar-abogado">)<img[^>]*>}{$1<img alt="$alt" decoding="async" height="540" loading="lazy" src="$src" width="960"/>}
-      or push @avisos, "$s: sin imagen en la barra lateral (.sidebar-abogado), no se ha puesto la foto"; }
+    my $foto = qq{<div class="hero-a-foto">\n<img alt="$alt" decoding="async" fetchpriority="high" height="540" src="$src" width="960"/>\n}
+      . qq{<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Fernando José Robledillo</strong><span>Abogado colegiado nº 6631 del ICAGR</span></a>\n</div>\n};
+    $t =~ s{(<section[^>]*class="hero-[a-z]+">\s*<div class="container-rh"[^>]*>\n?)(.*?)([ \t]*</div>\s*</section>)}{$1<div class="hero-a">\n<div class="hero-a-texto">\n$2</div>\n$foto</div>\n$3}s
+      or push @avisos, "$s: no se ha podido poner la foto en la cabecera"; }
   # Datos para la portada, el sitemap y las páginas de servicio
   my ($h1)   = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s;
   my ($desc) = $t =~ m{<meta content="([^"]*)" name="description"/>};

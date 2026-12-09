@@ -195,3 +195,40 @@ details[open] .faq-chevron{transform:rotate(180deg);background:var(--gold);color
 /* Foto de cada artículo en las tarjetas de la portada del blog (la pone blog.pl) */
 .blog-card{overflow:hidden}
 .blog-card-img{display:block;width:calc(100% + 44px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-22px -22px 16px}
+
+/* ══ Disposición nueva de los artículos (dic. 2026, v1.7) ══ */
+/* Índice «En este artículo» en casillas numeradas */
+.content-col .indice-contenidos{border:0;background:var(--cream);border-radius:16px;padding:24px 24px 22px;margin:0 0 34px}
+.content-col .indice-contenidos .indice-titulo{font-size:.75rem;letter-spacing:.12em;color:#6b5a2e;margin-bottom:14px}
+.content-col .indice-contenidos ol{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;counter-reset:ind}
+.content-col .indice-contenidos li{counter-increment:ind;margin:0}
+.content-col .indice-contenidos a{display:flex;gap:12px;align-items:baseline;height:100%;background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:11px 14px;font-family:var(--font-ui);font-size:.92rem;font-weight:600;line-height:1.35;color:var(--navy);text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.content-col .indice-contenidos a::before{content:counter(ind,decimal-leading-zero);font-family:var(--font-display);font-weight:700;color:#8a6d2b;flex:none}
+.content-col .indice-contenidos a:hover,.content-col .indice-contenidos a:focus-visible{border-color:var(--gold);color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,22,40,.08)}
+@media (max-width:600px){.content-col .indice-contenidos ol{grid-template-columns:1fr}.content-col .indice-contenidos{padding:18px 16px 16px}}
+.content-col h2[id]{scroll-margin-top:110px}
+/* Cajas, tablas, tarjetas y preguntas con más relieve */
+.content-col .resumen-tldr{border-radius:16px;box-shadow:0 8px 24px rgba(10,22,40,.06)}
+.content-col .aviso{border-radius:14px}
+.content-col .tabla-datos-wrap{border-radius:16px;box-shadow:0 10px 30px rgba(10,22,40,.08)}
+.rel-card{transition:transform .25s ease,box-shadow .25s ease}
+.rel-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(10,22,40,.12)}
+.faq-accordion details.faq-item{border-radius:14px}
+.faq-accordion details.faq-item[open]{box-shadow:0 10px 28px rgba(10,22,40,.10)}
+/* Bloque de llamada del artículo, como banda destacada */
+.cta-articulo{background:linear-gradient(135deg,#071229 0%,#0d2050 100%);border-radius:16px;padding:34px 28px 30px;box-shadow:0 18px 44px rgba(10,22,40,.18)}
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion:no-preference){
+.n-anim .n-ver:not(.n-visto){opacity:0;transform:translateY(22px)}
+.n-anim .n-ver{transition:opacity .6s ease,transform .6s ease}
+}
+/* Cabecera del artículo en dos columnas, con su foto (como las páginas de área) */
+.hero-a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;position:relative;z-index:1}
+.hero-a-foto{position:relative;isolation:isolate;justify-self:end;width:100%;max-width:440px;margin:0 18px 18px 0}
+.hero-a-foto::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:18px;z-index:-1}
+.hero-a-foto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.hero-a-sello{position:absolute;left:-22px;bottom:18px;background:#fff;color:#0a1628;border-radius:12px;padding:10px 15px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-family:var(--font-ui);line-height:1.25;text-decoration:none}
+.hero-a-sello strong{display:block;font-size:.98rem;color:#0a1628}
+.hero-a-sello span{font-size:.78rem;color:#4b5563}
+a.hero-a-sello:hover,a.hero-a-sello:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:991.98px){.hero-a{grid-template-columns:1fr;gap:36px}.hero-a-foto{justify-self:center;max-width:360px;margin-right:0}.hero-a-sello{left:-10px}}

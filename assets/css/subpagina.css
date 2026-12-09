@@ -190,3 +190,33 @@ details[open] .faq-chevron { transform: rotate(180deg); background: var(--gold);
   .contenido { padding: 32px 0 40px; }
   .caja { padding: 20px 18px 14px; }
 }
+
+/* ══ Disposición nueva de las subpáginas (dic. 2026, v1.3) ══ */
+/* Índice «En esta página» en casillas numeradas */
+.contenido .indice-contenidos { border: 0; background: var(--cream); border-radius: 16px; padding: 24px 24px 22px; margin: 0 0 34px; }
+.contenido .indice-contenidos .indice-titulo { display: block; font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.contenido .indice-contenidos ol { list-style: none; margin: 0; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; counter-reset: ind; }
+.contenido .indice-contenidos li { counter-increment: ind; margin: 0; }
+.contenido .indice-contenidos a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid var(--gray-200); border-radius: 12px; padding: 11px 14px; font-family: var(--font-ui); font-size: 0.92rem; font-weight: 600; line-height: 1.35; color: var(--navy); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.contenido .indice-contenidos a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display); font-weight: 700; color: #8a6d2b; flex: none; }
+.contenido .indice-contenidos a:hover, .contenido .indice-contenidos a:focus-visible { border-color: var(--gold); color: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 600px) { .contenido .indice-contenidos ol { grid-template-columns: 1fr; } .contenido .indice-contenidos { padding: 18px 16px 16px; } }
+.contenido h2[id] { scroll-margin-top: 110px; }
+
+/* Cajas, tablas y preguntas con más relieve */
+.contenido .caja { border-radius: 16px; box-shadow: 0 8px 24px rgba(10,22,40,0.06); }
+.contenido .tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); }
+
+/* Bloque final de llamada, como banda destacada */
+.cta-cierre { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid var(--gold); border-radius: 16px; padding: 40px 28px 36px; box-shadow: 0 18px 44px rgba(10,22,40,0.18); }
+.cta-cierre-titulo { font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+.cta-cierre-botones a { border-radius: 10px; transition: transform .2s; }
+.cta-cierre-botones a:hover { transform: translateY(-2px); }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease; }
+}

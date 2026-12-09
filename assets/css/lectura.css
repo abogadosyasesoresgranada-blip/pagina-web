@@ -121,3 +121,6 @@ body .guia-divorcio-inner h3, body .fiscal-andalucia h2 { font-size: var(--fs-h3
 /* 15. Titulares y botones que no deben salirse de su caja */
 body .hero-h1 { white-space: normal; text-wrap: balance; }
 @media (max-width: 380px) { body .btn-urgencia { white-space: normal; text-align: center; padding-left: 16px; padding-right: 16px; } }
+
+/* 9. Firma «Redactado y revisado por…»: en letra más pequeña que el texto (v1.1) */
+body .page-reviewed-by, body .autor-caja p, body .autor-caja p a { font-size: 0.92rem; line-height: 1.55; }

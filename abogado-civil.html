@@ -1112,6 +1112,70 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
+<style>
+/* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
+.hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-a-texto > div[style*="max-width"] { max-width: none !important; }
+.hero-a-foto { position: relative; isolation: isolate; justify-self: end; width: 100%; max-width: 400px; margin: 0 18px 18px 0; }
+.hero-a-foto::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold, #bfa15f); border-radius: 18px; z-index: -1; }
+.hero-a-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.45); }
+.hero-a-sello { position: absolute; left: -22px; bottom: 22px; background: #ffffff; color: #0a1628; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-family: var(--font-ui, sans-serif); line-height: 1.25; text-decoration: none; }
+.hero-a-sello strong { display: block; font-size: 1rem; color: #0a1628; }
+.hero-a-sello span { font-size: 0.8rem; color: #4b5563; }
+a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--gold, #bfa15f); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .hero-a { grid-template-columns: 1fr; gap: 40px; }
+  .hero-a-foto { justify-self: center; max-width: 340px; margin-right: 0; }
+  .hero-a-sello { left: -10px; }
+}
+
+/* ══ Disposición nueva del contenido (propuesta) ══ */
+/* Índice «En esta página» */
+.n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
+.n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
+.n-indice li { counter-increment: ind; }
+.n-indice a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-family: var(--font-ui, sans-serif); font-size: 0.93rem; font-weight: 600; line-height: 1.35; color: #0a1628; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.n-indice a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display, serif); font-weight: 700; color: #8a6d2b; flex: none; }
+.n-indice a:hover, .n-indice a:focus-visible { border-color: #bfa15f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 991.98px) { .n-indice ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .n-indice ol { grid-template-columns: 1fr; } }
+main h2[id] { scroll-margin-top: 110px; }
+
+/* Tarjetas, cajas y tablas con más relieve */
+.servicio-card, .pilar-card, .delito-card, .proceso-step, .razon-item, .caja { border-radius: 16px !important; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease; }
+.servicio-card:hover, .pilar-card:hover, .delito-card:hover, .proceso-step:hover, .razon-item:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; overflow: hidden; transition: box-shadow .2s; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); border-left: 3px solid #bfa15f; }
+
+/* Banda de llamada antes de las preguntas frecuentes */
+.n-banda { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid #bfa15f; padding: 64px 0; text-align: center; }
+.n-banda h2 { color: #ffffff !important; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 12px; }
+.n-banda p { font-family: var(--font-ui, sans-serif); color: rgba(255,255,255,0.86); max-width: 640px; margin: 0 auto 26px; }
+.n-banda-botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.n-banda-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, sans-serif); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: transform .2s; }
+.n-banda-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.n-banda-btn.tel { background: #bfa15f; color: #0a1628 !important; }
+.n-banda-btn.wa { background: #0B7A5E; color: #ffffff !important; }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+}
+/* Familia: las tres tarjetas «por qué este despacho» en una fila, a todo el ancho */
+@media (min-width: 1025px) {
+  .p-abogado-de-familia-granada .main-layout > article.content-col { display: block; }
+  .p-abogado-de-familia-granada .main-layout > article.content-col > section,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
+}
+/* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
+.p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1190,9 +1254,11 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a href="/blog/">Blog jurídico</a>
 </nav>
 </header>
-<main id="contenido-principal">
+<main class="p-abogado-civil" id="contenido-principal">
 <section aria-label="Abogado civil en Granada" class="hero-civil">
 <div class="container-rh">
+<div class="hero-a">
+<div class="hero-a-texto">
 <div style="max-width:680px;">
 <h1 class="hero-h1">
                     Abogado civil e inmobiliario
@@ -1213,6 +1279,12 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 </div>
 </div>
+<div class="hero-a-foto">
+<img alt="Apretón de manos sobre una mesa junto a una balanza de la justicia, un mazo judicial y una maqueta de vivienda, con el rótulo «Derecho civil»" decoding="async" fetchpriority="high" height="200" src="/assets/img/Abogado-civil-granada.webp" width="300"/>
+<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Derecho civil</strong><span>Fernando José Robledillo · Colegiado nº 6631</span></a>
+</div>
+</div>
+</div>
 </section>
 <nav aria-label="Ruta de navegación" class="breadcrumb-nav">
 <div class="container-rh">
@@ -1227,11 +1299,8 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ol>
 </div>
 </nav>
-<div class="container-rh">
-<div class="main-layout">
-<article class="content-col">
-<nav aria-labelledby="indice-abogado-civil" class="indice-contenidos">
-<span class="indice-titulo" id="indice-abogado-civil">En esta página</span>
+<nav aria-label="En esta página" class="n-indice"><div class="container-rh">
+<p class="n-indice-titulo">En esta página</p>
 <ol>
 <li><a href="#rentabilidad">¿Vale la pena demandar?</a></li>
 <li><a href="#servicios-civil">Asuntos de civil e inmobiliario</a></li>
@@ -1239,9 +1308,12 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
 <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
 </ol>
-</nav>
+</div></nav>
+<div class="container-rh">
+<div class="main-layout">
+<article class="content-col">
 <h2 class="tabla-titulo">Plazos para reclamar en vía civil</h2>
-<div class="tabla-datos-wrap">
+<div class="tabla-datos-wrap n-ver">
 <table aria-label="Plazos para reclamar en vía civil" class="tabla-datos">
 <thead><tr><th scope="col">Qué se reclama</th><th scope="col">Plazo</th><th scope="col">Desde cuándo cuenta</th><th scope="col">Artículo</th></tr></thead>
 <tbody>
@@ -1276,15 +1348,6 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p>Análisis del contrato, facturas y documentación. Diagnóstico realista de rentabilidad. Presupuesto cerrado. Se descuenta si finalmente encarga el asunto.</p>
 <a class="btn-consulta" href="tel:+34958194663" style="padding:10px 16px;">Reservar cita</a>
 </div>
-<div class="sidebar-abogado">
-<img alt="Apretón de manos sobre una mesa junto a una balanza de la justicia, un mazo judicial y una maqueta de vivienda, con el rótulo «Derecho civil»" decoding="async" height="200" loading="lazy" src="/assets/img/Abogado-civil-granada.webp" width="300"/>
-<div class="sidebar-abogado-body">
-<h3>Abogado civil</h3>
-<span class="abogado-name">Fernando J. Robledillo Melguizo</span>
-<span class="abogado-colegial">Colegiado ICAGR nº 6631</span>
-<p>Lleva su caso personalmente, de principio a fin y sin intermediarios, en los juzgados de Granada.</p>
-</div>
-</div>
 </aside>
 </div>
 </div>
@@ -1299,63 +1362,63 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <h2 class="h2-banda centrado" id="servicios-civil">Abogado de derecho civil e inmobiliario en Granada</h2>
 <p style="font-family:var(--font-ui);color:var(--text-muted);margin-bottom:18px;">Defensa de los derechos de los clientes en toda materia civil e inmobiliaria: alquileres, compraventas, comunidades de propietarios, relaciones contractuales, obligaciones entre particulares, conflictos patrimoniales y litigios entre personas físicas o empresas ante los Juzgados de Primera Instancia de Granada (hoy Secciones del Tribunal de Instancia de Granada).</p>
 <div class="servicios-grid tarjetas tres">
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🏠</div>
 <h3>Arrendamientos Urbanos</h3>
 <p>Un buen contrato de alquiler le evita la mayoría de los problemas antes de que lleguen. Se redacta pensando en usted —vivienda habitual, estudiantes o turístico—, con asesoramiento en las subidas de renta y reclamación de las rentas impagadas o la fianza que no le devuelven.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🔑</div>
 <h3>Desahucios por Impago</h3>
 <p>Cada mes que el inquilino sigue dentro sin pagar es dinero que difícilmente recuperará. Se prepara el requerimiento previo para que no pueda frenar el desahucio pagando a última hora y se presenta la demanda cuanto antes. Si es usted el inquilino, también se le defiende, incluida la situación de vulnerabilidad.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">💸</div>
 <h3>Reclamación de Deudas entre Particulares</h3>
 <p>Prestó dinero a un conocido o firmó un contrato que la otra parte no cumple. Se reclama por burofax y, si no responde, por el monitorio, que lleva directamente al embargo si el deudor no se opone.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">📝</div>
 <h3>Contratos Incumplidos y Resolución</h3>
 <p>Una obra que no se termina, un servicio mal prestado o unas arras que la otra parte no respeta. Puede <a class="enlace-tema" href="/blog/incumplimiento-contrato-resolucion-indemnizacion.html">exigir que cumpla o dar el contrato por terminado</a>, y en los dos casos reclamar los daños que le ha causado (art. 1124 CC).</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🏚️</div>
 <h3>Vicios Ocultos en Viviendas y Vehículos
                             <span class="servicio-badge alerta">Plazo 6 meses</span></h3>
 <p>Compró una casa o un coche y al poco aparecen defectos graves que nadie le contó. Con un perito se demuestra que ya existían antes de la venta, pero hay que darse prisa: si compró a un particular, el plazo es de solo 6 meses desde la entrega.</p>
 </div>
-<div class="servicio-card tarjeta" id="conflictos-vecinales">
+<div class="servicio-card tarjeta n-ver" id="conflictos-vecinales">
 <div aria-hidden="true" class="tarjeta-icono">🏢</div>
 <h3>Conflictos vecinales, propiedad horizontal y comunidades de propietarios y de vecinos</h3>
 <p>Ruidos que no le dejan dormir, un vecino que no paga sus cuotas, obras sin permiso en elementos comunes o un acuerdo de la Junta que le perjudica. La mayoría se resuelven sin pleitear, y desde abril de 2025 intentar un acuerdo es además obligatorio antes de demandar.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">💧</div>
 <h3>Daños a Vivienda y Responsabilidad Civil</h3>
 <p>Goteras, humedades o una inundación que viene del piso de arriba, o una obra que le ha dejado la casa peor que estaba. Con un informe pericial se cuantifica el daño y se reclama a quien lo causó y a su seguro. Tiene 1 año para hacerlo.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">📏</div>
 <h3>Lindes, Servidumbres y Conflictos de Propiedad</h3>
 <p>Un vecino que mueve la linde, le cierra el paso a su finca o construye invadiendo su terreno. Su propiedad se defiende con acciones de deslinde, servidumbres de paso y reclamaciones por obras que la invaden.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🤝</div>
 <h3>Extinción de Condominio</h3>
 <p>¿Tiene una casa a medias con su expareja o con sus hermanos y no hay forma de ponerse de acuerdo? Nadie está obligado a seguir así. Se desbloquean inmuebles compartidos tras un <a class="enlace-tema" href="/abogado-de-familia-granada.html">divorcio</a> o una <a class="enlace-tema" href="/abogado-herencias-granada.html">herencia</a>. Se interpone la demanda de división de la cosa común (arts. 400 y 404 del Código Civil) para adjudicar la vivienda a uno de los copropietarios con compensación económica o, si no hay acuerdo, forzar su venta en pública subasta.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🖋️</div>
 <h3>Compraventa de Vivienda, Arras y Contratos</h3>
 <p>Comprar o vender una casa es la operación más cara de su vida, y un contrato de arras mal hecho puede costarle la señal. Con asesoramiento en derecho inmobiliario, se redactan y revisan arras (art. 1454 CC), compraventas, opciones de compra y alquileres desde 100 € + IVA, comprobando antes las cargas en el Registro de la Propiedad.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🏛️</div>
 <h3>Expedientes de Dominio, Inmatriculación y Retracto</h3>
 <p>¿Una finca de la familia que no está a su nombre en el Registro y no puede vender ni hipotecar? Se regulariza con el expediente de dominio, la reanudación del tracto o la usucapión. Y si quiere ejercer un derecho de retracto, ojo: solo hay 9 días (art. 1524 CC).</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🏗️</div>
 <h3>Defectos Constructivos (LOE) y Doctrina <em>Aliud Pro Alio</em></h3>
 <p>Grietas, humedades o calidades que no son las que le prometieron en su vivienda nueva. Se reclama a la promotora, la constructora y los técnicos dentro de las garantías de 1, 3 y 10 años de la Ley de Ordenación de la Edificación, y por incumplimiento del contrato (art. 1101 CC).</p>
@@ -1410,7 +1473,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </section>
 </div>
 <section class="section-rh" id="servicios-relacionados" style="padding:48px 0"><div class="container-rh"><h2>Otras materias jurídicas relacionadas</h2><p>El derecho civil es la base de casi todo lo demás. Estas son las materias que también lleva este <a class="enlace-tema" href="/">despacho de abogados en Granada</a>:</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;"><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-de-familia-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de familia en Granada</a><p style="margin:0;line-height:1.45;">¿Quién se queda la casa tras la separación? El uso de la vivienda familiar se decide en el juzgado de familia; el reparto de la propiedad, si no hay acuerdo, en el civil. Se llevan las dos vías.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-herencias-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Herencias y sucesiones en Granada</a><p style="margin:0;line-height:1.45;">¿La casa viene de una herencia y un hermano no firma? Primero hay que repartir la herencia, y se le ayuda a desbloquearla aunque alguien se niegue.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-penalista-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de Derecho Penal en Granada</a><p style="margin:0;line-height:1.45;">¿El que no le paga le engañó desde el principio o está escondiendo sus bienes? Puede ser estafa o alzamiento de bienes, y la vía penal a veces recupera más y antes que la civil.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-derecho-administrativo.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado administrativo en Granada</a><p style="margin:0;line-height:1.45;">¿El piso que acaba de comprar tiene una orden de demolición o una sanción urbanística pendiente? Se le defiende frente al Ayuntamiento y, si el vendedor se lo ocultó, también frente a él.</p></div></div></div></section>
-<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid"><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/reclamar-deuda-procedimiento-monitorio.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Requisitos para reclamar una deuda por juicio monitorio</span><span class="blog-rel-desc">Cómo reclamar una deuda impagada por el procedimiento monitorio: qué deudas admite, qué documentos exige, cuándo hace falta abogado y qué pasa si se opone.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/desahucio-impago-alquiler-plazos-fases.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Desahucio por impago de alquiler: cuándo demandar y fases del juicio</span><span class="blog-rel-desc">Desahucio por impago o fin de contrato de alquiler: cuándo demandar, requerimiento de pago, enervación, fases del juicio y lanzamiento tras el RDL 29/2026.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/incumplimiento-contrato-resolucion-indemnizacion.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Incumplimiento de contrato: exigir el cumplimiento o pedir la resolución</span><span class="blog-rel-desc">Si la otra parte incumple una compraventa, unas arras o un servicio: exigir el cumplimiento o resolver, el burofax, la mora y los daños que puede reclamar.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/desahucio-precario-familiar.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Un familiar vive en mi casa y no se quiere ir: el desahucio por precario</span><span class="blog-rel-desc">Hijo, hermano, expareja o coheredero que ocupa su vivienda sin pagar: qué es el precario, cómo se recupera la casa en Granada y qué requisitos hay.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li></ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin --><section aria-labelledby="faq-civil-title" class="faq-section" id="preguntas-frecuentes">
+<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid"><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/reclamar-deuda-procedimiento-monitorio.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Requisitos para reclamar una deuda por juicio monitorio</span><span class="blog-rel-desc">Cómo reclamar una deuda impagada por el procedimiento monitorio: qué deudas admite, qué documentos exige, cuándo hace falta abogado y qué pasa si se opone.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/desahucio-impago-alquiler-plazos-fases.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Desahucio por impago de alquiler: cuándo demandar y fases del juicio</span><span class="blog-rel-desc">Desahucio por impago o fin de contrato de alquiler: cuándo demandar, requerimiento de pago, enervación, fases del juicio y lanzamiento tras el RDL 29/2026.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/incumplimiento-contrato-resolucion-indemnizacion.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Incumplimiento de contrato: exigir el cumplimiento o pedir la resolución</span><span class="blog-rel-desc">Si la otra parte incumple una compraventa, unas arras o un servicio: exigir el cumplimiento o resolver, el burofax, la mora y los daños que puede reclamar.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/desahucio-precario-familiar.html"><span class="blog-rel-tag">Civil e inmobiliario</span><span class="blog-rel-title">Un familiar vive en mi casa y no se quiere ir: el desahucio por precario</span><span class="blog-rel-desc">Hijo, hermano, expareja o coheredero que ocupa su vivienda sin pagar: qué es el precario, cómo se recupera la casa en Granada y qué requisitos hay.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li></ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin --><section aria-labelledby="n-banda-titulo" class="n-banda"><div class="container-rh">
+<h2 id="n-banda-titulo">¿Tiene una deuda que reclamar o un conflicto de vivienda?</h2>
+<p>La primera valoración por teléfono es gratuita: en unos minutos sabrá qué puede hacerse y cuánto costaría.</p>
+<div class="n-banda-botones">
+<a class="n-banda-btn tel" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
+<a class="n-banda-btn wa" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20un%20asunto%20civil" rel="noopener" target="_blank">Enviar WhatsApp</a>
+</div>
+</div></section>
+<section aria-labelledby="faq-civil-title" class="faq-section" id="preguntas-frecuentes">
 <div class="container-rh">
 <h2 class="faq-section-title" id="faq-civil-title">Preguntas frecuentes sobre Derecho Civil e Inmobiliario</h2>
 <p class="faq-section-sub">Respuestas directas a las dudas más habituales antes de iniciar una reclamación civil.</p>
@@ -1588,5 +1659,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
 </div>
 </div>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('n-anim');
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('n-visto'); o.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.n-ver').forEach(function (el) { o.observe(el); });
+})();
+</script>
 </body>
 </html>

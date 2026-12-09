@@ -1277,6 +1277,70 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 .abogado-data-list li > *, .faq-item summary > * { min-width: 0; overflow-wrap: anywhere; }</style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
+<style>
+/* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
+.hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-a-texto > div[style*="max-width"] { max-width: none !important; }
+.hero-a-foto { position: relative; isolation: isolate; justify-self: end; width: 100%; max-width: 400px; margin: 0 18px 18px 0; }
+.hero-a-foto::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold, #bfa15f); border-radius: 18px; z-index: -1; }
+.hero-a-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.45); }
+.hero-a-sello { position: absolute; left: -22px; bottom: 22px; background: #ffffff; color: #0a1628; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-family: var(--font-ui, sans-serif); line-height: 1.25; text-decoration: none; }
+.hero-a-sello strong { display: block; font-size: 1rem; color: #0a1628; }
+.hero-a-sello span { font-size: 0.8rem; color: #4b5563; }
+a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--gold, #bfa15f); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .hero-a { grid-template-columns: 1fr; gap: 40px; }
+  .hero-a-foto { justify-self: center; max-width: 340px; margin-right: 0; }
+  .hero-a-sello { left: -10px; }
+}
+
+/* ══ Disposición nueva del contenido (propuesta) ══ */
+/* Índice «En esta página» */
+.n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
+.n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
+.n-indice li { counter-increment: ind; }
+.n-indice a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-family: var(--font-ui, sans-serif); font-size: 0.93rem; font-weight: 600; line-height: 1.35; color: #0a1628; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.n-indice a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display, serif); font-weight: 700; color: #8a6d2b; flex: none; }
+.n-indice a:hover, .n-indice a:focus-visible { border-color: #bfa15f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 991.98px) { .n-indice ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .n-indice ol { grid-template-columns: 1fr; } }
+main h2[id] { scroll-margin-top: 110px; }
+
+/* Tarjetas, cajas y tablas con más relieve */
+.servicio-card, .pilar-card, .delito-card, .proceso-step, .razon-item, .caja { border-radius: 16px !important; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease; }
+.servicio-card:hover, .pilar-card:hover, .delito-card:hover, .proceso-step:hover, .razon-item:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; overflow: hidden; transition: box-shadow .2s; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); border-left: 3px solid #bfa15f; }
+
+/* Banda de llamada antes de las preguntas frecuentes */
+.n-banda { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid #bfa15f; padding: 64px 0; text-align: center; }
+.n-banda h2 { color: #ffffff !important; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 12px; }
+.n-banda p { font-family: var(--font-ui, sans-serif); color: rgba(255,255,255,0.86); max-width: 640px; margin: 0 auto 26px; }
+.n-banda-botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.n-banda-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, sans-serif); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: transform .2s; }
+.n-banda-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.n-banda-btn.tel { background: #bfa15f; color: #0a1628 !important; }
+.n-banda-btn.wa { background: #0B7A5E; color: #ffffff !important; }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+}
+/* Familia: las tres tarjetas «por qué este despacho» en una fila, a todo el ancho */
+@media (min-width: 1025px) {
+  .p-abogado-de-familia-granada .main-layout > article.content-col { display: block; }
+  .p-abogado-de-familia-granada .main-layout > article.content-col > section,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
+}
+/* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
+.p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1355,9 +1419,11 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a href="/blog/">Blog jurídico</a>
 </nav>
 </header>
-<main id="contenido-principal">
+<main class="p-abogado-herencias-granada" id="contenido-principal">
 <section aria-label="Abogado de herencias en Granada" class="hero-herencias">
 <div class="container-rh">
+<div class="hero-a">
+<div class="hero-a-texto">
 <div style="max-width: 680px;">
 <h1 class="hero-h1">
                     Abogado herencias
@@ -1379,6 +1445,12 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 </div>
 </div>
+<div class="hero-a-foto">
+<img alt="Documento titulado «Última voluntad» junto a una balanza de la justicia, una llave antigua y varios billetes" decoding="async" fetchpriority="high" height="200" src="/assets/img/Abogados-herencias-Granada.webp" width="300"/>
+<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Herencias</strong><span>Fernando José Robledillo · Colegiado nº 6631</span></a>
+</div>
+</div>
+</div>
 </section>
 <nav aria-label="Ruta de navegación" class="breadcrumb-nav">
 <div class="container-rh">
@@ -1393,20 +1465,21 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ol>
 </div>
 </nav>
-<div class="container-rh">
-<div class="main-layout">
-<article class="content-col">
-<nav aria-labelledby="indice-abogado-herencias-granada" class="indice-contenidos">
-<span class="indice-titulo" id="indice-abogado-herencias-granada">En esta página</span>
+<nav aria-label="En esta página" class="n-indice"><div class="container-rh">
+<p class="n-indice-titulo">En esta página</p>
 <ol>
 <li><a href="#bonificacion-sucesiones">Impuesto de Sucesiones: bonificación del 99 %</a></li>
 <li><a href="#servicios-herencias">Servicios de herencias y sucesiones</a></li>
 <li><a href="#proceso-herencia">Cómo se tramita su herencia, paso a paso</a></li>
 <li><a href="#coste-herencia">Cuánto cuesta hacer una herencia</a></li>
-<li><a href="#desbloqueo-herencia">Si un heredero se niega a firmar</a></li><li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
+<li><a href="#desbloqueo-herencia">Si un heredero se niega a firmar</a></li>
+<li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
 <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
 </ol>
-</nav>
+</div></nav>
+<div class="container-rh">
+<div class="main-layout">
+<article class="content-col">
 <div aria-label="Información fiscal importante" class="fiscal-andalucia" id="bonificacion-sucesiones" role="note">
 <h2>
 <span>💰</span>
@@ -1417,7 +1490,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p>Lo que de verdad cuesta dinero son los errores: presentar fuera de plazo, valorar mal los inmuebles o olvidar la plusvalía. Por eso se presentan los <strong>modelos 650 y 660 ante la Agencia Tributaria de Andalucía</strong> (Gerencia Provincial de Granada) y la <strong>plusvalía municipal</strong> ante el Ayuntamiento donde esté cada inmueble —Granada capital, Armilla, Ogíjares, La Zubia, Huétor Vega…—, eligiendo el cálculo más favorable, dentro de los <strong>6 meses</strong> desde el fallecimiento (o pidiendo prórroga antes del 5.º mes). Si el inmueble no ha ganado valor desde que lo adquirió el fallecido, no hay plusvalía que pagar (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214#a104" rel="noopener nofollow" target="_blank">art. 104.5 TRLRHL</a>), aunque hay que acreditarlo ante el Ayuntamiento. Y los inmuebles se valoran bien desde el principio, para evitar comprobaciones de Hacienda y pagar menos IRPF el día que los venda.</p>
 </div>
 <p class="tabla-titulo">Impuesto de Sucesiones en Andalucía, por grupo de parentesco</p>
-<div class="tabla-datos-wrap">
+<div class="tabla-datos-wrap n-ver">
 <table aria-label="Impuesto de Sucesiones en Andalucía, por grupo de parentesco" class="tabla-datos">
 <thead><tr><th scope="col">Grupo</th><th scope="col">Quién entra</th><th scope="col">Reducción por parentesco</th><th scope="col">Bonificación en cuota</th></tr></thead>
 <tbody>
@@ -1447,16 +1520,6 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p>Análisis del caudal hereditario, testamento y fiscalidad. Presupuesto de honorarios cerrado antes de comprometerse. Se descuenta si contrata el servicio.</p>
 <a class="btn-consulta" href="tel:+34958194663" style="padding:10px 16px;">Reservar cita</a>
 </div>
-<div class="sidebar-abogado">
-<img alt="Documento titulado «Última voluntad» junto a una balanza de la justicia, una llave antigua y varios billetes" decoding="async" height="200" loading="lazy" src="/assets/img/Abogados-herencias-Granada.webp" width="300"/>
-<div class="sidebar-abogado-body">
-<h3>Su abogado de herencias en Granada</h3>
-<span class="abogado-name">Fernando J. Robledillo Melguizo</span>
-<span class="abogado-colegial">Colegiado ICAGR nº 6631</span>
-<p>Lleva su herencia personalmente, de principio a fin y sin intermediarios, en las notarías y juzgados de Granada.</p>
-<ul class="abogado-data-list"><li>📍 Despacho en C. Torre de Machuca, 4, Local 1, Zaidín (18007 Granada)</li><li>🏛️ Actuación en notarías, Registros de la Propiedad y Juzgados de Primera Instancia de Granada (La Caleta)</li></ul>
-</div>
-</div>
 <div style="background:var(--cream); border-radius:var(--radius-sm); padding:16px 18px; border:1px solid var(--gray-200);">
 <p style="font-family:var(--font-ui);font-size:0.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:10px;">Servicios relacionados</p>
 <p style="font-family:var(--font-ui);margin:0;line-height:2;">
@@ -1472,38 +1535,38 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <h2 class="h2-banda centrado" id="servicios-herencias">Abogado experto en herencias y sucesiones en Granada</h2>
 <p class="servicios-herencias-intro">Sea una herencia sencilla o una con hermanos enfrentados, el objetivo es el mismo: cerrarla en plazo, sin pagar de más y sin que nadie la bloquee. Más de 15 años de experiencia en notarías y juzgados de Granada.</p>
 <div class="servicios-list tarjetas">
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">📋</div>
 <h3>Tramitación integral de la herencia</h3>
 <p>Tras un fallecimiento, lo último que necesita es ir de ventanilla en ventanilla. El despacho se encarga de todo —certificados, seguros de vida, <a class="enlace-tema" href="/abogado-herencia-sin-testamento-granada.html">declaración de herederos si no hay testamento</a>, notaría, Registro y cambio de titularidad de los vehículos en la DGT— y usted solo firma cuando haga falta.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">⚡</div>
 <h3>El heredero que bloquea la herencia
                             <span class="servicio-badge">Urgente</span></h3>
 <p>Un hermano que no contesta, no firma o pone pegas a todo puede tener paralizadas durante años la venta de la casa y las cuentas. No tiene que esperar a que ceda: la <strong>interpelación notarial del <a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1005" rel="noopener nofollow" target="_blank">art. 1005 del Código Civil</a></strong> le obliga a decidir en 30 días si acepta o renuncia; si calla, se entiende que acepta. Y si aun así no colabora, queda la división judicial ante los juzgados de Granada.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🏛️</div>
 <h3>Impugnación de testamentos</h3>
 <p>¿Su padre o su madre firmó el testamento cuando ya no estaba en condiciones, o presionado por alguien? ¿Le han dejado sin su legítima? Ese testamento puede impugnarse. Lo decisivo es la prueba —la historia clínica de esos meses, los informes médicos, los testigos—, y cuanto antes se reúna, más sólido será el caso.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">🛡️</div>
 <h3>Aceptación de la Herencia a beneficio de inventario</h3>
 <p>Heredar una casa puede significar heredar también su hipoteca, o los préstamos y avales del fallecido. Aceptando a beneficio de inventario, esas deudas solo se pagan con lo que deja la herencia: su dinero y su casa quedan a salvo. Y antes de firmar nada, se averigua qué debía.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">✍️</div>
 <h3>Testamento y herencias</h3>
 <p>Un testamento bien hecho es la mejor forma de que sus hijos no acaben enfrentados el día de mañana. Se redacta para proteger a quien usted quiera —su pareja, un hijo con discapacidad—, para que sus herederos paguen menos impuestos y, si hay causa legal, para <a class="enlace-tema" href="/blog/desheredar-hijo-causas.html">desheredar con garantías</a>.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">⚖️</div>
 <h3>Partición judicial de la herencia y Contador-Partidor Dativo</h3>
 <p>Cuando no hay manera de ponerse de acuerdo, la herencia puede repartirse sin la firma de todos. Si los herederos que suman al menos el 50 % de la herencia están de acuerdo, el notario puede nombrar un <strong>contador-partidor dativo (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1057" rel="noopener nofollow" target="_blank">art. 1057.2 CC</a>)</strong> que haga la partición. Si no se llega a ese porcentaje, la <strong>división judicial (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-323#a782" rel="noopener nofollow" target="_blank">arts. 782 y ss. LEC</a>)</strong> pone fin al bloqueo con contador y peritos nombrados por el juzgado.</p>
 </div>
-<div class="servicio-card tarjeta">
+<div class="servicio-card tarjeta n-ver">
 <div aria-hidden="true" class="tarjeta-icono">📊</div>
 <h3>Reclamación de Legítima Estricta, Tercio de Mejora y Colación de Donaciones</h3>
 <p>¿Sus padres le dieron en vida un piso o dinero a uno de sus hermanos y ahora a usted le toca mucho menos? Esas donaciones cuentan para calcular la herencia (<strong>colación, <a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1035" rel="noopener nofollow" target="_blank">art. 1035 CC</a></strong>) y, si invaden su legítima, puede reclamar la diferencia. También se calcula lo que corresponde al viudo o a la viuda y su usufructo.</p>
@@ -1515,42 +1578,42 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <h2 class="h2-banda centrado" id="proceso-herencia">Cómo se tramita su herencia, paso a paso</h2>
 <p style="font-family:var(--font-ui);color:var(--text-muted);margin-bottom:24px;">El despacho se ocupa de toda la burocracia. Usted solo firma donde hace falta.</p>
 <div class="proceso-herencia pasos-tarjetas">
-<div class="proceso-step">
+<div class="proceso-step n-ver">
 <div class="paso-num">1</div>
 <div class="paso-content">
 <h3>Consulta de estudio (100 € + IVA)</h3>
 <p>Se revisa el testamento (o la falta de él), los bienes y las deudas, y usted recibe un presupuesto cerrado antes de comprometerse a nada.</p>
 </div>
 </div>
-<div class="proceso-step">
+<div class="proceso-step n-ver">
 <div class="paso-num">2</div>
 <div class="paso-content">
 <h3>Obtención de certificados oficiales</h3>
 <p>Defunción, últimas voluntades, seguros de vida e informe de riesgos del Banco de España (CIRBE) para saber si hay deudas ocultas.</p>
 </div>
 </div>
-<div class="proceso-step">
+<div class="proceso-step n-ver">
 <div class="paso-num">3</div>
 <div class="paso-content">
 <h3>Inventario y valoración del caudal hereditario</h3>
 <p>Se localiza y valora todo lo que hay: inmuebles, vehículos, cuentas e inversiones, y también las deudas y cargas.</p>
 </div>
 </div>
-<div class="proceso-step">
+<div class="proceso-step n-ver">
 <div class="paso-num">4</div>
 <div class="paso-content">
 <h3>Cuaderno particional y firma en Notaría</h3>
 <p>Se redacta el reparto y se le acompaña a la firma en la notaría, revisando que el texto proteja sus intereses.</p>
 </div>
 </div>
-<div class="proceso-step">
+<div class="proceso-step n-ver">
 <div class="paso-num">5</div>
 <div class="paso-content">
 <h3>Liquidación del Impuesto de Sucesiones</h3>
 <p>El impuesto se presenta ante la Agencia Tributaria de Andalucía dentro de los 6 meses, con la bonificación del 99 % si le corresponde.</p>
 </div>
 </div>
-<div class="proceso-step">
+<div class="proceso-step n-ver">
 <div class="paso-num">6</div>
 <div class="paso-content">
 <h3>Inscripción en el Registro de la Propiedad</h3>
@@ -1568,7 +1631,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <h2 id="coste-herencia" style="margin-top:44px;">¿Cuánto cuesta hacer una herencia en Granada?</h2>
 <p>Una herencia tiene varios gastos, y no todos son del abogado. Estos son todos, con quién los cobra:</p>
 <p class="tabla-titulo">Gastos de una herencia en Granada</p>
-<div class="tabla-datos-wrap">
+<div class="tabla-datos-wrap n-ver">
 <table aria-label="Gastos de una herencia en Granada" class="tabla-datos">
 <thead><tr><th scope="col">Gasto</th><th scope="col">Quién lo cobra</th><th scope="col">Cuánto</th></tr></thead>
 <tbody>
@@ -1602,7 +1665,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </section>
 </div>
 <section class="section-rh" id="servicios-relacionados" style="padding:48px 0"><div class="container-rh"><h2>Otras materias relacionadas con la herencia</h2><p>Una herencia rara vez es solo papeleo: toca familia, patrimonio y, a veces, un pleito. Todo bajo la misma dirección letrada del <a class="enlace-tema" href="/">despacho de abogados en Granada</a>:</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;"><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-civil.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado civil e inmobiliario en Granada</a><p style="margin:0;line-height:1.45;">¿Un hermano vive en la casa heredada sin pagar nada, o la finca no está inscrita? Se resuelve con la división de la cosa común, el desahucio por precario o el expediente de dominio.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-de-familia-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de familia en Granada</a><p style="margin:0;line-height:1.45;">Si el fallecido estaba casado, primero hay que separar lo que era de la pareja (los gananciales) de lo que entra en la herencia. Y tras un divorcio, conviene revisar el testamento para que su expareja no herede.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-penalista-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Defensa penal en Granada</a><p style="margin:0;line-height:1.45;">¿Un heredero vació las cuentas o se quedó con bienes antes o después del fallecimiento? Además de reclamarlo en la herencia, en algunos casos también puede denunciarse por la vía penal.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-derecho-administrativo.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado administrativo en Granada</a><p style="margin:0;line-height:1.45;">¿Le ha llegado una plusvalía municipal o una liquidación de la Junta que no cuadra? Si el cálculo está mal o el inmueble ha perdido valor, se puede recurrir.</p></div></div></div></section>
-<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid"><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/desheredar-hijo-causas.html"><span class="blog-rel-tag">Herencias y sucesiones</span><span class="blog-rel-title">¿Se puede desheredar a un hijo? Causas legales, la falta de relación y cómo se impugna</span><span class="blog-rel-desc">Cuándo se puede desheredar a un hijo (art. 853 CC), si basta la falta de relación, qué pasa si la causa no se prueba y el plazo para impugnarla.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li></ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin --><section aria-labelledby="faq-herencias-title" class="faq-section" id="preguntas-frecuentes">
+<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid"><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/desheredar-hijo-causas.html"><span class="blog-rel-tag">Herencias y sucesiones</span><span class="blog-rel-title">¿Se puede desheredar a un hijo? Causas legales, la falta de relación y cómo se impugna</span><span class="blog-rel-desc">Cuándo se puede desheredar a un hijo (art. 853 CC), si basta la falta de relación, qué pasa si la causa no se prueba y el plazo para impugnarla.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li></ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin --><section aria-labelledby="n-banda-titulo" class="n-banda"><div class="container-rh">
+<h2 id="n-banda-titulo">¿Tiene una herencia pendiente o bloqueada?</h2>
+<p>La primera valoración por teléfono es gratuita: en unos minutos sabrá qué puede hacerse y cuánto costaría.</p>
+<div class="n-banda-botones">
+<a class="n-banda-btn tel" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
+<a class="n-banda-btn wa" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20sobre%20una%20herencia" rel="noopener" target="_blank">Enviar WhatsApp</a>
+</div>
+</div></section>
+<section aria-labelledby="faq-herencias-title" class="faq-section" id="preguntas-frecuentes">
 <div class="container-rh">
 <h2 class="faq-section-title" id="faq-herencias-title">Preguntas frecuentes sobre Herencias y Sucesiones</h2>
 <p class="faq-section-sub">Respuestas cortas a lo que más preocupa cuando hay una herencia pendiente.</p>
@@ -1748,5 +1819,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
 </div>
 </div>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('n-anim');
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('n-visto'); o.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.n-ver').forEach(function (el) { o.observe(el); });
+})();
+</script>
 </body>
 </html>

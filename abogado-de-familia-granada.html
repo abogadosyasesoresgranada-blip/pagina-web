@@ -1979,6 +1979,70 @@
     }
   </style>
   <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet" />
+<style>
+/* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
+.hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-a-texto > div[style*="max-width"] { max-width: none !important; }
+.hero-a-foto { position: relative; isolation: isolate; justify-self: end; width: 100%; max-width: 400px; margin: 0 18px 18px 0; }
+.hero-a-foto::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold, #bfa15f); border-radius: 18px; z-index: -1; }
+.hero-a-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.45); }
+.hero-a-sello { position: absolute; left: -22px; bottom: 22px; background: #ffffff; color: #0a1628; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-family: var(--font-ui, sans-serif); line-height: 1.25; text-decoration: none; }
+.hero-a-sello strong { display: block; font-size: 1rem; color: #0a1628; }
+.hero-a-sello span { font-size: 0.8rem; color: #4b5563; }
+a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--gold, #bfa15f); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .hero-a { grid-template-columns: 1fr; gap: 40px; }
+  .hero-a-foto { justify-self: center; max-width: 340px; margin-right: 0; }
+  .hero-a-sello { left: -10px; }
+}
+
+/* ══ Disposición nueva del contenido (propuesta) ══ */
+/* Índice «En esta página» */
+.n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
+.n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
+.n-indice li { counter-increment: ind; }
+.n-indice a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-family: var(--font-ui, sans-serif); font-size: 0.93rem; font-weight: 600; line-height: 1.35; color: #0a1628; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.n-indice a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display, serif); font-weight: 700; color: #8a6d2b; flex: none; }
+.n-indice a:hover, .n-indice a:focus-visible { border-color: #bfa15f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 991.98px) { .n-indice ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .n-indice ol { grid-template-columns: 1fr; } }
+main h2[id] { scroll-margin-top: 110px; }
+
+/* Tarjetas, cajas y tablas con más relieve */
+.servicio-card, .pilar-card, .delito-card, .proceso-step, .razon-item, .caja { border-radius: 16px !important; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease; }
+.servicio-card:hover, .pilar-card:hover, .delito-card:hover, .proceso-step:hover, .razon-item:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; overflow: hidden; transition: box-shadow .2s; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); border-left: 3px solid #bfa15f; }
+
+/* Banda de llamada antes de las preguntas frecuentes */
+.n-banda { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid #bfa15f; padding: 64px 0; text-align: center; }
+.n-banda h2 { color: #ffffff !important; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 12px; }
+.n-banda p { font-family: var(--font-ui, sans-serif); color: rgba(255,255,255,0.86); max-width: 640px; margin: 0 auto 26px; }
+.n-banda-botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.n-banda-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, sans-serif); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: transform .2s; }
+.n-banda-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.n-banda-btn.tel { background: #bfa15f; color: #0a1628 !important; }
+.n-banda-btn.wa { background: #0B7A5E; color: #ffffff !important; }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+}
+/* Familia: las tres tarjetas «por qué este despacho» en una fila, a todo el ancho */
+@media (min-width: 1025px) {
+  .p-abogado-de-familia-granada .main-layout > article.content-col { display: block; }
+  .p-abogado-de-familia-granada .main-layout > article.content-col > section,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
+}
+/* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
+.p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
+</style>
 </head>
 
 <body>
@@ -2089,9 +2153,11 @@
 <a href="/blog/">Blog jurídico</a>
 </nav>
   </header>
-  <main id="contenido-principal">
+  <main class="p-abogado-de-familia-granada" id="contenido-principal">
     <section aria-label="Abogado de familia en Granada" class="hero-familia">
       <div class="container-rh">
+<div class="hero-a">
+<div class="hero-a-texto">
         <div style="max-width: 660px;">
           <h1 class="hero-h1">Abogado de familia <span class="gold-line">en Granada</span></h1>
           <div class="hero-objecion">
@@ -2116,6 +2182,12 @@
             </a>
           </div>
         </div>
+</div>
+<div class="hero-a-foto">
+<img alt="Abogado de familia Granada: una pareja firma un documento en una mesa mientras un menor permanece al fondo, con el rótulo «Derecho de familia»" decoding="async" fetchpriority="high" height="480" src="/assets/img/Abogados-de-Familia-en-Granada-720.webp" width="720"/>
+<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Derecho de familia</strong><span>Fernando José Robledillo · Colegiado nº 6631</span></a>
+</div>
+</div>
       </div>
     </section>
     <nav aria-label="Ruta de navegación" class="breadcrumb-nav">
@@ -2131,6 +2203,20 @@
         </ol>
       </div>
     </nav>
+<nav aria-label="En esta página" class="n-indice"><div class="container-rh">
+<p class="n-indice-titulo">En esta página</p>
+<ol>
+<li><a href="#todos-los-asuntos">Todos los asuntos de familia</a></li>
+<li><a href="#por-que-elegirnos">Abogado matrimonialista en Granada: por qué este despacho</a></li>
+<li><a href="#servicios-familia">Divorcios, custodias y pensiones</a></li>
+<li><a href="#divorcio">Divorcio: mutuo acuerdo o contencioso</a></li>
+<li><a href="#custodia-compartida">¿Quiere la custodia compartida?</a></li>
+<li><a href="#coste-divorcio">Cuánto cuesta un abogado de familia</a></li>
+<li><a href="#cerca-de-mi">Abogados de familia cerca de mí: despacho en el Zaidín</a></li>
+<li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
+<li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+</ol>
+</div></nav>
     <div class="container-rh">
       <div class="main-layout">
         <aside aria-label="Información de contacto y perfil del abogado" class="sidebar-col">
@@ -2148,19 +2234,6 @@
               WhatsApp directo
             </a>
           </div>
-          <div class="sidebar-abogado">
-            <img
-              alt="Abogado de familia Granada: una pareja firma un documento en una mesa mientras un menor permanece al fondo, con el rótulo «Derecho de familia»"
-              decoding="async" height="240" loading="lazy" src="/assets/img/Abogados-de-Familia-en-Granada-720.webp" width="360" />
-            <div class="sidebar-abogado-body">
-              <h2>Su abogado de familia en Granada</h2>
-              <span class="abogado-name">Fernando J. Robledillo Melguizo</span>
-              <span class="abogado-colegial">Colegiado ICAGR nº 6631 · Desde 2011</span>
-              <p>Letrado con práctica centrada en conflictos familiares y matrimoniales. Lleva su caso personalmente, de principio a fin y sin intermediarios, en los Juzgados de Familia de
-                Granada y de toda la provincia.</p>
-            </div>
-
-          </div>
           <div
             style="background:var(--cream); border-radius:var(--radius-sm); padding:18px 20px; border: 1px solid var(--gray-200);">
             <p
@@ -2177,20 +2250,6 @@
           </div>
         </aside>
         <article class="content-col">
-          <nav aria-labelledby="indice-abogado-de-familia-granada" class="indice-contenidos">
-            <span class="indice-titulo" id="indice-abogado-de-familia-granada">En esta página</span>
-            <ol>
-              <li><a href="#todos-los-asuntos">Todos los asuntos de familia</a></li>
-              <li><a href="#por-que-elegirnos">Abogado matrimonialista en Granada: por qué este despacho</a></li>
-              <li><a href="#servicios-familia">Divorcios, custodias y pensiones</a></li>
-              <li><a href="#divorcio">Divorcio: mutuo acuerdo o contencioso</a></li>
-              <li><a href="#custodia-compartida">¿Quiere la custodia compartida?</a></li>
-              <li><a href="#coste-divorcio">Cuánto cuesta un abogado de familia</a></li>
-              <li><a href="#cerca-de-mi">Abogados de familia cerca de mí: despacho en el Zaidín</a></li>
-              <li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
-              <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
-            </ol>
-          </nav>
 
           <section aria-labelledby="todos-los-asuntos" class="asuntos-familia">
             <h2 id="todos-los-asuntos">Todos los asuntos de familia</h2>
@@ -2213,7 +2272,7 @@
           <h2 id="por-que-elegirnos">Abogado matrimonialista en Granada: por qué este despacho</h2>
           <p>Litigar a diario en La Caleta permite decirle de entrada si su caso tiene recorrido. Este despacho está compuesto por un abogado matrimonialista con más de 15 años de ejercicio y un compromiso claro: el mismo letrado estudia, presupuesta y defiende su asunto, con el criterio de un profesional que conoce cómo resuelven los Juzgados de Familia de Granada las cuestiones de custodia, pensiones y uso de la vivienda.</p>
           <div class="razones-grid">
-            <div class="razon-item">
+            <div class="razon-item n-ver">
               <div class="razon-icon">🤝</div>
               <div>
                 <h3>Acuerdos Inteligentes</h3>
@@ -2223,7 +2282,7 @@
                   guerra.</p>
               </div>
             </div>
-            <div class="razon-item">
+            <div class="razon-item n-ver">
               <div class="razon-icon">🛡️</div>
               <div>
                 <h3>Defensa Contundente en Juicio</h3>
@@ -2233,7 +2292,7 @@
                   con la experiencia de más de 15 años defendiendo a familias en los Juzgados de Granada.</p>
               </div>
             </div>
-            <div class="razon-item full-width">
+            <div class="razon-item full-width n-ver">
               <div class="razon-icon">👨‍👧‍👦</div>
               <div>
                 <h3>El Interés del Menor, siempre primero</h3>
@@ -2249,7 +2308,7 @@
         <section aria-labelledby="servicios-familia" class="content-col content-full">
           <h2 class="section-title h2-banda centrado" id="servicios-familia" style="margin-bottom:36px;">Custodias, pensiones y rupturas: qué lleva el despacho en Granada</h2>
           <div class="servicios-list tarjetas tarjeta-destacada">
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">📋</div>
               <h3>Separaciones, divorcios y convenio regulador en Granada</h3>
               <p>Un convenio regulador mal redactado acaba pasando factura durante años. Por eso, en una separación o un
@@ -2261,7 +2320,7 @@
             </div>
           </div>
           <div class="servicios-list tarjetas tarjetas-tras-lateral">
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">👶</div>
               <h3>Custodia, Visitas y Pensión de Alimentos</h3>
               <p>En la custodia, sea compartida o exclusiva, el juez no decide por quién tiene más razón, sino por lo
@@ -2274,7 +2333,7 @@
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-patria-potestad-granada.html">Patria potestad: desacuerdos, suspensión y privación</a></p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-regimen-visitas-granada.html">Régimen de estancias: fijarlo, revisarlo y hacerlo cumplir</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">🔄</div>
               <h3>Modificación de Medidas Definitivas</h3>
               <p>Si su situación ha cambiado de forma importante y duradera —ha perdido el trabajo o sus hijos necesitan
@@ -2284,7 +2343,7 @@
                 la deuda sigue creciendo.</p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-modificacion-medidas-granada.html">Cuándo y cómo cambiar el convenio</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">⚡</div>
               <h3>Ejecución de Sentencia por Impago de Pensiones
                 <span class="servicio-badge" style="background-color:#c0392b;">de alimentos</span>
@@ -2295,7 +2354,7 @@
                   rel="noopener nofollow" target="_blank">art. 227 CP</a>).</p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-pension-alimentos-granada.html#impago">Qué hacer si no le pagan los alimentos</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">🏠</div>
               <h3>Reparto de bienes tras el divorcio</h3>
               <p>La ruptura no reparte el patrimonio por sí sola: mientras no se liquiden los gananciales, la casa,
@@ -2305,13 +2364,13 @@
                   target="_blank">arts. 806 a 811 LEC</a>).</p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-liquidacion-gananciales-granada.html">Liquidación de gananciales: inventario, reembolsos y reparto</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">💍</div>
               <h3>Parejas de hecho</h3>
               <p>Si no hay un pacto previo, la ruptura de una pareja de hecho no da derecho a pensión compensatoria ni a
                 repartir el patrimonio como en un matrimonio. Con los menores, en cambio, no hay diferencia: todo se regula igual que en una crisis matrimonial.</p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">⚖️</div>
               <h3>Pensión compensatoria entre cónyuges (Art. 97 CC)</h3>
               <p>Quien dejó de lado su carrera para cuidar de la familia puede quedar en clara desventaja económica tras la
@@ -2323,7 +2382,7 @@
                   rel="noopener nofollow" target="_blank">art. 101 CC</a>).</p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-pension-compensatoria-granada.html">Compensatoria en Granada: quién tiene derecho y cuánto dura</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">🏡</div>
               <h3>Extinción de condominio de vivienda hipotecada y fiscalidad del divorcio</h3>
               <p>Que uno se quede con la casa no libera al otro de la hipoteca: mientras el banco no lo acepte, los dos
@@ -2334,7 +2393,7 @@
                   href="https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214#a104" rel="noopener nofollow"
                   target="_blank">art. 104.3 TRLRHL</a>).</p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">🛡️</div>
               <h3>Medidas de apoyo a personas con discapacidad y Curatela (Ley 8/2021)</h3>
               <p>Cuando un familiar con Alzheimer, demencia o deterioro cognitivo ya no puede ocuparse de su patrimonio,
@@ -2343,7 +2402,7 @@
                 autorización para vender bienes o <a class="enlace-tema" href="/abogado-herencias-granada.html">aceptar
                   herencias</a>.</p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">💶</div>
               <h3>Cálculo de la pensión de alimentos en Granada</h3>
               <p>No hay una cifra fija: el juez valora lo que necesitan de verdad los menores —colegio, actividades,
@@ -2352,7 +2411,7 @@
                 la actualice cada año con el IPC; si la otra parte no aplica la subida, puede reclamarse. Y no se acaba al cumplir los 18: <a class="enlace-tema" href="/abogado-pension-alimentos-hijos-mayores-granada.html">alimentos a hijos mayores de edad</a>.</p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-pension-alimentos-granada.html">Alimentos en Granada: cuánto, gastos e impagos</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">📊</div>
               <h3>Liquidación del régimen económico matrimonial</h3>
               <p>La sentencia no reparte el patrimonio. Mientras no se liquide la sociedad de gananciales —el régimen que se
@@ -2361,13 +2420,13 @@
                 equilibrado; si no hay entendimiento, la liquidación la decide el Juzgado de Familia.</p>
               <p style="margin-top:6px;text-align:center;"><a class="enlace-tema" href="/abogado-liquidacion-gananciales-granada.html">Qué es ganancial, qué es privativo y cómo se liquida</a></p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">👨‍👩‍👧</div>
               <h3>Parejas no casadas con hijos en común</h3>
               <p>No haberse casado no cambia nada para los menores. Una pareja con hijos que se separa, esté o no inscrita
                 como pareja de hecho, tiene que regular lo mismo que en una crisis matrimonial. Se hace mediante el denominado procedimiento de medidas paternofiliales ante el Juzgado de Familia, de mutuo acuerdo o, si no hay entendimiento, por vía contenciosa.</p>
             </div>
-            <div class="servicio-card tarjeta">
+            <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">🔑</div>
               <h3>Atribución del uso de la vivienda familiar (Art. 96 del Código Civil) y mayoría de edad de los hijos
               </h3>
@@ -2403,7 +2462,7 @@
           <h2 class="section-title" id="coste-divorcio" style="margin-top:56px;">¿Cuánto cuesta un abogado de familia en Granada?</h2>
           <p style="font-family:var(--font-ui);color:var(--text-body);">Los honorarios de los abogados de familia varían mucho de un despacho a otro. Estos son todos los gastos de un divorcio o de un procedimiento de custodia en este despacho, con quién los cobra:</p>
           <p class="tabla-titulo">Gastos de un divorcio o una custodia en Granada</p>
-          <div class="tabla-datos-wrap">
+          <div class="tabla-datos-wrap n-ver">
             <table aria-label="Gastos de un divorcio o una custodia en Granada" class="tabla-datos">
               <thead><tr><th scope="col">Gasto</th><th scope="col">Quién lo cobra</th><th scope="col">Cuánto</th></tr></thead>
               <tbody>
@@ -2481,7 +2540,15 @@
         </div>
       </div>
     </section>
-    <section aria-labelledby="faq-title" class="faq-section" id="preguntas-frecuentes">
+    <section aria-labelledby="n-banda-titulo" class="n-banda"><div class="container-rh">
+<h2 id="n-banda-titulo">¿Tiene un asunto de familia que resolver?</h2>
+<p>La primera valoración por teléfono es gratuita: en unos minutos sabrá qué puede hacerse y cuánto costaría.</p>
+<div class="n-banda-botones">
+<a class="n-banda-btn tel" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
+<a class="n-banda-btn wa" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20sobre%20un%20divorcio%20o%20un%20asunto%20de%20familia" rel="noopener" target="_blank">Enviar WhatsApp</a>
+</div>
+</div></section>
+<section aria-labelledby="faq-title" class="faq-section" id="preguntas-frecuentes">
       <div class="container-rh">
         <h2 class="faq-section-title" id="faq-title">Preguntas frecuentes sobre abogados de familia en Granada</h2>
         <p class="faq-section-sub">Respuestas cortas a lo que más preocupa a quien está pensando en separarse.</p>
@@ -2697,6 +2764,16 @@
       <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
     </div>
   </div>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('n-anim');
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('n-visto'); o.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.n-ver').forEach(function (el) { o.observe(el); });
+})();
+</script>
 </body>
 
 </html>

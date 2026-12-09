@@ -1269,6 +1269,70 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
+<style>
+/* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
+.hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-a-texto > div[style*="max-width"] { max-width: none !important; }
+.hero-a-foto { position: relative; isolation: isolate; justify-self: end; width: 100%; max-width: 400px; margin: 0 18px 18px 0; }
+.hero-a-foto::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold, #bfa15f); border-radius: 18px; z-index: -1; }
+.hero-a-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.45); }
+.hero-a-sello { position: absolute; left: -22px; bottom: 22px; background: #ffffff; color: #0a1628; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-family: var(--font-ui, sans-serif); line-height: 1.25; text-decoration: none; }
+.hero-a-sello strong { display: block; font-size: 1rem; color: #0a1628; }
+.hero-a-sello span { font-size: 0.8rem; color: #4b5563; }
+a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--gold, #bfa15f); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .hero-a { grid-template-columns: 1fr; gap: 40px; }
+  .hero-a-foto { justify-self: center; max-width: 340px; margin-right: 0; }
+  .hero-a-sello { left: -10px; }
+}
+
+/* ══ Disposición nueva del contenido (propuesta) ══ */
+/* Índice «En esta página» */
+.n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
+.n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
+.n-indice li { counter-increment: ind; }
+.n-indice a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-family: var(--font-ui, sans-serif); font-size: 0.93rem; font-weight: 600; line-height: 1.35; color: #0a1628; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.n-indice a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display, serif); font-weight: 700; color: #8a6d2b; flex: none; }
+.n-indice a:hover, .n-indice a:focus-visible { border-color: #bfa15f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 991.98px) { .n-indice ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .n-indice ol { grid-template-columns: 1fr; } }
+main h2[id] { scroll-margin-top: 110px; }
+
+/* Tarjetas, cajas y tablas con más relieve */
+.servicio-card, .pilar-card, .delito-card, .proceso-step, .razon-item, .caja { border-radius: 16px !important; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease; }
+.servicio-card:hover, .pilar-card:hover, .delito-card:hover, .proceso-step:hover, .razon-item:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; overflow: hidden; transition: box-shadow .2s; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); border-left: 3px solid #bfa15f; }
+
+/* Banda de llamada antes de las preguntas frecuentes */
+.n-banda { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid #bfa15f; padding: 64px 0; text-align: center; }
+.n-banda h2 { color: #ffffff !important; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 12px; }
+.n-banda p { font-family: var(--font-ui, sans-serif); color: rgba(255,255,255,0.86); max-width: 640px; margin: 0 auto 26px; }
+.n-banda-botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.n-banda-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, sans-serif); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: transform .2s; }
+.n-banda-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.n-banda-btn.tel { background: #bfa15f; color: #0a1628 !important; }
+.n-banda-btn.wa { background: #0B7A5E; color: #ffffff !important; }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+}
+/* Familia: las tres tarjetas «por qué este despacho» en una fila, a todo el ancho */
+@media (min-width: 1025px) {
+  .p-abogado-de-familia-granada .main-layout > article.content-col { display: block; }
+  .p-abogado-de-familia-granada .main-layout > article.content-col > section,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
+}
+/* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
+.p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1351,9 +1415,11 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a href="/blog/">Blog jurídico</a>
 </nav>
 </header>
-<main id="contenido-principal">
+<main class="p-abogado-penalista-granada" id="contenido-principal">
 <section aria-label="Abogado penalista en Granada urgencias 24h" class="hero-penal">
 <div class="container-rh" style="position:relative;z-index:1;">
+<div class="hero-a">
+<div class="hero-a-texto">
 <h1 class="hero-h1">
                 Abogado penalista en Granada<br/>
 </h1>
@@ -1367,6 +1433,12 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a class="btn-secundario-hero" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20un%20asunto%20penal" rel="noopener" target="_blank">
     Consulta por WhatsApp →
                 </a>
+</div>
+</div>
+<div class="hero-a-foto">
+<img alt="Mazo judicial, unas esposas y unas gafas sobre un expediente, con el rótulo «Derecho penal»" decoding="async" fetchpriority="high" height="200" src="/assets/img/abogado-penalista-en-granada.webp" width="300"/>
+<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Derecho penal</strong><span>Fernando José Robledillo · Colegiado nº 6631</span></a>
+</div>
 </div>
 </div>
 </section>
@@ -1383,6 +1455,17 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ol>
 </div>
 </nav>
+<nav aria-label="En esta página" class="n-indice"><div class="container-rh">
+<p class="n-indice-titulo">En esta página</p>
+<ol>
+<li><a href="#defensa-penal">Cómo se plantea la defensa penal</a></li>
+<li><a href="#protocolo-detencion">Si le han detenido: sus derechos</a></li>
+<li><a href="#delitos-granada">Tipos de delitos y sus penas</a></li>
+<li><a href="#juicios-rapidos">Juicios rápidos y conformidad</a></li>
+<li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
+<li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
+</ol>
+</div></nav>
 <div class="container-rh">
 <div class="main-layout">
 <article class="content-col">
@@ -1393,30 +1476,19 @@ details[open] .faq-chevron { color: var(--navy) !important; }
                     no: es lo que necesita oír antes de jugarse la libertad o de enfrentarse
                     a un juicio.
                 </p>
-<nav aria-labelledby="indice-abogado-penalista-granada" class="indice-contenidos">
-<span class="indice-titulo" id="indice-abogado-penalista-granada">En esta página</span>
-<ol>
-<li><a href="#defensa-penal">Cómo se plantea la defensa penal</a></li>
-<li><a href="#protocolo-detencion">Si le han detenido: sus derechos</a></li>
-<li><a href="#delitos-granada">Tipos de delitos y sus penas</a></li>
-<li><a href="#juicios-rapidos">Juicios rápidos y conformidad</a></li>
-<li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
-<li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
-</ol>
-</nav>
 <h2 id="defensa-penal">Compromiso con la mejor defensa penal en Granada</h2>
 <div class="pilares-grid">
-<div class="pilar-card">
+<div class="pilar-card n-ver">
 <span class="pilar-icon">🚨</span>
 <h3>Asistencia al Detenido 24h</h3>
 <p>Una detención llega sin avisar, y lo que diga en esas primeras horas, nervioso y sin saber de qué le acusan, puede pesar en todo el proceso. Llame al <strong><a href="tel:+34610184963">610 18 49 63</a></strong>: puede contar con su letrado en la comisaría o en el Juzgado de Guardia de Granada antes de que declare.</p>
 </div>
-<div class="pilar-card">
+<div class="pilar-card n-ver">
 <span class="pilar-icon">🛡️</span>
 <h3>Defensa desde el Minuto Cero</h3>
 <p>La defensa no espera al juicio. El atestado y cada prueba se estudian desde el primer día, con peritos y otros profesionales cuando hace falta, porque muchos asuntos se ganan o se pierden mucho antes de sentarse ante el juez. El objetivo es el archivo, la absolución o, si la prueba es sólida, el mejor acuerdo posible para los intereses del defendido. <strong>Con su libertad no se improvisa.</strong></p>
 </div>
-<div class="pilar-card">
+<div class="pilar-card n-ver">
 <span class="pilar-icon">🤫</span>
 <h3>Trato Directo y Confidencial</h3>
 <p>Hablará con el mismo letrado de principio a fin, no con un pasante ni con una centralita. Lo que cuente puede afectar a su trabajo, a su familia y a su reputación: queda protegido por el <strong>secreto profesional absoluto</strong>, un derecho del cliente y un deber de quien le defiende. La defensa se ejerce en todos los juzgados de Granada y en cualquier partido judicial de España.</p>
@@ -1465,14 +1537,6 @@ details[open] .faq-chevron { color: var(--navy) !important; }
                         WhatsApp urgente
                     </a>
 <span class="despacho-num">Despacho: <a href="tel:+34958194663">958 19 46 63</a></span>
-</div>
-<div class="sidebar-abogado">
-<img alt="Mazo judicial, unas esposas y unas gafas sobre un expediente, con el rótulo «Derecho penal»" decoding="async" height="200" loading="lazy" src="/assets/img/abogado-penalista-en-granada.webp" width="300"/>
-<div class="sidebar-abogado-body">
-<h3>Abogado penalista</h3>
-<span class="abogado-name">Fernando J. Robledillo Melguizo</span>
-<span class="abogado-colegial">Colegiado ICAGR nº 6631</span>
-</div>
 </div>
 <div class="sidebar-casos">
 <h3>Sentencias y resoluciones reales</h3>
@@ -1531,7 +1595,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <h2 id="delitos-granada">Tipos de delitos en el derecho penal español y sus penas</h2>
 <p class="delitos-nota">Para cada uno de estos delitos se explica en pocas palabras en qué consiste y qué castigo prevé con carácter general el Código Penal.</p>
 <p class="tabla-titulo">Penas que prevé el Código Penal para los delitos más consultados</p>
-<div class="tabla-datos-wrap">
+<div class="tabla-datos-wrap n-ver">
 <table aria-label="Penas que prevé el Código Penal para los delitos más consultados" class="tabla-datos">
 <thead><tr><th scope="col">Delito</th><th scope="col">Pena de prisión</th><th scope="col">Multa u otras penas</th><th scope="col">Artículo</th></tr></thead>
 <tbody>
@@ -1551,7 +1615,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 <p class="tabla-nota">Son las penas que la ley prevé con carácter general. Es importante saber que la pena concreta depende del grado de ejecución, de la participación, de los antecedentes y de las atenuantes o agravantes que concurran: los abogados penalistas serios no anticipan la pena exacta sin ver el atestado.</p>
 <div class="delitos-list delitos-grid">
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">⚖️</div>
 <h3>Delitos contra las personas — lesiones, amenazas y homicidio</h3>
 <details class="delito-detalle">
@@ -1569,7 +1633,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="delito-cierre">Defensa tanto del acusado como de la víctima como Acusación Particular.</p>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🏠</div>
 <h3>Delitos de violencia de género y doméstica</h3>
 <p class="delito-lead">La intervención como <a class="enlace-tema" href="/abogado-violencia-genero-granada.html">abogado de violencia de género en Granada</a> abarca la defensa del acusado y la de la víctima:</p>
@@ -1584,7 +1648,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ul>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">💰</div>
 <h3>Delitos patrimoniales — estafas, apropiación indebida, administración desleal, hurto y robo</h3>
 <p class="delito-lead">Con una práctica centrada en estafas y robos, la defensa abarca:</p>
@@ -1605,7 +1669,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="delito-cierre">También se asiste a las víctimas que necesitan recuperar el dinero estafado por transferencia bancaria, Bizum u otros medios, protegiendo sus derechos patrimoniales en cada fase del procedimiento.</p>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🏦</div>
 <h3>Blanqueo de capitales y delitos económicos</h3>
 <p class="delito-lead">Defensa en:</p>
@@ -1620,7 +1684,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="delito-cierre">Lo primero que se analiza es la prescripción, una de las primeras líneas de defensa, tanto de particulares como de administradores de empresas acusados de delitos económicos.</p>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🌿</div>
 <h3>Delitos contra la salud pública — tráfico de drogas, marihuana y hachís</h3>
 <p class="delito-lead">Abogado para delitos de drogas: defensa en procedimientos por delitos contra la salud pública relacionados con la marihuana y el hachís (art. 368 y ss. del Código Penal):</p>
@@ -1637,7 +1701,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="delito-cierre">En estos asuntos se revisa la legalidad de la entrada y registro, el pesaje, el análisis de pureza y la cadena de custodia de la sustancia intervenida. Las plantaciones indoor suelen ir acompañadas de una acusación por defraudación de fluido eléctrico (enganche de luz), que desde abril de 2026 tiene pena propia cuando abastece la plantación (art. 255.3 CP). También se asume esa defensa.</p>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🚗</div>
 <h3>Delitos contra la seguridad vial</h3>
 <details class="delito-detalle">
@@ -1653,7 +1717,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="delito-cierre">La vista la asume el mismo letrado: en estos procedimientos la defensa se juega en la cadena de custodia de la prueba y en el protocolo de los agentes.</p>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🖥️</div>
 <h3>Delitos informáticos y contra la intimidad</h3>
 <p class="delito-lead">Con una práctica centrada en <strong>delitos informáticos y ciberdelitos</strong>, la defensa abarca:</p>
@@ -1669,7 +1733,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ul>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🚫</div>
 <h3>Delitos sexuales y contra la libertad sexual</h3>
 <p class="delito-lead">Con una práctica centrada en delitos sexuales, se han obtenido absoluciones y archivos en acusaciones de máxima gravedad. Defensa en procedimientos por:</p>
@@ -1683,7 +1747,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="delito-cierre">En esta materia, la prueba lo es todo: se analiza antes de que usted diga una sola palabra.</p>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">📋</div>
 <h3>Recursos y Derecho Penitenciario</h3>
 <details class="delito-detalle">
@@ -1696,7 +1760,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ul>
 </details>
 </div>
-<div class="delito-item delito-card">
+<div class="delito-item delito-card n-ver">
 <div class="delito-icono" aria-hidden="true">🗂️</div>
 <h3>Cancelación de antecedentes penales y policiales</h3>
 <details class="delito-detalle">
@@ -1742,7 +1806,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 </div>
 <section class="section-rh" id="servicios-relacionados" style="padding:48px 0"><div class="container-rh"><h2>Otras materias relacionadas con la defensa penal</h2><p>Un asunto penal casi nunca viene solo. Si el suyo se cruza con otra materia, la lleva el mismo abogado de este <a class="enlace-tema" href="/">despacho de abogados en Granada</a>:</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;"><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-violencia-genero-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de violencia de género en Granada</a><p style="margin:0;line-height:1.45;">Defensa del denunciado y acusación de la víctima: orden de alejamiento, juicio rápido y efectos sobre la custodia y la vivienda.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-civil.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado civil e inmobiliario en Granada</a><p style="margin:0;line-height:1.45;">¿La condena no le ha devuelto todo lo que perdió? Lo que el proceso penal deja fuera —contratos incumplidos, deudas, daños materiales— se reclama por la vía civil.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-de-familia-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de familia en Granada</a><p style="margin:0;line-height:1.45;">Una denuncia por violencia de género o un impago de pensiones casi siempre arrastra un procedimiento de familia: custodia, visitas y pensiones. Lo lleva el mismo abogado, para que las dos vías vayan coordinadas.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-herencias-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de herencias en Granada</a><p style="margin:0;line-height:1.45;">¿Un familiar vació las cuentas o se quedó con bienes del fallecido? Además de la vía penal, se reclama lo que le corresponde en el reparto de la herencia.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-derecho-administrativo.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado administrativo en Granada</a><p style="margin:0;line-height:1.45;">Una condena puede costarle además una licencia, una sanción o, si es empleado público, un expediente disciplinario. Se recurren las dos vías para que no pague dos veces por lo mismo.</p></div></div></div></section>
-<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid"><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/cancelacion-antecedentes-penales.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">¿Cómo cancelar los antecedentes penales? Plazos, requisitos y trámite</span><span class="blog-rel-desc">¿Cuándo se borran los antecedentes penales? Plazos del art. 136 CP, de 6 meses a 10 años, desde cuándo se cuentan y cómo pedir la cancelación.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/alcoholemia-positiva-penas-juicio-rapido.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">¿Qué pasa si me paran con alcoholemia positiva? Penas, juicio rápido y retirada del carné</span><span class="blog-rel-desc">¿Le han parado con alcoholemia positiva? Cuándo es multa y cuándo delito, qué pena piden en el juicio rápido y cómo perder menos carné. Abogado en Granada.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/suspension-pena-prision-requisitos.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">Condenado a menos de dos años: ¿voy a entrar en prisión? La suspensión de la pena</span><span class="blog-rel-desc">¿Condenado a menos de dos años? Cuándo se suspende la pena para no entrar en prisión: requisitos del art. 80 CP, plazos, condiciones y revocación.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/prescripcion-delitos-plazos.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">¿Cuándo prescribe un delito? Plazos del art. 131 CP y cuándo se interrumpen</span><span class="blog-rel-desc">Plazos de prescripción de los delitos (art. 131 CP), desde cuándo se cuentan, cuándo se interrumpen y cómo alegarla. Abogado penalista en Granada.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li></ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin --><section aria-labelledby="faq-penal-title" class="faq-section" id="preguntas-frecuentes">
+<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid"><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/cancelacion-antecedentes-penales.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">¿Cómo cancelar los antecedentes penales? Plazos, requisitos y trámite</span><span class="blog-rel-desc">¿Cuándo se borran los antecedentes penales? Plazos del art. 136 CP, de 6 meses a 10 años, desde cuándo se cuentan y cómo pedir la cancelación.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/alcoholemia-positiva-penas-juicio-rapido.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">¿Qué pasa si me paran con alcoholemia positiva? Penas, juicio rápido y retirada del carné</span><span class="blog-rel-desc">¿Le han parado con alcoholemia positiva? Cuándo es multa y cuándo delito, qué pena piden en el juicio rápido y cómo perder menos carné. Abogado en Granada.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/suspension-pena-prision-requisitos.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">Condenado a menos de dos años: ¿voy a entrar en prisión? La suspensión de la pena</span><span class="blog-rel-desc">¿Condenado a menos de dos años? Cuándo se suspende la pena para no entrar en prisión: requisitos del art. 80 CP, plazos, condiciones y revocación.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li><li class="blog-rel-card"><a class="blog-rel-link" href="/blog/prescripcion-delitos-plazos.html"><span class="blog-rel-tag">Derecho penal</span><span class="blog-rel-title">¿Cuándo prescribe un delito? Plazos del art. 131 CP y cuándo se interrumpen</span><span class="blog-rel-desc">Plazos de prescripción de los delitos (art. 131 CP), desde cuándo se cuentan, cuándo se interrumpen y cómo alegarla. Abogado penalista en Granada.</span><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></a></li></ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin --><section aria-labelledby="n-banda-titulo" class="n-banda"><div class="container-rh">
+<h2 id="n-banda-titulo">¿Le han detenido, citado o denunciado?</h2>
+<p>La primera valoración por teléfono es gratuita: en unos minutos sabrá qué puede hacerse y cuánto costaría.</p>
+<div class="n-banda-botones">
+<a class="n-banda-btn tel" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
+<a class="n-banda-btn wa" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20un%20asunto%20penal" rel="noopener" target="_blank">Enviar WhatsApp</a>
+</div>
+</div></section>
+<section aria-labelledby="faq-penal-title" class="faq-section" id="preguntas-frecuentes">
 <div class="container-rh">
 <h2 class="faq-section-title" id="faq-penal-title">Preguntas frecuentes sobre defensa penal</h2>
 <p class="faq-section-sub">Respuestas directas a las dudas más urgentes cuando se afronta un procedimiento penal.</p>
@@ -1947,5 +2019,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
 </div>
 </div>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('n-anim');
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('n-visto'); o.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.n-ver').forEach(function (el) { o.observe(el); });
+})();
+</script>
 </body>
 </html>

@@ -1039,6 +1039,70 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
+<style>
+/* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
+.hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-a-texto > div[style*="max-width"] { max-width: none !important; }
+.hero-a-foto { position: relative; isolation: isolate; justify-self: end; width: 100%; max-width: 400px; margin: 0 18px 18px 0; }
+.hero-a-foto::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold, #bfa15f); border-radius: 18px; z-index: -1; }
+.hero-a-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.45); }
+.hero-a-sello { position: absolute; left: -22px; bottom: 22px; background: #ffffff; color: #0a1628; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-family: var(--font-ui, sans-serif); line-height: 1.25; text-decoration: none; }
+.hero-a-sello strong { display: block; font-size: 1rem; color: #0a1628; }
+.hero-a-sello span { font-size: 0.8rem; color: #4b5563; }
+a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--gold, #bfa15f); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .hero-a { grid-template-columns: 1fr; gap: 40px; }
+  .hero-a-foto { justify-self: center; max-width: 340px; margin-right: 0; }
+  .hero-a-sello { left: -10px; }
+}
+
+/* ══ Disposición nueva del contenido (propuesta) ══ */
+/* Índice «En esta página» */
+.n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
+.n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
+.n-indice li { counter-increment: ind; }
+.n-indice a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-family: var(--font-ui, sans-serif); font-size: 0.93rem; font-weight: 600; line-height: 1.35; color: #0a1628; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.n-indice a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display, serif); font-weight: 700; color: #8a6d2b; flex: none; }
+.n-indice a:hover, .n-indice a:focus-visible { border-color: #bfa15f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 991.98px) { .n-indice ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .n-indice ol { grid-template-columns: 1fr; } }
+main h2[id] { scroll-margin-top: 110px; }
+
+/* Tarjetas, cajas y tablas con más relieve */
+.servicio-card, .pilar-card, .delito-card, .proceso-step, .razon-item, .caja { border-radius: 16px !important; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease; }
+.servicio-card:hover, .pilar-card:hover, .delito-card:hover, .proceso-step:hover, .razon-item:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; overflow: hidden; transition: box-shadow .2s; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); border-left: 3px solid #bfa15f; }
+
+/* Banda de llamada antes de las preguntas frecuentes */
+.n-banda { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid #bfa15f; padding: 64px 0; text-align: center; }
+.n-banda h2 { color: #ffffff !important; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 12px; }
+.n-banda p { font-family: var(--font-ui, sans-serif); color: rgba(255,255,255,0.86); max-width: 640px; margin: 0 auto 26px; }
+.n-banda-botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.n-banda-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, sans-serif); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: transform .2s; }
+.n-banda-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.n-banda-btn.tel { background: #bfa15f; color: #0a1628 !important; }
+.n-banda-btn.wa { background: #0B7A5E; color: #ffffff !important; }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+}
+/* Familia: las tres tarjetas «por qué este despacho» en una fila, a todo el ancho */
+@media (min-width: 1025px) {
+  .p-abogado-de-familia-granada .main-layout > article.content-col { display: block; }
+  .p-abogado-de-familia-granada .main-layout > article.content-col > section,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
+}
+/* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
+.p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1121,9 +1185,11 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a href="/blog/">Blog jurídico</a>
 </nav>
 </header>
-<main id="contenido-principal">
+<main class="p-abogado-derecho-administrativo" id="contenido-principal">
 <section aria-label="Abogado administrativo en Granada" class="hero-admin">
 <div class="container-rh">
+<div class="hero-a">
+<div class="hero-a-texto">
 <div style="max-width:680px;">
 
 <h1 class="hero-h1">Abogado en derecho administrativo <span class="gold-line">Granada</span></h1>
@@ -1142,6 +1208,12 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 </div>
 </div>
+<div class="hero-a-foto">
+<img alt="Expediente titulado «Procedimiento administrativo» y una estatua de la justicia ante la fachada de un ayuntamiento" decoding="async" fetchpriority="high" height="200" src="/assets/img/Abogados-derecho-administrativo-granada.webp" width="300"/>
+<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Derecho administrativo</strong><span>Fernando José Robledillo · Colegiado nº 6631</span></a>
+</div>
+</div>
+</div>
 </section>
 <nav aria-label="Ruta de navegación" class="breadcrumb-nav">
 <div class="container-rh">
@@ -1156,11 +1228,8 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </ol>
 </div>
 </nav>
-<div class="container-rh">
-<div class="main-layout">
-<article class="content-col">
-<nav aria-labelledby="indice-abogado-derecho-administrativo" class="indice-contenidos">
-<span class="indice-titulo" id="indice-abogado-derecho-administrativo">En esta página</span>
+<nav aria-label="En esta página" class="n-indice"><div class="container-rh">
+<p class="n-indice-titulo">En esta página</p>
 <ol>
 <li><a href="#servicios-administrativo">Plazos para recurrir frente a la Administración en Granada</a></li>
 <li><a href="#servicios-admin">Abogado contencioso-administrativo en Granada</a></li>
@@ -1168,24 +1237,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
 <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
 </ol>
-</nav>
-</article>
-<aside class="sidebar-col">
-<div class="sidebar-precio-widget">
-<p class="widget-titulo">Estudio de viabilidad</p>
-<div class="precio">100 € <span>+ IVA</span></div>
-<p>Análisis del expediente completo. Evaluación de las opciones reales de éxito. Presupuesto cerrado sin sorpresas.</p>
-<a class="btn-consulta" href="tel:+34958194663" style="padding:10px 16px;">Reservar cita</a>
-</div>
-</aside>
-</div>
+</div></nav>
+<div class="container-rh">
 </div>
 <!-- Plazos para recurrir: bloque centrado a todo el ancho -->
 <div class="container-rh">
 <div class="content-col plazos-centrado">
 <h2 id="servicios-administrativo">Plazos para recurrir frente a la Administración en Granada</h2>
 <p class="plazos-intro">Lo primero es mirar la fecha de la notificación: de ella dependen todos los plazos. Estos son los más habituales.</p>
-<div class="tabla-datos-wrap">
+<div class="tabla-datos-wrap n-ver">
 <table aria-label="Plazos para recurrir frente a la Administración" class="tabla-datos">
 <thead><tr><th scope="col">Recurso</th><th scope="col">Plazo</th><th scope="col">Ante quién</th><th scope="col">Artículo</th></tr></thead>
 <tbody>
@@ -1205,33 +1265,33 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <div class="container-rh">
 <h2 class="h2-banda centrado" id="servicios-admin">Abogado contencioso-administrativo en Granada</h2>
 <div class="servicios-list">
-<div class="servicio-card">
+<div class="servicio-card n-ver">
 <h3>
                             📋 Recursos Administrativos frente a sanciones o resoluciones injustas (Alzada y Reposición)
                         </h3>
 <p>¿Le han sancionado o le han denegado algo con argumentos que no se sostienen? Es más común de lo que parece, y muchas resoluciones caen por fallos de la propia Administración: no explicar por qué, saltarse pasos del procedimiento o dejar caducar el expediente. Sobre esos fallos se construye el recurso, que queda preparado para el juzgado por si no rectifican.</p>
 </div>
 
-<div class="servicio-card">
+<div class="servicio-card n-ver">
 <h3>
                             🏗️ Urbanismo: sanciones y licencias urbanísticas
                         </h3>
 <p>Una orden de clausura, una sanción por obras o una licencia de actividad denegada pueden dejar parado su negocio o su casa, y cada semana cuesta dinero. Los informes técnicos del Ayuntamiento se rebaten con peritos independientes y, si la clausura o la demolición es inminente, se pide al juez que la suspenda mientras se decide.</p>
 </div>
-<div class="servicio-card">
+<div class="servicio-card n-ver">
 <h3>
                             💊 Responsabilidad Patrimonial de la Administración
                             <span class="servicio-badge urgente">Plazo 1 año</span>
 </h3>
 <p>¿Se ha caído por una acera rota o ha sufrido una negligencia en un hospital del SAS? No es mala suerte que tenga que asumir: la Administración debe indemnizarle. Hay que probar el daño y que lo causó el servicio público, y reclamar dentro del año. Pasado ese plazo, el derecho se pierde aunque tenga toda la razón.</p>
 </div>
-<div class="servicio-card">
+<div class="servicio-card n-ver">
 <h3>
                             🏦 SEPE, Seguridad Social y TGSS
                         </h3>
 <p>Que le denieguen el paro o le pidan devolver lo cobrado puede descuadrar la economía de toda la familia, y muchas veces se debe a un error del propio organismo. Frente al SEPE o el INSS se presenta primero una reclamación previa; frente a las deudas que la Tesorería reclama a autónomos y empresas, un recurso de alzada. Los dos, pensando ya en el juicio.</p>
 </div>
-<div class="servicio-card">
+<div class="servicio-card n-ver">
 <h3>
                             ⚖️ Vía Contencioso-Administrativa y TSJA (Sede en Granada)
                         </h3>
@@ -1279,7 +1339,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 </div>
 </div>
-<section class="section-rh" id="servicios-relacionados" style="padding:48px 0"><div class="container-rh"><h2>Otras materias relacionadas con el derecho contencioso administrativo</h2><p>Un expediente administrativo a veces cruza la frontera con lo penal, lo civil o lo familiar. Cuando pasa, la misma dirección letrada de <a class="enlace-tema" href="/">Robledillo &amp; Herrera Abogados</a> sigue al frente:</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;"><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-penalista-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado penalista en Granada</a><p style="margin:0;line-height:1.45;">¿Le han parado con una alcoholemia alta o conduciendo sin permiso? Eso ya no es una sanción administrativa sino un delito (arts. 379, 383 y 384 CP), y se defiende en un juicio penal.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-civil.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado civil e inmobiliario en Granada</a><p style="margin:0;line-height:1.45;">Si el daño no lo causó la Administración sino un vecino, una empresa o una constructora, se reclama por la vía civil: contratos, obras mal hechas y daños.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-de-familia-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de familia en Granada</a><p style="margin:0;line-height:1.45;">¿Le han denegado una ayuda o una beca por su situación familiar tras una separación? A veces, la solución pasa por regularizar antes esa situación en un procedimiento de familia.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-herencias-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de herencias en Granada</a><p style="margin:0;line-height:1.45;">¿Le ha llegado una liquidación del Impuesto de Sucesiones o una plusvalía municipal que no cuadra? Se recurre igual que cualquier otra resolución de la Administración.</p></div></div></div></section><section aria-labelledby="faq-admin-title" class="faq-section" id="preguntas-frecuentes">
+<section class="section-rh" id="servicios-relacionados" style="padding:48px 0"><div class="container-rh"><h2>Otras materias relacionadas con el derecho contencioso administrativo</h2><p>Un expediente administrativo a veces cruza la frontera con lo penal, lo civil o lo familiar. Cuando pasa, la misma dirección letrada de <a class="enlace-tema" href="/">Robledillo &amp; Herrera Abogados</a> sigue al frente:</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;"><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-penalista-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado penalista en Granada</a><p style="margin:0;line-height:1.45;">¿Le han parado con una alcoholemia alta o conduciendo sin permiso? Eso ya no es una sanción administrativa sino un delito (arts. 379, 383 y 384 CP), y se defiende en un juicio penal.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-civil.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado civil e inmobiliario en Granada</a><p style="margin:0;line-height:1.45;">Si el daño no lo causó la Administración sino un vecino, una empresa o una constructora, se reclama por la vía civil: contratos, obras mal hechas y daños.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-de-familia-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de familia en Granada</a><p style="margin:0;line-height:1.45;">¿Le han denegado una ayuda o una beca por su situación familiar tras una separación? A veces, la solución pasa por regularizar antes esa situación en un procedimiento de familia.</p></div><div style="border:1px solid #e3ddcf;border-radius:10px;padding:16px 18px;background:#fffdf9;"><a href="/abogado-herencias-granada.html" style="font-family:var(--font-ui);font-weight:700;font-size:1rem;color:var(--gold,#b8860b);text-decoration:none;display:block;margin-bottom:6px;">Abogado de herencias en Granada</a><p style="margin:0;line-height:1.45;">¿Le ha llegado una liquidación del Impuesto de Sucesiones o una plusvalía municipal que no cuadra? Se recurre igual que cualquier otra resolución de la Administración.</p></div></div></div></section><section aria-labelledby="n-banda-titulo" class="n-banda"><div class="container-rh">
+<h2 id="n-banda-titulo">¿Le ha llegado una multa o una resolución de la Administración?</h2>
+<p>La primera valoración por teléfono es gratuita: en unos minutos sabrá qué puede hacerse y cuánto costaría.</p>
+<div class="n-banda-botones">
+<a class="n-banda-btn tel" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
+<a class="n-banda-btn wa" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20un%20asunto%20administrativo" rel="noopener" target="_blank">Enviar WhatsApp</a>
+</div>
+</div></section>
+<section aria-labelledby="faq-admin-title" class="faq-section" id="preguntas-frecuentes">
 <div class="container-rh">
 <h2 class="faq-section-title" id="faq-admin-title">Preguntas frecuentes sobre Derecho Administrativo</h2>
 <p class="faq-section-sub">Respuestas cortas a lo que más preocupa cuando llega una notificación de la Administración.</p>
@@ -1417,5 +1485,15 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
 </div>
 </div>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('n-anim');
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('n-visto'); o.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.n-ver').forEach(function (el) { o.observe(el); });
+})();
+</script>
 </body>
 </html>

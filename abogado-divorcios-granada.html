@@ -498,6 +498,70 @@
 }
 </script>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
+<style>
+/* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
+.hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
+.hero-a-texto > div[style*="max-width"] { max-width: none !important; }
+.hero-a-foto { position: relative; isolation: isolate; justify-self: end; width: 100%; max-width: 400px; margin: 0 18px 18px 0; }
+.hero-a-foto::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold, #bfa15f); border-radius: 18px; z-index: -1; }
+.hero-a-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,0.45); }
+.hero-a-sello { position: absolute; left: -22px; bottom: 22px; background: #ffffff; color: #0a1628; border-radius: 12px; padding: 11px 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); font-family: var(--font-ui, sans-serif); line-height: 1.25; text-decoration: none; }
+.hero-a-sello strong { display: block; font-size: 1rem; color: #0a1628; }
+.hero-a-sello span { font-size: 0.8rem; color: #4b5563; }
+a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--gold, #bfa15f); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+  .hero-a { grid-template-columns: 1fr; gap: 40px; }
+  .hero-a-foto { justify-self: center; max-width: 340px; margin-right: 0; }
+  .hero-a-sello { left: -10px; }
+}
+
+/* ══ Disposición nueva del contenido (propuesta) ══ */
+/* Índice «En esta página» */
+.n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
+.n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
+.n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
+.n-indice li { counter-increment: ind; }
+.n-indice a { display: flex; gap: 12px; align-items: baseline; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 14px; font-family: var(--font-ui, sans-serif); font-size: 0.93rem; font-weight: 600; line-height: 1.35; color: #0a1628; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.n-indice a::before { content: counter(ind, decimal-leading-zero); font-family: var(--font-display, serif); font-weight: 700; color: #8a6d2b; flex: none; }
+.n-indice a:hover, .n-indice a:focus-visible { border-color: #bfa15f; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10,22,40,0.08); }
+@media (max-width: 991.98px) { .n-indice ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .n-indice ol { grid-template-columns: 1fr; } }
+main h2[id] { scroll-margin-top: 110px; }
+
+/* Tarjetas, cajas y tablas con más relieve */
+.servicio-card, .pilar-card, .delito-card, .proceso-step, .razon-item, .caja { border-radius: 16px !important; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease; }
+.servicio-card:hover, .pilar-card:hover, .delito-card:hover, .proceso-step:hover, .razon-item:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.tabla-datos-wrap { border-radius: 16px; box-shadow: 0 10px 30px rgba(10,22,40,0.08); }
+.faq-accordion details.faq-item { border-radius: 14px; overflow: hidden; transition: box-shadow .2s; }
+.faq-accordion details.faq-item[open] { box-shadow: 0 10px 28px rgba(10,22,40,0.10); border-left: 3px solid #bfa15f; }
+
+/* Banda de llamada antes de las preguntas frecuentes */
+.n-banda { background: linear-gradient(135deg, #071229 0%, #0d2050 100%); border-top: 3px solid #bfa15f; padding: 64px 0; text-align: center; }
+.n-banda h2 { color: #ffffff !important; font-size: clamp(1.45rem, 3vw, 2rem); margin: 0 0 12px; }
+.n-banda p { font-family: var(--font-ui, sans-serif); color: rgba(255,255,255,0.86); max-width: 640px; margin: 0 auto 26px; }
+.n-banda-botones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.n-banda-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, sans-serif); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; transition: transform .2s; }
+.n-banda-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.n-banda-btn.tel { background: #bfa15f; color: #0a1628 !important; }
+.n-banda-btn.wa { background: #0B7A5E; color: #ffffff !important; }
+
+/* Aparición suave al bajar (solo con JavaScript y si no se ha pedido reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-anim .n-ver:not(.n-visto) { opacity: 0; transform: translateY(22px); }
+  .n-anim .n-ver { transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease; }
+}
+/* Familia: las tres tarjetas «por qué este despacho» en una fila, a todo el ancho */
+@media (min-width: 1025px) {
+  .p-abogado-de-familia-granada .main-layout > article.content-col { display: block; }
+  .p-abogado-de-familia-granada .main-layout > article.content-col > section,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
+  .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
+}
+/* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
+.p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -580,14 +644,22 @@
 <a href="/blog/">Blog jurídico</a>
 </nav>
 </header>
-<main id="contenido-principal">
+<main class="p-abogado-divorcios-granada" id="contenido-principal">
 <section aria-label="Abogado de divorcios en Granada" class="hero-sub">
 <div class="container-rh">
+<div class="hero-a">
+<div class="hero-a-texto">
 <h1 class="hero-h1">Abogado de divorcios en Granada</h1>
 <div class="hero-objecion">Divorcio de mutuo acuerdo (divorcio express) por <strong>1.500 € (IVA incluido)</strong>, normalmente en 2 a 4 meses, y divorcio contencioso desde <strong>2.500 € + IVA</strong> ante los Juzgados de Familia de Granada (La Caleta). El mismo letrado lleva su divorcio de principio a fin, y la primera valoración por teléfono es gratuita.</div>
 <div class="hero-cta-group">
 <a class="btn-hero-primary" href="tel:+34958194663">📞 Llamar: 958 19 46 63</a>
 <a class="btn-hero-secondary" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20sobre%20un%20divorcio" rel="noopener" target="_blank">Consulta por WhatsApp</a>
+</div>
+</div>
+<div class="hero-a-foto">
+<img alt="Balanza de la justicia junto a las siluetas de un padre, una madre y un hijo cogidos de la mano" decoding="async" fetchpriority="high" height="200" src="/assets/img/Abogado-de-divorcio-en-Granada.webp" width="300"/>
+<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Divorcios</strong><span>Fernando José Robledillo · Colegiado nº 6631</span></a>
+</div>
 </div>
 </div>
 </section>
@@ -602,11 +674,8 @@
 </ol>
 </div>
 </nav>
-<div class="container-rh">
-<article class="contenido">
-<p class="entradilla">Fernando José Robledillo Melguizo, colegiado nº 6631 del Ilustre Colegio de Abogados de Granada, lleva divorcios y separaciones desde 2011 (más de 15 años de experiencia) ante los Juzgados de Familia de Granada y su Audiencia Provincial. Un divorcio decide durante años con quién viven sus hijos, quién se queda en la casa, qué pensiones se pagan y cómo se hace el reparto de los bienes: por eso conviene dejarlo bien atado desde el principio, sea de mutuo acuerdo o contencioso.</p>
-<nav aria-labelledby="indice-divorcios" class="indice-contenidos">
-<span class="indice-titulo" id="indice-divorcios">En esta página</span>
+<nav aria-label="En esta página" class="n-indice"><div class="container-rh">
+<p class="n-indice-titulo">En esta página</p>
 <ol>
 <li><a href="#mutuo-acuerdo-o-contencioso">Mutuo acuerdo o contencioso</a></li>
 <li><a href="#requisitos">Requisitos para divorciarse</a></li>
@@ -620,12 +689,15 @@
 <li><a href="#que-preparar">Qué preparar</a></li>
 <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
 </ol>
-</nav>
+</div></nav>
+<div class="container-rh">
+<article class="contenido">
+<p class="entradilla">Fernando José Robledillo Melguizo, colegiado nº 6631 del Ilustre Colegio de Abogados de Granada, lleva divorcios y separaciones desde 2011 (más de 15 años de experiencia) ante los Juzgados de Familia de Granada y su Audiencia Provincial. Un divorcio decide durante años con quién viven sus hijos, quién se queda en la casa, qué pensiones se pagan y cómo se hace el reparto de los bienes: por eso conviene dejarlo bien atado desde el principio, sea de mutuo acuerdo o contencioso.</p>
 
 <h2 id="mutuo-acuerdo-o-contencioso">Divorcio de mutuo acuerdo o contencioso: cuál le conviene</h2>
 <p>Existen dos vías, y la diferencia entre ellas no es el papeleo, sino si hay consenso en lo esencial: los menores, la casa, las pensiones y los bienes. De eso dependen el tiempo, el precio y las consecuencias de cada una.</p>
 <p class="tabla-titulo">Las dos vías de divorcio en Granada, comparadas</p>
-<div class="tabla-datos-wrap">
+<div class="tabla-datos-wrap n-ver">
 <table aria-label="Las dos vías de divorcio en Granada, comparadas" class="tabla-datos">
 <thead><tr><th scope="col"></th><th scope="col">Mutuo acuerdo</th><th scope="col">Contencioso</th></tr></thead>
 <tbody>
@@ -711,7 +783,7 @@
 <li><strong>Puede modificarse o extinguirse</strong> si cambia la fortuna de uno u otro, y se extingue si quien la cobra se vuelve a casar o convive maritalmente con otra persona (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art100" rel="noopener nofollow" target="_blank">arts. 100</a> y <a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art101" rel="noopener nofollow" target="_blank">101 CC</a>).</li>
 </ul>
 
-<div class="caja caja-precio">
+<div class="caja caja-precio n-ver">
 <h2 id="coste">Cuánto cuesta un divorcio en Granada</h2>
 <p>Divorcio de mutuo acuerdo: <strong>1.500 € (IVA incluido)</strong> por toda la tramitación, con un solo letrado para los dos. Divorcio contencioso: <strong>desde 2.500 € + IVA</strong>. El procurador se paga aparte, según su arancel, y no hay tasas judiciales; ante notario, la escritura se paga según el arancel notarial. La primera valoración por teléfono es gratuita; si hay que estudiar documentación, 100 € + IVA, que se descuentan si encarga el divorcio. Antes de empezar recibe por escrito un presupuesto cerrado con el precio del servicio, sin costes ocultos.</p>
 <p>Vea <a href="/abogado-de-familia-granada.html#coste-divorcio">todos los gastos de un procedimiento de familia</a>, con quién cobra cada uno.</p>
@@ -728,7 +800,7 @@
 </ul>
 <p>Y, mientras tanto, evite decisiones precipitadas: vaciar cuentas comunes, irse de casa sin planificarlo o cortar el contacto de los menores con el otro progenitor suele volverse en contra de quien lo hace.</p>
 
-<div class="caja">
+<div class="caja n-ver">
 <h3 style="margin-top:0;">Abogado de divorcios en el Zaidín (Granada · CP 18007)</h3>
 <p style="font-family:var(--font-ui);color:var(--text-muted);margin-bottom:0;">El despacho atiende en C. Torre de Machuca, 4, Local 1, Zaidín, 18007 Granada, junto al Palacio de Deportes y el Estadio Nuevo Los Cármenes, con fácil aparcamiento y <strong>sin entrar en la Zona de Bajas Emisiones (ZBE) del centro</strong>, desde Armilla, Ogíjares, La Zubia, Huétor Vega y toda el área metropolitana. Los divorcios se tramitan ante los Juzgados de Familia de Granada, en el edificio judicial de La Caleta, y los recursos, ante la Audiencia Provincial.</p>
 </div>
@@ -754,6 +826,14 @@
 </section>
 </article>
 </div>
+<section aria-labelledby="n-banda-titulo" class="n-banda"><div class="container-rh">
+<h2 id="n-banda-titulo">¿Está pensando en divorciarse?</h2>
+<p>La primera valoración por teléfono es gratuita: en unos minutos sabrá qué puede hacerse y cuánto costaría.</p>
+<div class="n-banda-botones">
+<a class="n-banda-btn tel" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
+<a class="n-banda-btn wa" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20consultar%20sobre%20un%20divorcio" rel="noopener" target="_blank">Enviar WhatsApp</a>
+</div>
+</div></section>
 <section aria-labelledby="faq-divorcios-titulo" class="faq-section" id="preguntas-frecuentes">
 <div class="container-rh">
 <h2 class="faq-section-title" id="faq-divorcios-titulo">Preguntas frecuentes sobre el divorcio</h2>
@@ -889,5 +969,15 @@
 <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
 </div>
 </div>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('n-anim');
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('n-visto'); o.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.n-ver').forEach(function (el) { o.observe(el); });
+})();
+</script>
 </body>
 </html>

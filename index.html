@@ -19,7 +19,7 @@
 <link as="style" href="/assets/fonts/flaticon.css?v=1.3" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/assets/fonts/flaticon.css?v=1.3" rel="stylesheet"/></noscript>
 <link href="/assets/css/default.css?v=1.2" rel="stylesheet"/>
-<link href="/assets/css/style.css?v=2.7" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=2.8" rel="stylesheet"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <meta content="#0a1628" name="theme-color"/>
 <meta content="Despacho de abogados en Granada | Robledillo &amp; Herrera Abogados" property="og:title"/>
@@ -1022,37 +1022,6 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
-<style>
-/* ── Formulario de contacto de la portada ── */
-.formulario-section { background: var(--white); padding: 72px 0; border-top: 1px solid var(--gray-200); }
-.formulario-caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; }
-.formulario-texto h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 14px; }
-.formulario-texto p { margin: 0 0 14px; }
-.formulario-urgente { background: #fdf3f3; border-left: 3px solid #b02b2b; border-radius: 8px; padding: 12px 16px; }
-.formulario-urgente a { color: #b02b2b; font-weight: 700; white-space: nowrap; }
-.formulario-contacto { background: var(--cream); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
-.fc-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.fc-ancho { grid-column: 1 / -1; }
-.fc-campo label { font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; color: var(--navy); }
-.fc-opcional { font-weight: 400; color: #5b6472; }
-.fc-campo input, .fc-campo select, .fc-campo textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--navy); background: #fff; border: 1px solid #b9bfc9; border-radius: 8px; padding: 11px 12px; }
-.fc-campo textarea { min-height: 150px; resize: vertical; }
-.fc-campo input:focus-visible, .fc-campo select:focus-visible, .fc-campo textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--navy); }
-.fc-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.fc-privacidad { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-ui); font-size: 0.95rem; }
-.fc-privacidad input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--navy); }
-.fc-legal { grid-column: 1 / -1; font-family: var(--font-ui); font-size: 0.85rem; line-height: 1.5; color: #5b6472; margin: 0; }
-.fc-enviar { grid-column: 1 / -1; justify-self: start; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; color: var(--navy); background: var(--gold); border: 0; border-radius: 8px; padding: 14px 30px; cursor: pointer; }
-.fc-enviar:hover { filter: brightness(1.06); }
-.fc-enviar:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-.fc-enviar:disabled { opacity: 0.6; cursor: wait; }
-.fc-estado { grid-column: 1 / -1; font-family: var(--font-ui); font-weight: 700; margin: 0; min-height: 1.5em; }
-.fc-estado.fc-ok { color: #0b6b3a; }
-.fc-estado.fc-error { color: #b02b2b; }
-@media (max-width: 991.98px) { .formulario-caja { grid-template-columns: 1fr; gap: 28px; } }
-@media (max-width: 575.98px) { .formulario-section { padding: 52px 0; } .formulario-contacto { grid-template-columns: 1fr; padding: 20px; } .fc-enviar { justify-self: stretch; } }
-
-</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1486,6 +1455,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <p class="formulario-urgente"><strong>¿Es una detención o una urgencia penal?</strong> No use el formulario: llame al <a href="tel:+34610184963">610 18 49 63</a>, las 24 horas.</p>
 </div>
 <form action="/assets/php/contacto.php" class="formulario-contacto" id="formulario-home" method="post">
+<input name="origen" type="hidden" value="portada"/>
 <div class="fc-campo"><label for="fc-nombre">Nombre</label><input autocomplete="name" id="fc-nombre" maxlength="100" minlength="2" name="nombre" required="" type="text"/></div>
 <div class="fc-campo"><label for="fc-telefono">Teléfono</label><input autocomplete="tel" id="fc-telefono" inputmode="tel" maxlength="25" minlength="9" name="telefono" required="" type="tel"/></div>
 <div class="fc-campo"><label for="fc-email">Correo electrónico <span class="fc-opcional">(opcional)</span></label><input autocomplete="email" id="fc-email" maxlength="150" name="email" type="email"/></div>

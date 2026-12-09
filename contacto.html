@@ -17,7 +17,7 @@
 <link href="/assets/css/bootstrap.min.css?v=1.2" rel="stylesheet"/>
 <link as="style" href="/assets/fonts/flaticon.css?v=1.3" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/><noscript><link href="/assets/fonts/flaticon.css?v=1.3" rel="stylesheet"/></noscript>
 <link href="/assets/css/default.css?v=1.2" rel="stylesheet"/>
-<link href="/assets/css/style.css?v=2.7" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=2.8" rel="stylesheet"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <meta content="#0a1628" name="theme-color"/>
 <meta content="Contacto y Cita · Robledillo &amp; Herrera Abogados Granada" property="og:title"/>
@@ -304,7 +304,7 @@
       "@type": "ContactPage",
       "@id": "https://abogadosyasesoresgranada.es/contacto.html#webpage",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-12-09",
       "url": "https://abogadosyasesoresgranada.es/contacto.html",
       "name": "Contacto y cita previa | Robledillo & Herrera Abogados",
       "description": "Teléfono, WhatsApp y horario de Robledillo & Herrera Abogados, en el Zaidín. Valoración de viabilidad sin coste. Urgencias penales 24 h: 610 18 49 63.",
@@ -758,6 +758,56 @@ body .contacto-como-llegar .como-llegar h3 { font-size: 1.25rem; color: var(--na
 </aside>
 </div>
 </section>
+<!-- formulario:inicio (envío: /assets/php/contacto.php) -->
+<section aria-labelledby="formulario-title" class="formulario-section" id="formulario-contacto">
+<div class="container-rh">
+<div class="formulario-caja">
+<div class="formulario-texto">
+<h2 id="formulario-title">Cuente su caso al despacho por escrito</h2>
+<p>Si prefiere no llamar, describa aquí su situación. El abogado la lee personalmente y le responde por teléfono o por correo electrónico para decirle si su caso tiene solución y cuánto costaría.</p>
+<p>No hace falta que lo cuente todo: bastan unas líneas con lo que ha pasado y lo que le preocupa. Todo lo que escriba queda amparado por el secreto profesional.</p>
+<p class="formulario-urgente"><strong>¿Es una detención o una urgencia penal?</strong> No use el formulario: llame al <a href="tel:+34610184963">610 18 49 63</a>, las 24 horas.</p>
+</div>
+<form action="/assets/php/contacto.php" class="formulario-contacto" id="formulario-pagina-contacto" method="post">
+<input name="origen" type="hidden" value="contacto"/>
+<div class="fc-campo"><label for="fc-nombre">Nombre</label><input autocomplete="name" id="fc-nombre" maxlength="100" minlength="2" name="nombre" required="" type="text"/></div>
+<div class="fc-campo"><label for="fc-telefono">Teléfono</label><input autocomplete="tel" id="fc-telefono" inputmode="tel" maxlength="25" minlength="9" name="telefono" required="" type="tel"/></div>
+<div class="fc-campo"><label for="fc-email">Correo electrónico <span class="fc-opcional">(opcional)</span></label><input autocomplete="email" id="fc-email" maxlength="150" name="email" type="email"/></div>
+<div class="fc-campo"><label for="fc-materia">Materia</label><select id="fc-materia" name="materia"><option value="otra">No lo sé</option><option value="penal">Penal</option><option value="familia">Familia y divorcios</option><option value="herencias">Herencias</option><option value="civil">Civil</option><option value="administrativo">Administrativo</option></select></div>
+<div class="fc-campo fc-ancho"><label for="fc-mensaje">Su caso</label><textarea id="fc-mensaje" maxlength="3000" minlength="10" name="mensaje" required="" rows="6"></textarea></div>
+<div aria-hidden="true" class="fc-trampa"><label for="fc-web">No rellene este campo</label><input autocomplete="off" id="fc-web" name="web" tabindex="-1" type="text"/></div>
+<label class="fc-privacidad"><input name="privacidad" required="" type="checkbox" value="1"/><span>He leído y acepto la <a href="/politica-privacidad.html" rel="noopener" target="_blank">política de privacidad</a>.</span></label>
+<p class="fc-legal"><strong>Protección de datos.</strong> Responsable: Fernando José Robledillo Melguizo. Finalidad: atender su consulta y valorar su caso. Legitimación: medidas precontractuales a petición suya. Sus datos no se ceden a terceros, salvo obligación legal. Puede acceder a ellos, rectificarlos y suprimirlos escribiendo a abogadosyasesoresgranada@gmail.com.</p>
+<button class="fc-enviar" type="submit">Enviar consulta</button>
+<p aria-live="polite" class="fc-estado" id="fc-estado" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var f = document.getElementById('formulario-pagina-contacto');
+  if (!f || !window.fetch || !window.FormData) return; /* sin esto, el formulario se envía de la forma normal */
+  var estado = document.getElementById('fc-estado'), boton = f.querySelector('button[type="submit"]');
+  var fallo = 'No se ha podido enviar la consulta. Llame al 958 19 46 63 o escriba por WhatsApp al 610 18 49 63.';
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    boton.disabled = true;
+    estado.className = 'fc-estado';
+    estado.textContent = 'Enviando…';
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok === true, mensaje: d.mensaje }; }); })
+      .then(function (r) {
+        estado.textContent = r.mensaje || (r.ok ? 'Consulta enviada.' : fallo);
+        estado.className = 'fc-estado ' + (r.ok ? 'fc-ok' : 'fc-error');
+        if (r.ok) f.reset();
+      })
+      .catch(function () { estado.textContent = fallo; estado.className = 'fc-estado fc-error'; })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+</script>
+<!-- formulario:fin -->
 <section aria-label="Ubicación del despacho en Google Maps" class="location-section">
 <div class="container-rh">
 <div class="map-container map-centrado">

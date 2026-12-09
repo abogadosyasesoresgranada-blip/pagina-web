@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Formulario de contacto de la portada — Robledillo & Herrera Abogados.
+ * Formulario de contacto (portada y página de contacto) —Robledillo & Herrera Abogados.
  *
  * Envía la consulta por correo a través de la cuenta de Gmail del despacho (SMTP
  * autenticado), porque el servidor no tiene servicio de correo propio. Los datos van
@@ -201,7 +201,9 @@ if (!is_array($cfg) || empty($cfg['usuario']) || empty($cfg['clave'])) {
 }
 $destino = filter_var($cfg['destino'] ?? '', FILTER_VALIDATE_EMAIL) ?: DESTINO_POR_DEFECTO;
 
-$cuerpo = "Consulta recibida desde el formulario de la portada\n"
+$origen = ($_POST['origen'] ?? '') === 'contacto' ? 'la página de contacto' : 'la portada';
+
+$cuerpo = "Consulta recibida desde el formulario de $origen\n"
         . "====================================================\n\n"
         . "Nombre:   $nombre\n"
         . "Teléfono: $telefono\n"

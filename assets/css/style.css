@@ -1180,3 +1180,32 @@ h1, h2, h3, h4, .main-menu ul li a, .footer-area h3, .footer-area h4 {
   body:has(.cta-sticky-mobile) .wa-flotante { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 @media print { .wa-flotante { display: none; } }
+
+/* ── Formulario de contacto (portada y página de contacto) ── */
+.formulario-section { background: var(--white); padding: 72px 0; border-top: 1px solid var(--gray-200); }
+.formulario-caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; }
+.formulario-texto h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 14px; }
+.formulario-texto p { margin: 0 0 14px; }
+.formulario-urgente { background: #fdf3f3; border-left: 3px solid #b02b2b; border-radius: 8px; padding: 12px 16px; }
+.formulario-urgente a { color: #b02b2b; font-weight: 700; white-space: nowrap; }
+.formulario-contacto { background: var(--cream); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.fc-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fc-ancho { grid-column: 1 / -1; }
+.fc-campo label { font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+.fc-opcional { font-weight: 400; color: #5b6472; }
+.fc-campo input, .fc-campo select, .fc-campo textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--navy); background: #fff; border: 1px solid #b9bfc9; border-radius: 8px; padding: 11px 12px; }
+.fc-campo textarea { min-height: 150px; resize: vertical; }
+.fc-campo input:focus-visible, .fc-campo select:focus-visible, .fc-campo textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--navy); }
+.fc-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fc-privacidad { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-ui); font-size: 0.95rem; }
+.fc-privacidad input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--navy); }
+.fc-legal { grid-column: 1 / -1; font-family: var(--font-ui); font-size: 0.85rem; line-height: 1.5; color: #5b6472; margin: 0; }
+.fc-enviar { grid-column: 1 / -1; justify-self: start; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; color: var(--navy); background: var(--gold); border: 0; border-radius: 8px; padding: 14px 30px; cursor: pointer; }
+.fc-enviar:hover { filter: brightness(1.06); }
+.fc-enviar:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.fc-enviar:disabled { opacity: 0.6; cursor: wait; }
+.fc-estado { grid-column: 1 / -1; font-family: var(--font-ui); font-weight: 700; margin: 0; min-height: 1.5em; }
+.fc-estado.fc-ok { color: #0b6b3a; }
+.fc-estado.fc-error { color: #b02b2b; }
+@media (max-width: 991.98px) { .formulario-caja { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 575.98px) { .formulario-section { padding: 52px 0; } .formulario-contacto { grid-template-columns: 1fr; padding: 20px; } .fc-enviar { justify-self: stretch; } }

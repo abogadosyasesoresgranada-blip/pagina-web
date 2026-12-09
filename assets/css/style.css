@@ -1209,3 +1209,7 @@ h1, h2, h3, h4, .main-menu ul li a, .footer-area h3, .footer-area h4 {
 .fc-estado.fc-error { color: #b02b2b; }
 @media (max-width: 991.98px) { .formulario-caja { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 575.98px) { .formulario-section { padding: 52px 0; } .formulario-contacto { grid-template-columns: 1fr; padding: 20px; } .fc-enviar { justify-self: stretch; } }
+
+/* ── Barra fija del móvil: el botón de llamar va en blanco para distinguirlo del de «Consulta» (dorado)
+      y del de WhatsApp (verde). El de urgencias 24 h conserva su rojo. ── */
+.cta-sticky-mobile a.cta-btn[href^="tel:"]:not(.urgencias) { background: #ffffff; color: #0a1628 !important; }

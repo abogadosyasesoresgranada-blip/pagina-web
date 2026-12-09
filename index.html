@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Despacho de abogados en Granada | Robledillo &amp; Herrera</title>
-<meta content="Sabrá gratis por teléfono si su caso tiene solución y cuánto cuesta. Despacho en el Zaidín desde 2011: penal, familia, herencias, civil y administrativo." name="description"/>
+<meta content="Despacho de abogados en Granada con 4,9★ en Google. Sepa gratis por teléfono o WhatsApp si su caso tiene solución y cuánto le costará: precio cerrado." name="description"/>
 <meta content="Fernando José Robledillo Melguizo" name="author"/>
 <link href="https://abogadosyasesoresgranada.es/" rel="canonical"/>
 <link as="font" crossorigin="" href="/assets/fonts/Nunito/nunito-v26-latin-regular.woff2" rel="preload" type="font/woff2"/>
@@ -19,7 +19,7 @@
 <link as="style" href="/assets/fonts/flaticon.css?v=1.3" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/assets/fonts/flaticon.css?v=1.3" rel="stylesheet"/></noscript>
 <link href="/assets/css/default.css?v=1.2" rel="stylesheet"/>
-<link href="/assets/css/style.css?v=2.6" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=2.7" rel="stylesheet"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <meta content="#0a1628" name="theme-color"/>
 <meta content="Despacho de abogados en Granada | Robledillo &amp; Herrera Abogados" property="og:title"/>
@@ -207,7 +207,7 @@
       "@id": "https://abogadosyasesoresgranada.es/#webpage",
       "url": "https://abogadosyasesoresgranada.es/",
       "name": "Despacho de abogados en Granada | Robledillo & Herrera",
-      "description": "Sabrá gratis por teléfono si su caso tiene solución y cuánto cuesta. Despacho en el Zaidín desde 2011: penal, familia, herencias, civil y administrativo.",
+      "description": "Despacho de abogados en Granada con 4,9★ en Google. Sepa gratis por teléfono o WhatsApp si su caso tiene solución y cuánto le costará: precio cerrado.",
       "inLanguage": "es-ES",
       "isPartOf": {
         "@id": "https://abogadosyasesoresgranada.es/#website"
@@ -229,7 +229,7 @@
         "@id": "https://abogadosyasesoresgranada.es/#fernando"
       },
       "datePublished": "2026-10-16",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-09",
       "lastReviewed": "2026-11-26"
     },
     {
@@ -1022,6 +1022,37 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.0" rel="stylesheet"/>
+<style>
+/* ── Formulario de contacto de la portada ── */
+.formulario-section { background: var(--white); padding: 72px 0; border-top: 1px solid var(--gray-200); }
+.formulario-caja { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; max-width: 1100px; margin: 0 auto; }
+.formulario-texto h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 14px; }
+.formulario-texto p { margin: 0 0 14px; }
+.formulario-urgente { background: #fdf3f3; border-left: 3px solid #b02b2b; border-radius: 8px; padding: 12px 16px; }
+.formulario-urgente a { color: #b02b2b; font-weight: 700; white-space: nowrap; }
+.formulario-contacto { background: var(--cream); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.fc-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fc-ancho { grid-column: 1 / -1; }
+.fc-campo label { font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+.fc-opcional { font-weight: 400; color: #5b6472; }
+.fc-campo input, .fc-campo select, .fc-campo textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--navy); background: #fff; border: 1px solid #b9bfc9; border-radius: 8px; padding: 11px 12px; }
+.fc-campo textarea { min-height: 150px; resize: vertical; }
+.fc-campo input:focus-visible, .fc-campo select:focus-visible, .fc-campo textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--navy); }
+.fc-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fc-privacidad { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-ui); font-size: 0.95rem; }
+.fc-privacidad input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--navy); }
+.fc-legal { grid-column: 1 / -1; font-family: var(--font-ui); font-size: 0.85rem; line-height: 1.5; color: #5b6472; margin: 0; }
+.fc-enviar { grid-column: 1 / -1; justify-self: start; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; color: var(--navy); background: var(--gold); border: 0; border-radius: 8px; padding: 14px 30px; cursor: pointer; }
+.fc-enviar:hover { filter: brightness(1.06); }
+.fc-enviar:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.fc-enviar:disabled { opacity: 0.6; cursor: wait; }
+.fc-estado { grid-column: 1 / -1; font-family: var(--font-ui); font-weight: 700; margin: 0; min-height: 1.5em; }
+.fc-estado.fc-ok { color: #0b6b3a; }
+.fc-estado.fc-error { color: #b02b2b; }
+@media (max-width: 991.98px) { .formulario-caja { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 575.98px) { .formulario-section { padding: 52px 0; } .formulario-contacto { grid-template-columns: 1fr; padding: 20px; } .fc-enviar { justify-self: stretch; } }
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -1112,7 +1143,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <div class="container-rh" style="position:relative;z-index:1;">
 <span class="hero-eyebrow">Robledillo &amp; Herrera Abogados</span>
 <!-- Etiqueta semántica -->
-<h1 class="hero-h1" style="margin-bottom: 0 !important;">Abogado en Granada</h1>
+<h1 class="hero-h1" style="margin-bottom: 0 !important;">Despacho de abogados en Granada</h1>
 <div class="hero-objecion">
                     Robledillo &amp; Herrera Abogados es un despacho de abogados en el Zaidín (Granada) que lleva derecho penal con asistencia a detenidos 24 h, divorcios y familia, herencias, civil y administrativo. <strong>Llame o envíe un audio de WhatsApp y en pocos minutos sabrá si su caso tiene solución, cómo se resuelve y cuánto le costará.</strong>
 </div>
@@ -1444,6 +1475,55 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 </div>
 </section>
 </div>
+<!-- formulario:inicio (envío: /assets/php/contacto.php) -->
+<section aria-labelledby="formulario-title" class="formulario-section" id="formulario-contacto">
+<div class="container-rh">
+<div class="formulario-caja">
+<div class="formulario-texto">
+<h2 id="formulario-title">Cuente su caso al despacho por escrito</h2>
+<p>Si prefiere no llamar, describa aquí su situación. El abogado la lee personalmente y le responde por teléfono o por correo electrónico para decirle si su caso tiene solución y cuánto costaría.</p>
+<p>No hace falta que lo cuente todo: bastan unas líneas con lo que ha pasado y lo que le preocupa. Todo lo que escriba queda amparado por el secreto profesional.</p>
+<p class="formulario-urgente"><strong>¿Es una detención o una urgencia penal?</strong> No use el formulario: llame al <a href="tel:+34610184963">610 18 49 63</a>, las 24 horas.</p>
+</div>
+<form action="/assets/php/contacto.php" class="formulario-contacto" id="formulario-home" method="post">
+<div class="fc-campo"><label for="fc-nombre">Nombre</label><input autocomplete="name" id="fc-nombre" maxlength="100" minlength="2" name="nombre" required="" type="text"/></div>
+<div class="fc-campo"><label for="fc-telefono">Teléfono</label><input autocomplete="tel" id="fc-telefono" inputmode="tel" maxlength="25" minlength="9" name="telefono" required="" type="tel"/></div>
+<div class="fc-campo"><label for="fc-email">Correo electrónico <span class="fc-opcional">(opcional)</span></label><input autocomplete="email" id="fc-email" maxlength="150" name="email" type="email"/></div>
+<div class="fc-campo"><label for="fc-materia">Materia</label><select id="fc-materia" name="materia"><option value="otra">No lo sé</option><option value="penal">Penal</option><option value="familia">Familia y divorcios</option><option value="herencias">Herencias</option><option value="civil">Civil</option><option value="administrativo">Administrativo</option></select></div>
+<div class="fc-campo fc-ancho"><label for="fc-mensaje">Su caso</label><textarea id="fc-mensaje" maxlength="3000" minlength="10" name="mensaje" required="" rows="6"></textarea></div>
+<div aria-hidden="true" class="fc-trampa"><label for="fc-web">No rellene este campo</label><input autocomplete="off" id="fc-web" name="web" tabindex="-1" type="text"/></div>
+<label class="fc-privacidad"><input name="privacidad" required="" type="checkbox" value="1"/><span>He leído y acepto la <a href="/politica-privacidad.html" rel="noopener" target="_blank">política de privacidad</a>.</span></label>
+<p class="fc-legal"><strong>Protección de datos.</strong> Responsable: Fernando José Robledillo Melguizo. Finalidad: atender su consulta y valorar su caso. Legitimación: medidas precontractuales a petición suya. Sus datos no se ceden a terceros, salvo obligación legal. Puede acceder a ellos, rectificarlos y suprimirlos escribiendo a abogadosyasesoresgranada@gmail.com.</p>
+<button class="fc-enviar" type="submit">Enviar consulta</button>
+<p aria-live="polite" class="fc-estado" id="fc-estado" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var f = document.getElementById('formulario-home');
+  if (!f || !window.fetch || !window.FormData) return; /* sin esto, el formulario se envía de la forma normal */
+  var estado = document.getElementById('fc-estado'), boton = f.querySelector('button[type="submit"]');
+  var fallo = 'No se ha podido enviar la consulta. Llame al 958 19 46 63 o escriba por WhatsApp al 610 18 49 63.';
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    boton.disabled = true;
+    estado.className = 'fc-estado';
+    estado.textContent = 'Enviando…';
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok === true, mensaje: d.mensaje }; }); })
+      .then(function (r) {
+        estado.textContent = r.mensaje || (r.ok ? 'Consulta enviada.' : fallo);
+        estado.className = 'fc-estado ' + (r.ok ? 'fc-ok' : 'fc-error');
+        if (r.ok) f.reset();
+      })
+      .catch(function () { estado.textContent = fallo; estado.className = 'fc-estado fc-error'; })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+</script>
+<!-- formulario:fin -->
 <!-- ══════════════════════════════════════════════════
          BLOG (lo genera .herramientas/blog/blog.pl)
          ══════════════════════════════════════════════════ -->
@@ -1540,6 +1620,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
     p.addEventListener("scroll", estado, { passive: true }); window.addEventListener("resize", estado); estado();
   })();
 </script>
+<a aria-label="Escribir por WhatsApp al despacho" class="wa-flotante" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20hacer%20una%20consulta" rel="noopener" target="_blank" title="WhatsApp: 610 18 49 63"><svg aria-hidden="true" fill="currentColor" height="30" viewbox="0 0 16 16" width="30" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path></svg></a>
 <div aria-label="Barra de acciones rápidas" class="cta-sticky-mobile" role="group">
 <a aria-label="Llamar al 958 19 46 63" class="cta-btn" href="tel:+34958194663">📞 Llamar</a>
 <a aria-label="Escribir por WhatsApp" class="cta-btn" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20hacer%20una%20consulta" rel="noopener" style="background:#0B7A5E;color:#fff !important;" target="_blank">

@@ -1169,3 +1169,14 @@ h1, h2, h3, h4, .main-menu ul li a, .footer-area h3, .footer-area h4 {
 .blog-rel a.blog-rel-btn { display: inline-block; font-family: var(--font-ui, 'Nunito', sans-serif); font-weight: 700; font-size: 0.95rem; color: var(--navy, #0a1628); border: 2px solid var(--navy, #0a1628); border-radius: var(--radius-sm, 6px); padding: 10px 22px; text-decoration: none; transition: background .2s, color .2s; }
 .blog-rel a.blog-rel-btn:hover, .blog-rel a.blog-rel-btn:focus-visible { background: var(--navy, #0a1628); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .blog-rel .blog-rel-link { transition: none; } .blog-rel .blog-rel-link:hover { transform: none; } }
+
+/* ── Botón flotante de WhatsApp (abajo a la derecha, siempre visible; en todas las páginas) ── */
+.wa-flotante { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 9990; width: 58px; height: 58px; border-radius: 50%; background: #128C7E; color: #fff !important; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(10,22,40,0.32); transition: transform .15s ease; }
+.wa-flotante:hover { transform: scale(1.07); background: #0e7a6e; }
+.wa-flotante:focus-visible { outline: 3px solid #bfa15f; outline-offset: 3px; }
+@media (max-width: 767.98px) {
+  .wa-flotante { right: 14px; width: 52px; height: 52px; }
+  /* Donde hay barra fija de Llamar / WhatsApp / Consulta, el botón queda por encima de ella */
+  body:has(.cta-sticky-mobile) .wa-flotante { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .wa-flotante { display: none; } }

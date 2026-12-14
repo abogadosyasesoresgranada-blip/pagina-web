@@ -318,7 +318,7 @@
         ]
       },
       "dateCreated" : "2026-12-05T00:00:00+01:00",
-      "dateModified" : "2026-12-05T00:00:00+01:00",
+      "dateModified" : "2026-12-14T00:00:00+01:00",
       "datePublished" : "2026-12-05T00:00:00+01:00",
       "description" : "Fernando José Robledillo Melguizo, abogado colegiado nº 6631 del ICAGR y socio fundador de Robledillo & Herrera Abogados en Granada desde 2011.",
       "inLanguage" : "es-ES",
@@ -331,7 +331,7 @@
       "name" : "Fernando José Robledillo Melguizo | Abogado en Granada",
       "primaryImageOfPage" : {
         "@type" : "ImageObject",
-        "url" : "https://abogadosyasesoresgranada.es/assets/img/fernando-jose-robledillo-melguizo-abogado-granada.jpg"
+        "url" : "https://abogadosyasesoresgranada.es/assets/img/Abogados-Granada-Robledillo-%26-Herrera-Abogados.webp"
       },
       "url" : "https://abogadosyasesoresgranada.es/fernando-jose-robledillo-melguizo.html"
     }
@@ -340,13 +340,108 @@
 </script>
 <link href="/assets/css/lectura.css?v=1.2" rel="stylesheet"/>
 <style>
-.perfil-ficha { display: grid; grid-template-columns: 240px 1fr; gap: 30px; align-items: start; margin: 0 0 34px; }
-.perfil-ficha img { width: 100%; height: auto; margin-top: 28px; border-radius: var(--radius-md); box-shadow: 0 8px 24px rgba(10,22,40,0.12); }
-.perfil-datos { margin: 0; }
-.perfil-datos dt { font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-dark); margin-top: 14px; }
-.perfil-datos dt:first-child { margin-top: 0; }
-.perfil-datos dd { margin: 3px 0 0; }
-@media (max-width: 640px) { .perfil-ficha { grid-template-columns: 1fr; } .perfil-ficha img { max-width: 260px; margin-top: 0; } }
+/* ── BLOQUE BIOGRÁFICO (el mismo que estaba en la portada) ── */
+.fernando-body a {
+  font-weight: 500;
+  color: var(--navy-mid);
+  text-decoration: underline;
+  text-decoration-color: rgba(191,161,95,0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+.fernando-body a:hover,
+.fernando-body a:focus-visible {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+
+.fernando-section {
+  background: var(--cream);
+  padding: 80px 0;
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.fernando-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .fernando-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.fernando-img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: block;
+}
+
+.fernando-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #806018;
+}
+
+.fernando-h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 12px 0 20px;
+}
+
+.fernando-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.fernando-body strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.fernando-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  margin-top: 8px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.fernando-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--navy);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.fernando-stat span {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+/* Etiqueta sin enlace: mismo aspecto que las que llevan enlace */
+.fernando-stat span.stat-texto {
+  color: #111c31;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  text-decoration: none;
+}
+
 </style>
 </head>
 <body>
@@ -450,30 +545,51 @@
 </ol>
 </div>
 </nav>
+<section aria-labelledby="fernando-title" class="fernando-section">
+<div class="container-rh">
+<article class="fernando-grid">
+<div>
+<img alt="Fernando José Robledillo Melguizo, abogado en Granada, trabajando en su despacho del Zaidín" height="420" decoding="async" loading="lazy" src="/assets/img/Abogados-Granada-Robledillo-&amp;-Herrera-Abogados.webp" style="width:100%;max-width:420px;height:auto;border-radius:var(--radius-md);box-shadow:var(--shadow-card);" width="420">
+</div>
+<div>
+<span class="fernando-eyebrow">Socio fundador de Robledillo &amp; Herrera Abogados</span>
+<h2 class="fernando-h2" id="fernando-title">Fernando José Robledillo Melguizo, abogado en Granada desde 2011</h2>
+<p class="fernando-body">
+                        Licenciado en Derecho por la Universidad de Granada en 2010, con matrículas de honor en las materias a las que hoy dedica su ejercicio, y en 2011 se colegió en el Ilustre Colegio de Abogados de Granada con el nº 6631. Tiene además el título de Experto Superior en Derecho Urbanístico, Promoción Inmobiliaria y Derecho Medioambiental de Andalucía por la Escuela Internacional de Posgrado de la Universidad de Granada.
+                    </p>
+<p class="fernando-body">
+                        Más de 15 años en sala, sobre todo en los juzgados de La Caleta y Plaza Nueva, pero también en otros de toda España, y más de 1.500 procedimientos
+                          a sus espaldas: <a href="/abogado-penalista-granada.html">causas penales complejas</a>, <a href="/abogado-divorcios-granada.html">divorcios contenciosos</a> con mucho en juego, <a href="/abogado-herencias-granada.html">herencias bloqueadas</a> entre hermanos, <a href="/abogado-derecho-administrativo.html">recursos contra la Administración</a> y <a href="/abogado-civil.html">reclamaciones de deudas</a>. Antes de pleitear, siempre explora la negociación y la mediación, porque un buen acuerdo a tiempo ahorra años de juicio. Otros despachos de abogados también cuentan con él como asesor jurídico externo.
+                    </p>
+<div class="fernando-stats">
+<div class="fernando-stat">
+<strong>+15</strong>
+<span><a href="https://www.abogacia.es/servicios-abogacia/censo-de-letrados/" target="_blank" rel="noopener">Años litigando</a></span>
+</div>
+<div class="fernando-stat">
+<strong>+1.500</strong>
+<span class="stat-texto">Casos resueltos</span>
+</div>
+<div class="fernando-stat">
+<strong>6631</strong>
+<span><a href="https://icagr.es/directorio/" target="_blank" rel="noopener">Coleg. ICAGR</a></span>
+</div>
+<div class="fernando-stat">
+<strong>24h</strong>
+<span><a href="/abogado-penalista-granada.html">Urgencias</a></span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
 <div class="container-rh">
 <article class="contenido">
-<div class="perfil-ficha">
-<img alt="Fernando José Robledillo Melguizo, abogado en Granada, en el despacho de Robledillo &amp; Herrera Abogados en el Zaidín" decoding="async" height="798" src="/assets/img/fernando-jose-robledillo-melguizo-abogado-granada.jpg" width="600"/>
-<dl class="perfil-datos">
-<dt>Cargo</dt><dd>Socio fundador de Robledillo &amp; Herrera Abogados (2011)</dd>
-<dt>Colegiación</dt><dd>Abogado ejerciente, colegiado nº 6631 del Ilustre Colegio de Abogados de Granada. <a href="https://icagr.es/directorio" rel="noopener" target="_blank">Comprobar en el directorio del Colegio</a></dd>
-<dt>Formación</dt><dd>Licenciado en Derecho por la Universidad de Granada (2010). Experto Superior en Derecho Urbanístico, Promoción Inmobiliaria y Derecho Medioambiental de Andalucía.</dd>
-<dt>Áreas</dt><dd>Derecho penal, familia y divorcios, herencias, derecho civil y derecho administrativo</dd>
-<dt>Colaboraciones</dt><dd>Asesor jurídico externo de otros despachos de abogados</dd>
-<dt>Despacho</dt><dd>C. Torre de Machuca, 4, Local 1, Zaidín, 18007 Granada</dd>
-</dl>
-</div>
-
 <h2 id="trayectoria">Trayectoria</h2>
-<p>Fernando José Robledillo Melguizo fundó en 2011 el despacho Robledillo &amp; Herrera Abogados en Granada, el mismo año en que se colegió en el Ilustre Colegio de Abogados de Granada con el número 6631. Desde entonces lleva más de 15 años en sala, sobre todo en los juzgados de La Caleta y de Plaza Nueva y también en otros de toda España, con más de 1.500 procedimientos a sus espaldas.</p>
-<p>En materia penal ha defendido a acusados en centenares de asuntos, desde la asistencia al detenido en comisaría hasta el juicio ante el Juzgado de lo Penal o la Audiencia Provincial. Dirige personalmente cada procedimiento, sin delegar la dirección letrada en pasantes, de modo que el cliente trata siempre con el mismo abogado. Además, colabora con otros despachos de abogados, que cuentan con él como asesor jurídico externo.</p>
+<p>Fernando José Robledillo Melguizo fundó el despacho Robledillo &amp; Herrera Abogados en 2011. En materia penal ha defendido a acusados en centenares de asuntos, desde la asistencia al detenido en comisaría hasta el juicio ante el Juzgado de lo Penal o la Audiencia Provincial.</p>
 
-<h2 id="formacion">Formación</h2>
-<ul>
-<li><strong>Licenciatura en Derecho</strong> por la Facultad de Derecho de la Universidad de Granada (2010), con matrículas de honor y sobresalientes en las asignaturas de las áreas a las que hoy dedica su ejercicio.</li>
-<li><strong>Experto Superior en Derecho Urbanístico, Promoción Inmobiliaria y Derecho Medioambiental de Andalucía</strong> por la Escuela Internacional de Posgrado de la Universidad de Granada.</li>
-<li><strong>Formación continua</strong>: participa con regularidad en cursos, jornadas y ponencias jurídicas para estar al día de las novedades legales y de la jurisprudencia.</li>
-</ul>
+<h2 id="formacion">Formación continua</h2>
+<p>Participa con regularidad en cursos, jornadas y ponencias jurídicas para estar al día de las novedades legales y de la jurisprudencia.</p>
 
 <h2 id="areas">Áreas de práctica</h2>
 <ul>
@@ -481,12 +597,10 @@
 <li><strong>Derecho de familia</strong>: <a class="enlace-tema" href="/abogado-divorcios-granada.html">divorcios</a> y separaciones, custodia, pensiones y régimen de visitas. Más información en <a class="enlace-tema" href="/abogado-de-familia-granada.html">abogado de familia en Granada</a>.</li>
 <li><strong>Herencias</strong>: testamentos, particiones, herencias bloqueadas entre hermanos y herencias sin testamento. Más información en <a class="enlace-tema" href="/abogado-herencias-granada.html">abogado de herencias en Granada</a>.</li>
 <li><strong>Derecho civil</strong>: desahucios, reclamación de deudas y contratos. Más información en <a class="enlace-tema" href="/abogado-civil.html">abogado civil en Granada</a>.</li>
-<li><strong>Derecho administrativo</strong>: recursos contra la Administración. Más información en <a class="enlace-tema" href="/abogado-derecho-administrativo.html">abogado administrativo en Granada</a>.</li>
-<li><strong>Negociación y mediación</strong>: antes de pleitear, explora siempre el acuerdo, porque un buen acuerdo a tiempo ahorra años de juicio.</li>
-</ul>
+<li><strong>Derecho administrativo</strong>: recursos contra la Administración. Más información en <a class="enlace-tema" href="/abogado-derecho-administrativo.html">abogado administrativo en Granada</a>.</li></ul>
 
 <h2 id="forma-de-trabajar">Forma de trabajar</h2>
-<p>Cada asunto lo estudia y lo dirige él mismo, desde la primera consulta hasta la sentencia y los recursos. Su forma de trabajar se apoya en el rigor, en el compromiso con cada cliente y en la formación constante, porque la ley y la jurisprudencia cambian cada año y una defensa desactualizada pierde juicios.</p>
+<p>Cada asunto lo estudia y lo dirige él mismo, desde la primera consulta hasta la sentencia y los recursos, sin delegar la dirección letrada en pasantes: el cliente trata siempre con el mismo abogado. Su forma de trabajar se apoya en el rigor, en el compromiso con cada cliente y en la formación constante, porque la ley y la jurisprudencia cambian cada año y una defensa desactualizada pierde juicios.</p>
 
 <h2 id="articulos">Artículos del blog escritos por Fernando</h2>
 <p>Además de redactar y revisar las páginas de cada área del despacho, escribe las guías del <a class="enlace-tema" href="/blog/">blog jurídico</a>, pensadas para que cualquier persona entienda su situación antes de la primera consulta:</p>

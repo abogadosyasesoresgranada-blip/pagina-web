@@ -466,7 +466,7 @@
         "@id": "https://abogadosyasesoresgranada.es/#fernando"
       },
       "datePublished": "2026-10-16",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-14",
       "lastReviewed": "2026-12-03"
     },
     {
@@ -1998,6 +1998,9 @@ a.hero-a-sello:hover, a.hero-a-sello:focus-visible { outline: 2px solid var(--go
 
 /* ══ Disposición nueva del contenido (propuesta) ══ */
 /* Índice «En esta página» */
+.vive-lista { list-style: none; margin: 0 0 18px; padding: 0; }
+.vive-lista li { position: relative; padding-left: 22px; margin-bottom: 10px; }
+.vive-lista li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold, #bfa15f); }
 .n-indice { background: #faf8f4; border-bottom: 1px solid #e5e7eb; padding: 34px 0 30px; }
 .n-indice-titulo { font-family: var(--font-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6b5a2e; margin: 0 0 14px; }
 .n-indice ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; counter-reset: ind; }
@@ -2037,6 +2040,7 @@ main h2[id] { scroll-margin-top: 110px; }
   .p-abogado-de-familia-granada .main-layout > article.content-col > section,
   .p-abogado-de-familia-granada .main-layout > article.content-col > h2,
   .p-abogado-de-familia-granada .main-layout > article.content-col > p { display: flow-root; }
+  .p-abogado-de-familia-granada .asuntos-familia, .p-abogado-de-familia-granada section[aria-labelledby="antes-de-llamar"] { clear: right; }
   .p-abogado-de-familia-granada .razones-grid { clear: right; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .p-abogado-de-familia-granada .razones-grid > .razon-item.full-width { grid-column: auto; }
 }
@@ -2206,6 +2210,8 @@ main h2[id] { scroll-margin-top: 110px; }
 <nav aria-label="En esta página" class="n-indice"><div class="container-rh">
 <p class="n-indice-titulo">En esta página</p>
 <ol>
+<li><a href="#su-situacion">Lo que suele estar pasando</a></li>
+<li><a href="#antes-de-llamar">Lo que suele salir mal antes de llamar</a></li>
 <li><a href="#todos-los-asuntos">Todos los asuntos de familia</a></li>
 <li><a href="#por-que-elegirnos">Abogado matrimonialista en Granada: por qué este despacho</a></li>
 <li><a href="#servicios-familia">Divorcios, custodias y pensiones</a></li>
@@ -2251,6 +2257,29 @@ main h2[id] { scroll-margin-top: 110px; }
         </aside>
         <article class="content-col">
 
+          <section aria-labelledby="su-situacion">
+            <h2 id="su-situacion">Lo que suele estar pasando cuando alguien busca un abogado de familia</h2>
+            <ul class="vive-lista">
+              <li>Se separa y no sabe cómo van a quedar los hijos, la casa y el dinero. Vea <a class="enlace-tema" href="/abogado-divorcios-granada.html">cómo es un divorcio en Granada</a>.</li>
+              <li>No estaban casados, pero tienen hijos en común y nada está regulado: ni con quién viven ni quién paga qué.</li>
+              <li>El otro progenitor ha dejado de pagar la pensión, o paga cuando quiere y lo que quiere. Vea <a class="enlace-tema" href="/abogado-pension-alimentos-granada.html">qué hacer si no le pagan los alimentos</a>.</li>
+              <li>No le dejan ver a sus hijos, o las visitas se cumplen una semana sí y otra no. Vea <a class="enlace-tema" href="/abogado-regimen-visitas-granada.html">cómo se hace cumplir el régimen de visitas</a>.</li>
+              <li>Lo que se firmó hace años ya no encaja: ha cambiado el trabajo, han cambiado los ingresos o los hijos han crecido. Vea <a class="enlace-tema" href="/abogado-modificacion-medidas-granada.html">cuándo se pueden modificar las medidas</a>.</li>
+              <li>Le ha llegado una demanda, o una carta de otro abogado, y tiene un plazo para contestar.</li>
+            </ul>
+            <p>Casi nunca es solo un problema jurídico. Es dormir mal, discutir por mensajes, no saber qué decirles a los niños y hacer cuentas que no salen. Lo que se busca al llamar es saber a qué atenerse: qué le corresponde, qué puede exigir y qué no le conviene firmar.</p>
+          </section>
+
+          <section aria-labelledby="antes-de-llamar">
+            <h2 id="antes-de-llamar">Lo que casi todo el mundo hace antes de llamar, y por qué sale mal</h2>
+            <ul class="vive-lista">
+              <li><strong>Aguantar «por los niños» o «por no liarla».</strong> Mientras nada está regulado, nadie está obligado a nada, y lo que se ha venido haciendo de hecho es después lo más difícil de cambiar.</li>
+              <li><strong>Cambiar lo acordado de palabra.</strong> Una rebaja de la pensión o un cambio de visitas pactado por mensaje no modifica la sentencia: sigue valiendo lo que dice, y lo que se deja de pagar se acumula como deuda.</li>
+              <li><strong>Responder a un incumplimiento con otro.</strong> Dejar de pagar porque no le dejan ver a sus hijos, o no entregarlos porque no le pagan, no compensa nada: cada incumplimiento se reclama por separado, y quien actúa por su cuenta acaba siendo el demandado.</li>
+              <li><strong>Discutirlo todo por WhatsApp, en caliente.</strong> Esos mensajes suelen acabar como prueba en el juzgado, y casi nunca a favor de quien los escribió enfadado.</li>
+            </ul>
+          </section>
+
           <section aria-labelledby="todos-los-asuntos" class="asuntos-familia">
             <h2 id="todos-los-asuntos">Todos los asuntos de familia</h2>
             <p>Los abogados de familia resuelven cuestiones muy distintas. Cada asunto tiene su propia página, con plazos, requisitos y precios:</p>
@@ -2275,7 +2304,7 @@ main h2[id] { scroll-margin-top: 110px; }
             <div class="razon-item n-ver">
               <div class="razon-icon">🤝</div>
               <div>
-                <h3>Acuerdos Inteligentes</h3>
+                <h3>Un acuerdo que no le obligue a volver al juzgado</h3>
                 <p>Llegar a un acuerdo no significa ceder en todo. Se negocia por usted para que el convenio sea justo y
                   quede bien atado, y no tenga que volver al juzgado dentro de dos años.
                   Así se ahorra meses de juicio, dinero y, sobre todo, evita en la medida de lo posible que sus hijos vivan la ruptura en medio de una
@@ -2285,7 +2314,7 @@ main h2[id] { scroll-margin-top: 110px; }
             <div class="razon-item n-ver">
               <div class="razon-icon">🛡️</div>
               <div>
-                <h3>Defensa Contundente en Juicio</h3>
+                <h3>Si la otra parte no negocia, no tiene que firmar cualquier cosa</h3>
                 <p>Cuando la otra parte no quiere negociar, oculta ingresos o usa a los hijos para presionar, es fácil
                   acabar firmando cualquier cosa solo para que termine. No tiene por qué hacerlo. Su caso se prepara
                   desde el primer día —documentos, testigos e informes— para que el juez vea lo que de verdad ocurre,
@@ -2295,7 +2324,7 @@ main h2[id] { scroll-margin-top: 110px; }
             <div class="razon-item full-width n-ver">
               <div class="razon-icon">👨‍👧‍👦</div>
               <div>
-                <h3>El Interés del Menor, siempre primero</h3>
+                <h3>Sus hijos, lo primero: también para el juez</h3>
                 <p>Lo que más preocupa en una separación es perder el día a día con sus hijos, o que sean ellos quienes
                   paguen la ruptura. Por eso cada propuesta se construye en torno a su
                   colegio, sus horarios y su relación con los dos padres. Y es justo lo que el juez mira primero: un plan
@@ -2306,7 +2335,7 @@ main h2[id] { scroll-margin-top: 110px; }
           </div>
         </article>
         <section aria-labelledby="servicios-familia" class="content-col content-full">
-          <h2 class="section-title h2-banda centrado" id="servicios-familia" style="margin-bottom:36px;">Custodias, pensiones y rupturas: qué lleva el despacho en Granada</h2>
+          <h2 class="section-title h2-banda centrado" id="servicios-familia" style="margin-bottom:36px;">Custodias, pensiones y rupturas en Granada: qué se puede hacer en cada caso</h2>
           <div class="servicios-list tarjetas tarjeta-destacada">
             <div class="servicio-card tarjeta n-ver">
               <div aria-hidden="true" class="tarjeta-icono">📋</div>
@@ -2493,7 +2522,7 @@ main h2[id] { scroll-margin-top: 110px; }
               Juzgados de Familia y de Primera Instancia de Granada. Dirige personalmente los procedimientos de esta
               materia. Puede comprobar su colegiación buscando su nombre en el <a class="enlace-tema"
                 href="https://icagr.es/directorio" target="_blank" rel="noopener">directorio de colegiados del Ilustre
-                Colegio de Abogados de Granada</a>. · <span>Última actualización: <time datetime="2026-12-03">3 de diciembre de 2026</time></span></p>
+                Colegio de Abogados de Granada</a>. · <span>Última actualización: <time datetime="2026-12-14">14 de diciembre de 2026</time></span></p>
           </div>
         </section>
       </div>

@@ -134,7 +134,8 @@ for my $s (@pub) {
   push @avisos, "$s: el título lleva raya (—)" if $h1 =~ /—/;
   # Texto opcional del enlace en la página de servicio (si no, el H1)
   my ($ancla) = $t =~ m{<meta content="([^"]*)" name="blog:ancla-servicio"/>};
-  $meta{$s} = { h1 => $h1, desc => $desc, sec => $sec // 'Blog', land => $land, ancla => $ancla // $h1, n => scalar @faq };
+  my ($mod) = $t =~ /"dateModified":"(\d{4}-\d\d-\d\d)/;
+  $meta{$s} = { h1 => $h1, mod => $mod, desc => $desc, sec => $sec // 'Blog', land => $land, ancla => $ancla // $h1, n => scalar @faq };
   print "blog/$s.html", (escribir("$ROOT/blog/$s.html", $t) ? ' (actualizado)' : ''), "\n";
 }
 mkdir "$ROOT/blog" unless -d "$ROOT/blog";
@@ -165,9 +166,12 @@ sub esc { my $x = shift; $x =~ s/&(?!amp;|lt;|gt;|quot;|#)/&amp;/g; $x }
 
 # ---------- sitemap ----------
 { my $f = "$ROOT/sitemap.xml"; my $t = leer($f);
+  # Fecha de cada página: la más reciente entre la de publicación, el dateModified de la fuente y la que ya tenía el sitemap. Regenerar nunca la atrasa.
+  my %mod; $mod{$1} = $2 while $t =~ m{<loc>\Q$DOM\E/blog/([^<]*)</loc>\s*<lastmod>(\d{4}-\d\d-\d\d)}g;
+  my $lm = sub { my ($pag, @f) = @_; my @o = sort grep { defined } @f, $mod{$pag}; $o[-1] };
   $t =~ s{<url>\s*<loc>\Q$DOM\E/blog/[^<]*</loc>.*?</url>\s*}{}gs;
   my $u = sub { my ($loc, $d) = @_; "<url>\n<loc>$loc</loc>\n<lastmod>${d}T00:00:00+00:00</lastmod>\n<priority>0.60</priority>\n</url>\n" };
-  my $add = $u->("$DOM/blog/", $ultima) . join '', map { $u->("$DOM/blog/$_.html", $fecha{$_}) } @orden;
+  my $add = $u->("$DOM/blog/", $lm->('', $ultima)) . join '', map { $u->("$DOM/blog/$_.html", $lm->("$_.html", $fecha{$_}, $meta{$_}{mod})) } @orden;
   $t =~ s{</urlset>}{$add</urlset>} or die "sitemap sin </urlset>\n";
   print "sitemap.xml", (escribir($f, $t) ? ' (actualizado)' : ''), "\n" }
 

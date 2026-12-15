@@ -1,4 +1,4 @@
-/* Herramientas de los artículos del blog. Todo se calcula en el navegador: no se envía ni se guarda ningún dato.
+/* Herramientas de los artículos del blog y de la página de Derecho administrativo. Todo se calcula en el navegador: no se envía ni se guarda ningún dato.
    No se usa <form>: main.js registra cualquier envío de formulario como contacto. */
 (function () {
   "use strict";
@@ -175,7 +175,149 @@
     });
   }
 
-  /* ---------- Copiar el modelo de requerimiento ---------- */
+  /* ---------- Plazos para recurrir (arts. 30, 67, 73, 122 y 124 Ley 39/2015; 46 y 128 LJCA; 71 LRJS) ----------
+     Solo se descuentan los festivos nacionales que no se pueden sustituir. Los autonómicos y locales
+     alargarían el plazo, nunca lo acortarían: así, la fecha que sale es siempre la más prudente. */
+  function viernesSanto(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+    return new Date(Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1 - 2));
+  }
+  function inhabil(f) {
+    var s = f.getUTCDay(), md = (f.getUTCMonth() + 1) * 100 + f.getUTCDate();
+    return s === 0 || s === 6 || [101, 501, 815, 1012, 1101, 1206, 1208, 1225].indexOf(md) > -1 || +f === +viernesSanto(f.getUTCFullYear());
+  }
+  function dia(f, n) { return new Date(+f + n * 864e5); }
+  function vencimiento(tipo, f) {
+    var fin, i;
+    if (tipo === "alegaciones" || tipo === "previa") {
+      fin = f;
+      for (i = tipo === "previa" ? 30 : 10; i > 0; i--) { do { fin = dia(fin, 1); } while (inhabil(fin)); }
+      return { fin: fin };
+    }
+    if (tipo === "patrimonial") return { fin: sumar(f, 1, 0, 0) };
+    if (tipo === "recurso") fin = sumar(f, 0, 1, 0);
+    else { // contencioso: agosto no corre
+      var y = f.getUTCFullYear(), ago = new Date(Date.UTC(y, 7, 1)), finAgo = new Date(Date.UTC(y, 7, 31));
+      fin = f >= ago && f <= finAgo ? new Date(Date.UTC(y, 9, 31)) : sumar(f, 0, 2, 0);
+      var agosto = f <= finAgo && fin >= ago;
+      if (agosto && f < ago) fin = sumar(f, 0, 3, 0);
+    }
+    var base = fin;
+    while (inhabil(fin)) fin = dia(fin, 1);
+    return { fin: fin, prorroga: +fin !== +base, agosto: !!agosto };
+  }
+
+  var cp = document.getElementById("calculadora-plazos");
+  if (cp) {
+    var rp = cp.querySelector(".herr-resultado"), tp = cp.querySelector('[data-c="tipo"]'), fp = cp.querySelector('[data-c="fecha"]');
+    var info = {
+      alegaciones: ["presentar alegaciones", "<li>Son <strong>10 días hábiles</strong>: no cuentan sábados, domingos ni festivos (art. 30.2 de la Ley 39/2015). Compruebe si su notificación fija otro plazo.</li><li>No presentar alegaciones no le impide recurrir después la resolución, pero lo que pudo alegar y no alegó puede quedar fuera del recurso (art. 118 de la Ley 39/2015).</li>"],
+      recurso: ["presentar el recurso de alzada o de reposición", "<li>Es <strong>un mes</strong>, de fecha a fecha: vence el mismo día del mes siguiente, y agosto cuenta como cualquier otro mes (art. 30.4 de la Ley 39/2015).</li><li>Si no contestan, el recurso se entiende rechazado, como regla general, a los tres meses en la alzada y al mes en la reposición, y queda abierta la vía judicial.</li>"],
+      contencioso: ["presentar el recurso contencioso-administrativo", "<li>Son <strong>dos meses</strong> desde la notificación de la resolución que pone fin a la vía administrativa (art. 46 LJCA).</li><li>Si la resolución no pone fin a esa vía, antes hay que presentar el recurso de alzada, que tiene un plazo de un mes.</li>"],
+      previa: ["presentar la reclamación previa", "<li>Son <strong>30 días hábiles</strong> (art. 71 de la Ley reguladora de la jurisdicción social). Para impugnar un alta médica el plazo es mucho más corto: no use esta fecha.</li><li>El organismo tiene 45 días para contestar. Desde que rechaza la reclamación, o desde que se entiende rechazada, hay otros 30 días para demandar.</li>"],
+      patrimonial: ["reclamar la indemnización a la Administración", "<li>Es <strong>un año</strong> (art. 67 de la Ley 39/2015). Si hubo lesiones, se cuenta desde la curación o desde que se determinan las secuelas, no desde el accidente.</li>"]
+    };
+    var rotular = function () {
+      cp.querySelector("[data-fecha-label]").textContent = tp.value === "patrimonial"
+        ? "Fecha del daño o, si hubo lesiones, de la curación o de la determinación de las secuelas" : "Fecha en que se le notificó";
+      cp.querySelector("[data-ayuda]").hidden = tp.value === "patrimonial";
+    };
+    rotular();
+    cp.addEventListener("change", function () { rp.innerHTML = ""; rotular(); });
+    cp.querySelector("[data-calcular]").addEventListener("click", function () {
+      var t = tp.value, f = fecha(fp.value), h = new Date(), hoy = new Date(Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()));
+      if (!t) return mostrar(rp, "<p>Elija qué quiere presentar.</p>", true);
+      if (!f) return mostrar(rp, "<p>Indique la fecha.</p>", true);
+      if (f > hoy) return mostrar(rp, "<p>La fecha no puede ser posterior a hoy.</p>", true);
+      medir("calculadora_plazos_administrativos");
+      var r = vencimiento(t, f), quedan = Math.round((r.fin - hoy) / 864e5), x = info[t], li = x[1];
+      if (r.agosto) li += "<li>El mes de agosto no corre para este recurso (art. 128.2 LJCA), y ya está descontado.</li>";
+      if (r.prorroga) li += "<li>El último día caía en fin de semana o festivo, y el plazo pasa al siguiente día hábil.</li>";
+      var tit = quedan < 0 ? "El plazo para " + x[0] + " habría terminado el " + humana(r.fin) + "."
+        : "Tiene hasta el " + humana(r.fin) + " para " + x[0] + ".";
+      var resto = quedan < 0 ? "<p>No lo dé por perdido sin comprobarlo: si la notificación fue defectuosa, el plazo pudo no empezar ese día. Los festivos autonómicos y locales también pueden haberlo alargado.</p>"
+        : "<p>" + (quedan === 0 ? "<strong>Es hoy.</strong>" : quedan === 1 ? "<strong>Es mañana.</strong>" : "Quedan <strong>" + quedan + " días naturales</strong>.") + " No apure: hay que pedir el expediente y preparar el escrito.</p>";
+      mostrar(rp, '<p class="herr-titular">' + tit + "</p>" + resto + "<ul>" + li + '</ul><p><a class="enlace-tema" href="' + WA + encodeURIComponent("Hola, he usado la calculadora de plazos para recurrir frente a la Administración y quería consultar mi caso.") + '" target="_blank" rel="noopener">Comprobar el plazo con el despacho por WhatsApp →</a></p>');
+    });
+  }
+
+  /* ---------- Prueba de la convivencia marital (art. 101 CC, STS 42/2012 y 453/2018) ---------- */
+  // v: {situacion, pacto, tiempo, estancias, publica, estable}
+  function convivencia(v) {
+    if (v.pacto) return { t: "Antes de nada, hay que leer lo que se pactó.", l: ["Si el convenio dice que la pensión se mantiene aunque haya nueva pareja, se estará a lo pactado.", "La redacción exacta de la cláusula decide si todavía puede pedirse la extinción."] };
+    if (v.situacion === "casado") return { t: "Sí: el nuevo matrimonio extingue la pensión.", l: ["Se prueba con el certificado de matrimonio del Registro Civil.", "El Tribunal Supremo señala que produce efecto desde la boda, aunque la demanda sea posterior (STS 453/2018)."] };
+    var faltan = [];
+    if (v.tiempo !== "largo") faltan.push(v.tiempo === "medio" ? "La duración: la relación del caso que resolvió el Supremo duró año y medio. Con menos tiempo hace falta más prueba de que es estable." : "La duración: una relación de menos de seis meses, o de la que no se sabe cuándo empezó, es difícil de presentar como estable.");
+    if (!v.estancias) faltan.push("Las estancias: que vivan en la misma casa o que pasen temporadas y noches de forma continuada en casa del otro.");
+    if (!v.publica) faltan.push("La publicidad: que familia, amigos o vecinos los tengan por pareja.");
+    if (!v.estable) faltan.push("El proyecto común: gastos, cuentas, viajes o cuidados compartidos, y que la relación sea exclusiva.");
+    var fecha = "Si el juez da por probada la convivencia, puede fijar la extinción desde la demanda (STS 453/2018). Pídalo expresamente.";
+    if (!faltan.length) return { t: "Hay una base razonable para pedir la extinción.", l: ["Lo que indica se parece al caso en que el Tribunal Supremo extinguió la pensión (STS 42/2012): una relación de año y medio, pública, exclusiva y con estancias continuas en casa del otro.", "Falta lo decisivo: poder probarlo con documentos, testigos o un informe de detective.", fecha] };
+    var debil = v.tiempo === "corto" || faltan.length > 2;
+    return { t: debil ? "Con esto, la demanda sería débil." : "Hay indicios, pero conviene reforzar la prueba.", l: faltan.map(function (x) { return "<strong>Por acreditar.</strong> " + x; }).concat(debil ? "Si se demanda sin prueba suficiente, el riesgo es perder y pagar las costas." : fecha) };
+  }
+
+  var tc = document.getElementById("test-convivencia");
+  if (tc) {
+    var rc = tc.querySelector(".herr-resultado"), cc = function (c) { return tc.querySelector('[data-c="' + c + '"]'); };
+    var verCampos = function () { tc.querySelector("[data-indicios]").hidden = cc("situacion").value !== "pareja"; };
+    verCampos();
+    tc.addEventListener("change", function () { rc.innerHTML = ""; verCampos(); });
+    tc.querySelector("[data-comprobar]").addEventListener("click", function () {
+      var s = cc("situacion").value;
+      if (!s) return mostrar(rc, "<p>Indique si su ex se ha casado o tiene pareja.</p>", true);
+      if (s === "pareja" && !cc("tiempo").value) return mostrar(rc, "<p>Indique cuánto dura la relación.</p>", true);
+      medir("test_convivencia_compensatoria");
+      var r = convivencia({ situacion: s, pacto: cc("pacto").checked, tiempo: cc("tiempo").value, estancias: cc("estancias").checked, publica: cc("publica").checked, estable: cc("estable").checked });
+      mostrar(rc, '<p class="herr-titular">' + r.t + "</p><ul><li>" + r.l.join("</li><li>") + '</li></ul><p>Mientras no haya una resolución que la extinga, siga pagando.</p><p><a class="enlace-tema" href="' + WA + encodeURIComponent("Hola, he hecho el test sobre la pensión compensatoria y la nueva pareja y quería consultar mi caso.") + '" target="_blank" rel="noopener">Consultar este resultado con el despacho por WhatsApp →</a></p>');
+    });
+  }
+
+  /* ---------- ¿Resolver el contrato o reclamar? (arts. 1124, 1100, 1504 CC) ---------- */
+  // fallo: nada | inservible | retraso | impago | leve · esencial: si | no · propio: si | pendiente | no · inmueble: bool
+  function resolver(fallo, esencial, propio, inmueble) {
+    var l = [], t;
+    if (propio === "no") return { t: "Cuidado: quien ha incumplido antes no puede resolver.", l: ["El Tribunal Supremo niega la facultad de resolver a quien incumplió primero sus propias obligaciones (STS 615/2016).", "Antes de enviar nada, conviene comprobar quién incumplió primero y si lo suyo estaba justificado: no pagar porque la otra parte no cumple puede ser legítimo (art. 1100 CC)."] };
+    if (esencial === "si") {
+      t = "En principio, hay base para resolver el contrato.";
+      l.push("El propio contrato trata ese incumplimiento como esencial o permite resolver por él. Hay que leer la cláusula: puede exigir un aviso previo o un plazo para corregir.");
+    } else if (fallo === "nada" || fallo === "inservible") {
+      t = "En principio, hay base para resolver el contrato.";
+      l.push(fallo === "nada" ? "Si la otra parte se niega a cumplir o ya no cabe esperar que lo haga, se frustra el fin del contrato (art. 1124 CC)." : "Entregar algo inservible o distinto de lo pactado equivale a no cumplir. Suele hacer falta un informe pericial que lo acredite.");
+      l.push("También puede elegir lo contrario: exigir que cumpla, si todavía es posible y le interesa.");
+    } else if (fallo === "leve") {
+      t = "Mejor no resolver: reclame la reparación o los daños.";
+      l.push("Un defecto menor o accesorio no suele justificar la resolución. Quien resuelve sin causa suficiente puede acabar siendo el incumplidor.");
+    } else if (fallo === "retraso") {
+      t = "Todavía no: primero, un requerimiento con plazo.";
+      l.push("Un retraso solo permite resolver si frustra el fin del contrato o si ya no es razonable seguir esperando.", "Un burofax con un plazo concreto pone a la otra parte en mora (art. 1100 CC) y deja prueba de que tuvo su oportunidad.");
+    } else {
+      t = "Depende de cuánto se deba: primero, un requerimiento de pago.";
+      l.push("El impago de la parte principal del precio puede justificar la resolución; el de una cantidad menor, normalmente no.");
+      if (!inmueble) l.push('Si solo quiere cobrar una cantidad determinada y documentada, suele ser más rápido el <a class="enlace-tema" href="/blog/reclamar-deuda-procedimiento-monitorio.html">procedimiento monitorio</a>.');
+    }
+    if (inmueble && fallo === "impago") l.push("Si vendió un inmueble y el comprador no paga, el burofax no basta para resolver: hace falta un requerimiento judicial o notarial (art. 1504 CC).");
+    if (propio === "pendiente") l.push("Deje constancia de que usted está dispuesto a cumplir su parte.");
+    l.push("En cualquiera de los casos puede reclamar además los daños que pueda probar.");
+    return { t: t, l: l };
+  }
+
+  var tr = document.getElementById("test-resolver");
+  if (tr) {
+    var rr = tr.querySelector(".herr-resultado");
+    tr.addEventListener("change", function () { rr.innerHTML = ""; });
+    tr.querySelector("[data-comprobar]").addEventListener("click", function () {
+      var v = ["fallo", "esencial", "propio", "objeto"].map(function (c) { return tr.querySelector('[data-c="' + c + '"]').value; });
+      if (v.indexOf("") > -1) return mostrar(rr, "<p>Responda a las cuatro preguntas para ver el resultado.</p>", true);
+      medir("test_resolver_contrato");
+      var r = resolver(v[0], v[1], v[2], v[3] === "inmueble");
+      mostrar(rr, '<p class="herr-titular">' + r.t + "</p><ul><li>" + r.l.join("</li><li>") + '</li></ul><p><a class="enlace-tema" href="#modelo-burofax">Ver el modelo de burofax</a> · <a class="enlace-tema" href="' + WA + encodeURIComponent("Hola, he hecho el test sobre incumplimiento de contrato y quería consultar mi caso.") + '" target="_blank" rel="noopener">Consultar este resultado por WhatsApp →</a></p>');
+    });
+  }
+
+  /* ---------- Copiar un modelo ---------- */
   document.querySelectorAll("[data-copiar]").forEach(function (b) {
     b.addEventListener("click", function () {
       var el = document.getElementById(b.getAttribute("data-copiar")), aviso = b.parentNode.querySelector("[role=status]");
@@ -185,9 +327,9 @@
         aviso.textContent = "Texto seleccionado: cópielo con su teclado o con el menú.";
       };
       if (!navigator.clipboard) return seleccionar();
-      navigator.clipboard.writeText(el.textContent).then(function () { aviso.textContent = "Modelo copiado."; medir("modelo_requerimiento"); }, seleccionar);
+      navigator.clipboard.writeText(el.textContent).then(function () { aviso.textContent = "Modelo copiado."; medir(b.getAttribute("data-medir") || "modelo_requerimiento"); }, seleccionar);
     });
   });
 
-  window.__herramientasBlog = { plazo: plazo, calcular: calcular, suspension: suspension, fecha: fecha };
+  window.__herramientasBlog = { plazo: plazo, calcular: calcular, suspension: suspension, fecha: fecha, vencimiento: vencimiento, convivencia: convivencia, resolver: resolver };
 })();

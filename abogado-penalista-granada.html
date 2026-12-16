@@ -1270,6 +1270,14 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
 <link href="/assets/css/lectura.css?v=1.3" rel="stylesheet"/>
 <style>
+/* Recuadro con frase manuscrita: mismo diseño que .entradilla-nota de subpagina.css */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/Caveat/caveat-v23-latin-600.woff2') format('woff2'); }
+.entradilla-nota { background: #fdf6e3; border: 1px solid #e6d5a8; border-left: 6px solid #bfa15f; border-radius: 12px; box-shadow: 0 4px 20px rgba(10,22,40,0.08); padding: 24px 28px 26px; margin: 0 0 34px; }
+.entradilla-nota p { margin: 0; color: #0a1628; }
+body main .entradilla-nota .manuscrita { font-family: 'Caveat', 'Segoe Print', cursive; font-weight: 600; font-size: 1.95rem; line-height: 1.25; color: #14336e; text-wrap: pretty; margin-top: 14px; }
+@media (max-width: 767px) { .entradilla-nota { padding: 20px 18px 22px; } body main .entradilla-nota .manuscrita { font-size: 1.65rem; } }
+</style>
+<style>
 /* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
 .hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
 .hero-a-texto > div[style*="max-width"] { max-width: none !important; }
@@ -1472,13 +1480,11 @@ main h2[id] { scroll-margin-top: 110px; }
 <div class="container-rh">
 <div class="main-layout">
 <article class="content-col">
-<p class="intro-copy">
-                    
-                    Fernando José Robledillo Melguizo, colegiado nº 6631 del Ilustre Colegio de Abogados de Granada, dirige defensas penales en Granada
-                    con más de 15 años de experiencia: ha intervenido en cientos de procedimientos ante los Juzgados de lo Penal, de Instrucción y de Guardia —hoy Secciones del Tribunal de Instancia de Granada— y ante la Audiencia Provincial de Granada, junto a acusados y a víctimas de delitos. Sabrá la verdad sobre su situación, le guste o
-                    no: es lo que necesita oír antes de jugarse la libertad o de enfrentarse
-                    a un juicio.
-                </p>
+<div class="entradilla-nota">
+<p>Fernando José Robledillo Melguizo, colegiado nº 6631 del Ilustre Colegio de Abogados de Granada, dirige defensas penales en Granada
+                    con más de 15 años de experiencia: ha intervenido en cientos de procedimientos ante los Juzgados de lo Penal, de Instrucción y de Guardia —hoy Secciones del Tribunal de Instancia de Granada— y ante la Audiencia Provincial de Granada, junto a acusados y a víctimas de delitos.</p>
+<p class="manuscrita">Sabrá la verdad sobre su situación penal, le guste o no: es lo que necesita oír antes de jugarse la libertad o de enfrentarse a un juicio.</p>
+</div>
 <h2 id="su-situacion">Lo que suele estar pasando cuando alguien busca un abogado penalista</h2>
 <ul class="vive-lista">
 <li>Le ha llamado la policía para que «se pase a declarar» y no le dicen de qué se le acusa.</li>

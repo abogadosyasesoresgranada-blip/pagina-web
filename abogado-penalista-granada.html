@@ -1268,7 +1268,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 #servicios-relacionados .container-rh > p { max-width: 760px; margin-left: auto; margin-right: auto; }
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
-<link href="/assets/css/lectura.css?v=1.2" rel="stylesheet"/>
+<link href="/assets/css/lectura.css?v=1.3" rel="stylesheet"/>
 <style>
 /* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
 .hero-a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; position: relative; z-index: 1; }
@@ -1459,7 +1459,7 @@ main h2[id] { scroll-margin-top: 110px; }
 </div>
 </nav>
 <nav aria-label="En esta página" class="n-indice"><div class="container-rh">
-<p class="n-indice-titulo">En esta página</p>
+<details class="indice-plegable" open><summary class="n-indice-titulo"><span>En esta página <span class="indice-num">(6 apartados)</span></span></summary>
 <ol>
 <li><a href="#su-situacion">Lo que suele estar pasando</a></li>
 <li><a href="#protocolo-detencion">Si le han detenido: sus derechos</a></li>
@@ -1467,8 +1467,8 @@ main h2[id] { scroll-margin-top: 110px; }
 <li><a href="#delitos-granada">Tipos de delitos y sus penas</a></li>
 <li><a href="#juicios-rapidos">Juicios rápidos y conformidad</a></li>
 <li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
-</ol>
-</div></nav>
+</ol></details>
+</div></nav><script>/* indice-plegable */(function(d,m){function f(){d.open=!m.matches;d.firstElementChild.tabIndex=m.matches?0:-1}f();if(m.addEventListener)m.addEventListener('change',f)})(document.currentScript.previousElementSibling.querySelector('details'),matchMedia('(max-width:767.98px)'));</script>
 <div class="container-rh">
 <div class="main-layout">
 <article class="content-col">

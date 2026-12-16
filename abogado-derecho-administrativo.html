@@ -1046,7 +1046,7 @@ details[open] .faq-chevron { color: var(--navy) !important; }
           #servicios-relacionados a { color:#806018 !important; }                   /* enlaces del silo */
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#0a1628;color:#fff;padding:12px 20px;font-family:inherit;text-decoration:none;border-radius:0 0 6px 0}.skip-link:focus{left:0}</style>
-<link href="/assets/css/lectura.css?v=1.2" rel="stylesheet"/>
+<link href="/assets/css/lectura.css?v=1.3" rel="stylesheet"/>
 <link href="/assets/css/blog-herramientas.css?v=1.1" rel="stylesheet"/>
 <style>
 /* ══ Rediseño de la cabecera de área (dic. 2026) ══ */
@@ -1241,7 +1241,7 @@ main h2[id] { scroll-margin-top: 110px; }
 </div>
 </nav>
 <nav aria-label="En esta página" class="n-indice"><div class="container-rh">
-<p class="n-indice-titulo">En esta página</p>
+<details class="indice-plegable" open><summary class="n-indice-titulo"><span>En esta página <span class="indice-num">(8 apartados)</span></span></summary>
 <ol>
 <li><a href="#calculadora-plazos">Calculadora: hasta qué día puede recurrir</a></li>
 <li><a href="#su-situacion">Lo que suele estar pasando</a></li>
@@ -1251,8 +1251,8 @@ main h2[id] { scroll-margin-top: 110px; }
 <li><a href="#como-se-gana">Cómo se gana un recurso administrativo</a></li>
 <li><a href="#servicios-relacionados">Otras materias relacionadas</a></li>
 <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
-</ol>
-</div></nav>
+</ol></details>
+</div></nav><script>/* indice-plegable */(function(d,m){function f(){d.open=!m.matches;d.firstElementChild.tabIndex=m.matches?0:-1}f();if(m.addEventListener)m.addEventListener('change',f)})(document.currentScript.previousElementSibling.querySelector('details'),matchMedia('(max-width:767.98px)'));</script>
 <div class="container-rh">
 </div>
 <!-- Plazos para recurrir: bloque centrado a todo el ancho -->

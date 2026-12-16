@@ -95,6 +95,13 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
 .contenido > p:not(.tabla-nota):not(.tabla-titulo):not(.cta-linea), .contenido .caja > p { margin-bottom: 1.6rem; }
 .contenido .caja > p:last-child { margin-bottom: 0; }
 .entradilla { font-size: 1.08rem; color: var(--text-body); border-left: 3px solid var(--gold); padding-left: 18px; }
+/* Entradilla destacada: presentación en letra normal y frase clave en letra manuscrita (v1.4) */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/Caveat/caveat-v23-latin-600.woff2') format('woff2'); }
+.entradilla-nota { background: #fdf6e3; border: 1px solid #e6d5a8; border-left: 6px solid var(--gold); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 24px 28px 26px; margin: 0 0 34px; }
+.entradilla-nota p { margin: 0; color: var(--navy); }
+body main .entradilla-nota .manuscrita { font-family: 'Caveat', 'Segoe Print', cursive; font-weight: 600; font-size: 1.95rem; line-height: 1.25; color: #14336e; margin-top: 14px; text-wrap: pretty; }
+.entradilla-nota .tras-manuscrita { margin-top: 14px; }
+@media (max-width: 767px) { .entradilla-nota { padding: 20px 18px 22px; } body main .entradilla-nota .manuscrita { font-size: 1.65rem; } }
 
 .caja { background: var(--cream); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 26px 26px 20px; margin: 28px 0; }
 .caja h2 { margin-top: 0; }

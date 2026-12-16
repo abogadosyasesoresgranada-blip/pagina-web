@@ -233,3 +233,10 @@ details[open] .faq-chevron{transform:rotate(180deg);background:var(--gold);color
 .hero-a-sello span{font-size:.78rem;color:#4b5563}
 a.hero-a-sello:hover,a.hero-a-sello:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:991.98px){.hero-a{grid-template-columns:1fr;gap:36px}.hero-a-foto{justify-self:center;max-width:360px;margin-right:0}.hero-a-sello{left:-10px}}
+
+/* Recuadro con la frase clave en letra manuscrita, después del índice (v1.9). Mismo diseño que en subpagina.css */
+@font-face{font-family:'Caveat';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/Caveat/caveat-v23-latin-600.woff2') format('woff2')}
+.entradilla-nota{background:#fdf6e3;border:1px solid #e6d5a8;border-left:6px solid var(--gold);border-radius:12px;box-shadow:0 4px 20px rgba(10,22,40,.08);padding:22px 28px 20px;margin:0 0 34px}
+body .content-col .entradilla-nota .manuscrita{margin:0;font-family:'Caveat','Segoe Print',cursive;font-weight:600;font-size:1.95rem;line-height:1.25;color:#14336e;text-wrap:pretty}
+body .content-col .entradilla-nota .nota-firma{margin:12px 0 0;font-family:var(--font-ui);font-size:.9375rem;line-height:1.5;color:#4b5563}
+@media (max-width:767px){.entradilla-nota{padding:18px 18px 16px}body .content-col .entradilla-nota .manuscrita{font-size:1.65rem}}

@@ -129,7 +129,8 @@ for my $s (@pub) {
   my ($h1)   = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s;
   my ($desc) = $t =~ m{<meta content="([^"]*)" name="description"/>};
   my ($sec)  = $t =~ m{<meta content="([^"]*)" property="article:section"/>};
-  my ($land) = $t =~ m{Más información[^<]*<a class="enlace-tema" href="/([^"/]+\.html)"};
+  # Página de servicio: "x.html" (raíz) o "carpeta/sub/" (subpáginas de familia, en /abogado-de-familia-granada/)
+  my ($land) = $t =~ m{Más información[^<]*<a class="enlace-tema" href="/((?:[^"/#?]+/)*(?:[^"/#?]+\.html)?)"};
   push @avisos, "$s: no indica página de servicio («Más información…»)" unless $land;
   push @avisos, "$s: el título lleva raya (—)" if $h1 =~ /—/;
   # Texto opcional del enlace en la página de servicio (si no, el H1)
@@ -185,8 +186,10 @@ sub esc { my $x = shift; $x =~ s/&(?!amp;|lt;|gt;|quot;|#)/&amp;/g; $x }
 
 # ---------- páginas de la web: pie y bloque de artículos ----------
 my %por_land; push @{ $por_land{ $meta{$_}{land} } }, $_ for grep { $meta{$_}{land} } @orden;
-for my $f (glob "$ROOT/*.html") {
-  my ($base) = $f =~ m{([^/\\]+\.html)$}; my $t = leer($f); my $o = $t;
+for my $f (glob("$ROOT/*.html"), glob("$ROOT/abogado-*/index.html"), glob("$ROOT/abogado-*/*/index.html")) {
+  # $base = ruta de la página sin la barra inicial: "x.html" en la raíz; "carpeta/" o "carpeta/sub/" si es el index.html de una carpeta
+  (my $base = $f) =~ s{\\}{/}g; $base =~ s{^\Q$ROOT\E/}{}; $base =~ s{(?<=/)index\.html$}{};
+  my $t = leer($f); my $o = $t;
   $t = pie($t);
   $t =~ s{\n?<!-- blog:inicio -->.*?<!-- blog:fin -->}{}s;
   if (my $arts = $por_land{$base}) {
@@ -218,6 +221,7 @@ for my $f ("$ROOT/blog/index.html", map { "$ROOT/blog/$_.html" } @pub) {
   while ($t =~ m{<script type="application/ld\+json">(.*?)</script>}gs) { eval { $J->decode($1); 1 } or push @avisos, "$f: JSON-LD inválido" }
   while ($t =~ m{href="/blog/([^"/]+)\.html"}g) { push @avisos, "$f: enlaza a blog/$1.html, que no está publicado" unless $publicado{$1} }
   while ($t =~ m{href="/([^"/#?]+\.html)"}g) { push @avisos, "$f: enlace roto /$1" unless -e "$ROOT/$1" }
+  while ($t =~ m{href="/((?:[^"/#?]+/)+)(?:[#?][^"]*)?"}g) { push @avisos, "$f: enlace roto /$1" unless -e "$ROOT/$1index.html" }
 }
 print "\nPublicados: ", scalar @pub, " · en cola: ", scalar @cola, ($cola[0] ? " · siguiente: $cola[0]" : ''), "\n";
 print "AVISO: $_\n" for @avisos;

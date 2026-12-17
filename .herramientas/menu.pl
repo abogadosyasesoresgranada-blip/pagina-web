@@ -3,7 +3,8 @@
 # Menú principal (escritorio y móvil) de todas las páginas.
 #   perl .herramientas/menu.pl
 # Reescribe <nav id="desktop-nav"> y <nav id="mobileMenu"> en las páginas de
-# la raíz, del blog y de las fuentes del blog, marca la página actual y fija
+# la raíz, de las carpetas de sección (/abogado-de-familia-granada/…), del
+# blog y de las fuentes del blog, marca la página actual y fija
 # las versiones de style.css y main.js. Es idempotente: ejecutarlo también
 # después de regenerar una subpágina con su crear-*.pl.
 # ==========================================================================
@@ -18,27 +19,26 @@ my @MENU = (
   ['/', 'El despacho', 'El despacho · Fernando J. Robledillo, abogado en Granada', ''],
   ['/abogado-penalista-granada.html', 'Penal', 'Abogado penalista en Granada', 'abogado penalista en Granada',
     [ ['/abogado-violencia-genero-granada.html', 'Violencia de género'] ],
-    'penal', '', [qw(abogado-violencia-genero-granada)] ],
-  ['/abogado-de-familia-granada.html', 'Familia y divorcios', 'Abogado de familia en Granada', 'abogado de familia en Granada',
-    [ ['/abogado-divorcios-granada.html', 'Divorcios'],
-      ['/abogado-custodia-compartida-granada.html', 'Custodia compartida'],
-      ['/abogado-regimen-visitas-granada.html', 'Régimen de visitas'],
-      ['/abogado-patria-potestad-granada.html', 'Patria potestad'],
-      ['/abogado-visitas-abuelos-granada.html', 'Visitas de los abuelos'],
-      ['/abogado-pension-alimentos-granada.html', 'Pensión de alimentos'],
-      ['/abogado-pension-alimentos-hijos-mayores-granada.html', 'Pensión de hijos mayores'],
-      ['/abogado-pension-compensatoria-granada.html', 'Pensión compensatoria'],
-      ['/abogado-vivienda-familiar-granada.html', 'Vivienda familiar'],
-      ['/abogado-liquidacion-gananciales-granada.html', 'Liquidación de gananciales'],
-      ['/abogado-modificacion-medidas-granada.html', 'Modificación de medidas'] ],
+    'penal', '', [qw(/abogado-violencia-genero-granada.html)] ],
+  ['/abogado-de-familia-granada/', 'Familia y divorcios', 'Abogado de familia en Granada', 'abogado de familia en Granada',
+    [ ['/abogado-de-familia-granada/divorcios/', 'Divorcios'],
+      ['/abogado-de-familia-granada/custodia-compartida/', 'Custodia compartida'],
+      ['/abogado-de-familia-granada/regimen-visitas/', 'Régimen de visitas'],
+      ['/abogado-de-familia-granada/patria-potestad/', 'Patria potestad'],
+      ['/abogado-de-familia-granada/visitas-abuelos/', 'Visitas de los abuelos'],
+      ['/abogado-de-familia-granada/pension-alimentos/', 'Pensión de alimentos'],
+      ['/abogado-de-familia-granada/pension-alimentos-hijos-mayores/', 'Pensión de hijos mayores'],
+      ['/abogado-de-familia-granada/pension-compensatoria/', 'Pensión compensatoria'],
+      ['/abogado-de-familia-granada/vivienda-familiar/', 'Vivienda familiar'],
+      ['/abogado-de-familia-granada/liquidacion-gananciales/', 'Liquidación de gananciales'],
+      ['/abogado-de-familia-granada/modificacion-medidas/', 'Modificación de medidas'] ],
     'familia', 'Ver todo Derecho de Familia',
-    [qw(abogado-divorcios-granada abogado-custodia-compartida-granada abogado-pension-alimentos-granada
-        abogado-pension-alimentos-hijos-mayores-granada abogado-pension-compensatoria-granada abogado-visitas-abuelos-granada
-        abogado-vivienda-familiar-granada abogado-patria-potestad-granada abogado-regimen-visitas-granada
-        abogado-liquidacion-gananciales-granada abogado-modificacion-medidas-granada)] ],
+    [map { "/abogado-de-familia-granada/$_/" } qw(divorcios custodia-compartida regimen-visitas patria-potestad visitas-abuelos
+        pension-alimentos pension-alimentos-hijos-mayores pension-compensatoria vivienda-familiar
+        liquidacion-gananciales modificacion-medidas)] ],
   ['/abogado-herencias-granada.html', 'Herencias', 'Abogado de herencias en Granada', 'abogado de herencias en Granada',
     [ ['/abogado-herencia-sin-testamento-granada.html', 'Herencia sin testamento'] ],
-    'herencias', '', [qw(abogado-herencia-sin-testamento-granada)] ],
+    'herencias', '', [qw(/abogado-herencia-sin-testamento-granada.html)] ],
   ['/abogado-civil.html', 'Civil', 'Abogado civil en Granada', 'abogado civil e inmobiliario en Granada'],
   ['/abogado-derecho-administrativo.html', 'Administrativo', 'Abogado de derecho administrativo en Granada', 'abogado de derecho administrativo en Granada'],
   ['/contacto.html', 'Contacto', 'Contactar con Robledillo &amp; Herrera Abogados', ''],
@@ -53,7 +53,7 @@ sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/bl
   for my $e (@MENU) {
     my ($href, $txt, $title, $sr, $sub, $id, $todo, $hijas) = @$e;
     my $srh = $sr ? qq{<span class="sr-only"> · $sr</span>} : '';
-    my $en_seccion = $hijas && grep { "/$_.html" eq $url } @$hijas;
+    my $en_seccion = $hijas && grep { $_ eq $url } @$hijas;
     my $marca = $url eq $href ? $ACT : $en_seccion ? $SEC : '';
     unless ($sub) {
       push @d, qq{<li><a href="$href"$marca title="$title">$txt$srh</a></li>};
@@ -76,14 +76,17 @@ sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/bl
 my $BLOG_TOP = q{<li><a href="/blog/"><svg aria-hidden="true" fill="currentColor" height="14" viewBox="0 0 16 16" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/><path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z"/><path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z"/></svg> Blog jurídico</a></li>
 };
 
+# Carpetas de sección: la página del área es su index.html y cada subpágina va en su propia carpeta
+# (/abogado-de-familia-granada/ y /abogado-de-familia-granada/divorcios/, desde el 18/12/2026).
 my @files = (bsd_glob("$ROOT/*.html"), bsd_glob("$ROOT/blog/*.html"),
+             bsd_glob("$ROOT/abogado-*/index.html"), bsd_glob("$ROOT/abogado-*/*/index.html"),
              bsd_glob("$ROOT/.herramientas/blog/fuentes/*.html"), bsd_glob("$ROOT/.herramientas/blog/aparcados/*.html"),
              "$ROOT/.herramientas/blog/plantilla-portada.html");
 my ($cambiados, @avisos) = (0);
 for my $f (@files) {
   open my $i, '<:encoding(UTF-8)', $f or die "$f: $!"; local $/; my $t = <$i>; close $i; my $o = $t;
   (my $rel = $f) =~ s{^\Q$ROOT\E}{}; $rel =~ s{\\}{/}g;
-  my $url = $rel eq '/index.html' ? '/' : $rel =~ m{^/blog/index\.html$} ? '/blog/' : $rel;
+  (my $url = $rel) =~ s{/index\.html$}{/};   # "/index.html" -> "/", "/blog/index.html" -> "/blog/", "/carpeta/x/index.html" -> "/carpeta/x/"
   $url = '/blog/' . ($rel =~ m{([^/]+)$})[0] if $rel =~ m{^/\.herramientas/};   # fuentes: se publican en /blog/
   $url = '/blog/' if $rel =~ m{plantilla-portada\.html$};
   my ($dm, $mm) = menus($url);

@@ -17,7 +17,7 @@
 <link as="style" href="/assets/fonts/flaticon.css?v=1.3" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/><noscript><link href="/assets/fonts/flaticon.css?v=1.3" rel="stylesheet"/></noscript>
 <link href="/assets/css/default.css?v=1.2" rel="stylesheet"/>
 <link href="/assets/css/style.css?v=3.2" rel="stylesheet"/>
-<link href="/assets/css/subpagina.css?v=1.4" rel="stylesheet"/>
+<link href="/assets/css/subpagina.css?v=1.5" rel="stylesheet"/>
 <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
 <meta content="#0a1628" name="theme-color"/>
 <meta content="Abogado de divorcios en Granada · Mutuo acuerdo y contencioso | Robledillo &amp; Herrera" property="og:title"/>
@@ -552,15 +552,6 @@ main h2[id] { scroll-margin-top: 110px; }
 }
 /* Administrativo: sin columna lateral, el primer bloque necesita aire arriba */
 .p-abogado-derecho-administrativo .content-col.plazos-centrado { padding-top: 48px; }
-/* Materias relacionadas como tarjetas (diseño de civil, familia y herencias): icono en cuadrado azul marino junto al título */
-.relacionadas { gap: 22px; }
-.relacionadas > div { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-items: center; align-content: start; padding: 22px 22px 24px; background: linear-gradient(180deg, #fdfbf6 0, #fff 90px); border: 1px solid #e8e2d4; border-radius: 18px; box-shadow: 0 6px 20px rgba(10,22,40,0.06); transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
-.relacionadas > div:hover { border-color: var(--gold); box-shadow: 0 16px 36px rgba(10,22,40,0.12); transform: translateY(-3px); }
-.relacionadas .rel-icono { width: 48px; height: 48px; border-radius: 12px; background: #14233f; display: grid; place-items: center; font-size: 1.35rem; line-height: 1; box-shadow: inset 0 0 0 2px rgba(212,185,122,0.45); }
-.relacionadas > div > a { margin: 0; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.3; color: var(--navy); }
-.relacionadas > div > a:hover { color: var(--gold-dark); }
-.relacionadas > div > p { grid-column: 1 / -1; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #efe9dc; line-height: 1.7; color: #4b5563; }
-@media (prefers-reduced-motion: reduce) { .relacionadas > div, .relacionadas > div:hover { transition: none; transform: none; } }
 </style>
 </head>
 <body>
@@ -874,7 +865,7 @@ main h2[id] { scroll-margin-top: 110px; }
 <section aria-labelledby="relacionadas-titulo" id="servicios-relacionados">
 <h2 id="relacionadas-titulo">Otras materias relacionadas con el divorcio</h2>
 <p>Un divorcio casi nunca termina en la sentencia: detrás vienen la custodia, las pensiones, la casa o el reparto de bienes. En este <a class="enlace-tema" href="/">despacho de abogados en Granada</a> lo lleva todo el mismo abogado:</p>
-<div class="relacionadas">
+<div class="relacionadas con-iconos">
 <div><span aria-hidden="true" class="rel-icono">👨‍👩‍👧</span><a href="/abogado-de-familia-granada.html">Abogado de familia en Granada</a><p>Visitas, modificación de medidas e impagos: todo lo que sigue después del divorcio.</p></div>
 <div><span aria-hidden="true" class="rel-icono">👶</span><a href="/abogado-custodia-compartida-granada.html">Custodia compartida en Granada</a><p>Qué criterios sigue el tribunal para concederla y cómo se pide en el divorcio.</p></div>
 <div><span aria-hidden="true" class="rel-icono">💶</span><a href="/abogado-pension-alimentos-granada.html">Pensión de alimentos en Granada</a><p>Cuánto se paga, qué gastos van aparte y qué hacer si no se paga.</p></div>

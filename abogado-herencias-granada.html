@@ -1225,6 +1225,19 @@ details[open] .faq-chevron { color: var(--navy) !important; }
 .tarjetas > .tarjeta p + p { margin-top: 10px; }
 @media (max-width: 680px) { .tarjetas { grid-template-columns: 1fr; } .tarjetas > .tarjeta:last-child:nth-child(odd) { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .tarjetas > .tarjeta { transition: none; } .tarjetas > .tarjeta:hover { transform: none; } }
+/* Tarjetas de herencias (como en civil y familia): icono en cuadrado azul marino junto al título, línea fina, texto aireado y enlaces alineados a la izquierda */
+.servicios-herencias-banda .tarjetas { gap: 24px; }
+.servicios-herencias-banda .tarjetas > .tarjeta { display: grid !important; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: center; align-content: start; padding: 26px 26px 28px; background: linear-gradient(180deg, #fdfbf6 0, #fff 110px); border: 1px solid #e8e2d4; border-top: 1px solid #e8e2d4; border-radius: 18px; box-shadow: 0 6px 20px rgba(10,22,40,0.06); }
+.servicios-herencias-banda .tarjetas > .tarjeta:hover { border-color: var(--gold); border-top-color: var(--gold); box-shadow: 0 16px 36px rgba(10,22,40,0.12); }
+.servicios-herencias-banda .tarjetas .tarjeta-icono { width: 56px; height: 56px; margin: 0; border: none; border-radius: 14px; background: #14233f; font-size: 1.6rem; box-shadow: inset 0 0 0 2px rgba(212,185,122,0.45); }
+.servicios-herencias-banda .tarjetas > .tarjeta h3 { margin: 0 !important; text-align: left; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.3; color: var(--navy); }
+.servicios-herencias-banda .tarjetas > .tarjeta h3 .servicio-badge { margin: 8px 0 0; }
+.servicios-herencias-banda .tarjetas > .tarjeta p { grid-column: 1 / -1; margin: 0; text-align: left !important; }
+.servicios-herencias-banda .tarjetas > .tarjeta h3 + p { margin-top: 18px; padding-top: 16px; border-top: 1px solid #efe9dc; line-height: 1.75; color: #4b5563; }
+.servicios-herencias-banda .tarjetas > .tarjeta p + p { margin-top: 10px !important; line-height: 1.5; }
+.servicios-herencias-banda .tarjetas > .tarjeta h3 + p + p { margin-top: 16px !important; }
+@media (max-width: 680px) { .servicios-herencias-banda .tarjetas > .tarjeta { padding: 22px 20px 24px; } }
+
 
 /* Pasos del proceso en tarjetas numeradas */
 .proceso-herencia.pasos-tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -1680,7 +1693,7 @@ main h2[id] { scroll-margin-top: 110px; }
 </ul>
 </div>
 <div>
-<p class="ubic-rotulo">📍 En el despacho</p>
+<p class="ubic-rotulo">📍 Ubicacion del Despacho</p>
 <p><strong>C. Torre de Machuca, 4, Local 1, Zaidín, 18007 Granada</strong>, junto al Palacio de Deportes y el Estadio Nuevo Los Cármenes, con fácil aparcamiento y sin entrar en la Zona de Bajas Emisiones (ZBE) del centro.</p>
 <p>Aquí se estudian el testamento, las escrituras y los certificados.</p>
 </div>

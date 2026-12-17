@@ -35,7 +35,7 @@ sub escribir { my ($f, $t) = @_; my $old = -e $f ? leer($f) : '';
   return 0 if $old eq $t; open my $o, '>:encoding(UTF-8)', $f or die "$f: $!"; print $o $t; close $o; 1 }
 sub humana { my ($y, $m, $d) = split /-/, shift; ($d + 0) . " de $MES[$m-1] de $y" }
 sub hoy { my @t = localtime; sprintf '%04d-%02d-%02d', $t[5] + 1900, $t[4] + 1, $t[3] }
-sub texto { my $h = shift; $h =~ s/<[^>]+>//g;
+sub texto { my $h = shift; $h =~ s{</(?:p|li|ul|ol)>\s*(?=<(?:p|li|ul|ol)\b)}{ }g; $h =~ s/<[^>]+>//g;
   my %e = (amp => '&', lt => '<', gt => '>', quot => '"', nbsp => ' ', '#39' => "'");
   $h =~ s/&(amp|lt|gt|quot|nbsp|#39);/$e{$1}/g; $h =~ s/\s+/ /g; $h =~ s/^ | $//g; $h }
 # Texto alternativo de la foto de un artículo: su título (H1) en texto plano, escapado para un atributo.

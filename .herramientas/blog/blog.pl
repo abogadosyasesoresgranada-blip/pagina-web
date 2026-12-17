@@ -194,7 +194,9 @@ for my $f (glob "$ROOT/*.html") {
     my $li = join '', map { my $m = $meta{$_}; my $src = imagen($_); my $alt = alt_foto($m->{h1});
       qq{<li class="blog-rel-card"><a class="blog-rel-link" href="/blog/$_.html"><img alt="$alt" class="blog-rel-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/><span class="blog-rel-body"><span class="blog-rel-tag">$m->{sec}</span><span class="blog-rel-title">$m->{ancla}</span><span class="blog-rel-desc">$m->{desc}</span><span class="blog-rel-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @$arts;
     my $blk = qq{\n<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid">$li</ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin -->};
-    $t =~ s{(id="servicios-relacionados".*?</section>)}{$1$blk}s or push @avisos, "$base: sin sección servicios-relacionados, no se ha añadido el bloque del blog";
+    # Sitio del bloque: tras «servicios relacionados»; en civil, tras las preguntas frecuentes (petición del cliente, 17/12)
+    my $sitio = $base eq 'abogado-civil.html' ? qr{id="preguntas-frecuentes".*?</section>}s : qr{id="servicios-relacionados".*?</section>}s;
+    $t =~ s{($sitio)}{$1$blk} or push @avisos, "$base: sin la sección tras la que va el bloque del blog, no se ha añadido";
   }
   # Home: carrusel con los 12 últimos artículos (3 a la vista en ordenador, flechas para pasar) con su ilustración (assets/img/blog/<slug>.svg; si falta, blog.svg) y barra de acceso al blog.
   # Estilos: .blog-home en el <style> de index.html. Ilustraciones: perl .herramientas/blog/ilustraciones.pl

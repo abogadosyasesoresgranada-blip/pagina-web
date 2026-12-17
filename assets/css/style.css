@@ -1223,3 +1223,18 @@ h1, h2, h3, h4, .main-menu ul li a, .footer-area h3, .footer-area h4 {
 /* ── Barra fija del móvil: el botón de llamar va en blanco para distinguirlo del de «Consulta» (dorado)
       y del de WhatsApp (verde). El de urgencias 24 h conserva su rojo. ── */
 .cta-sticky-mobile a.cta-btn[href^="tel:"]:not(.urgencias) { background: #ffffff; color: #0a1628 !important; }
+
+/* Ubicación y juzgados: información secundaria, en dos marcos discretos (páginas de servicio) */
+.ubic-nota { margin: 32px 0; }
+.ubic-nota.ubic-nota h2, .ubic-nota.ubic-nota h3 { font-family: var(--font-ui, 'Nunito', sans-serif); font-size: 1.1rem; font-weight: 700; line-height: 1.4; color: var(--text-muted, #4b5563); text-align: center; margin: 0 0 16px !important; padding: 0; border: none; }
+.ubic-nota.ubic-nota h2::after, .ubic-nota.ubic-nota h3::after { display: none; }
+.ubic-nota.ubic-nota p, .ubic-nota.ubic-nota li { font-family: var(--font-ui, 'Nunito', sans-serif); font-size: 1rem; line-height: 1.65; text-align: left; color: var(--text-muted, #4b5563); margin: 0 0 8px; }
+.ubic-nota.ubic-nota .ubic-intro { text-align: center; max-width: 820px; margin: 0 auto 18px; }
+.ubic-nota .ubic-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ubic-nota .ubic-cols > div { padding: 20px 22px 14px; border: 1px solid #e3ddcf; border-radius: 12px; background: #fdfcfa; }
+.ubic-nota.ubic-nota .ubic-rotulo { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #806018; }
+.ubic-nota strong { font-weight: 700; color: inherit; }
+.ubic-nota ul.ubic-lista { list-style: none; margin: 0 0 10px; padding: 0; }
+.ubic-nota.ubic-nota .ubic-lista li { list-style: none; position: relative; padding-left: 14px; margin-bottom: 4px; }
+.ubic-nota .ubic-lista li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold, #bfa15f); }
+@media (max-width: 767.98px) { .ubic-nota .ubic-cols { grid-template-columns: 1fr; } }

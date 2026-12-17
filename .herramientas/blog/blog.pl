@@ -83,7 +83,7 @@ for (glob "$HERR/fuentes/*.html") { my ($s) = m{([^/\\]+)\.html$}; warn "AVISO: 
 
 # ---------- arreglos comunes de pie ----------
 sub pie { my ($t, $blog) = @_;
-  $blog and $t =~ s{(<h4>SERVICIOS</h4>\s*<ul>\s*<li><a href="/contacto\.html">Contacto y Cita Previa</a></li>)(\s*+)(?!<li><a href="/abogado-penalista-granada\.html">)}{$1$2<li><a href="/abogado-penalista-granada.html">Abogado penalista</a></li>$2};
+  $blog and $t =~ s{(<h4>SERVICIOS</h4>\s*<ul>\s*<li><a href="/contacto\.html">Contacto y Cita Previa</a></li>)(\s*+)(?!<li><a href="/abogado-penalista-granada/">)}{$1$2<li><a href="/abogado-penalista-granada/">Abogado penalista</a></li>$2};
   $t =~ s{(<h4>SERVICIOS</h4>\s*<ul>(?:(?!</ul>).)*?)(\s*</ul>)}{ my ($a, $b) = ($1, $2); $a =~ m{href="/blog/"} ? "$a$b" : "$a\n<li><a href=\"/blog/\">Blog jurídico</a></li>$b" }se;
   $t }
 

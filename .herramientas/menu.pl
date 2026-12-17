@@ -17,9 +17,9 @@ my $CSS_V = '3.2'; my $JS_V = '2.2';
 # Menú: [url, texto, title, texto oculto, submenú [[url, texto]], id, páginas de la sección]
 my @MENU = (
   ['/', 'El despacho', 'El despacho · Fernando J. Robledillo, abogado en Granada', ''],
-  ['/abogado-penalista-granada.html', 'Penal', 'Abogado penalista en Granada', 'abogado penalista en Granada',
-    [ ['/abogado-violencia-genero-granada.html', 'Violencia de género'] ],
-    'penal', '', [qw(/abogado-violencia-genero-granada.html)] ],
+  ['/abogado-penalista-granada/', 'Penal', 'Abogado penalista en Granada', 'abogado penalista en Granada',
+    [ ['/abogado-penalista-granada/violencia-genero/', 'Violencia de género'] ],
+    'penal', '', [qw(/abogado-penalista-granada/violencia-genero/)] ],
   ['/abogado-de-familia-granada/', 'Familia y divorcios', 'Abogado de familia en Granada', 'abogado de familia en Granada',
     [ ['/abogado-de-familia-granada/divorcios/', 'Divorcios'],
       ['/abogado-de-familia-granada/custodia-compartida/', 'Custodia compartida'],
@@ -36,9 +36,9 @@ my @MENU = (
     [map { "/abogado-de-familia-granada/$_/" } qw(divorcios custodia-compartida regimen-visitas patria-potestad visitas-abuelos
         pension-alimentos pension-alimentos-hijos-mayores pension-compensatoria vivienda-familiar
         liquidacion-gananciales modificacion-medidas)] ],
-  ['/abogado-herencias-granada.html', 'Herencias', 'Abogado de herencias en Granada', 'abogado de herencias en Granada',
-    [ ['/abogado-herencia-sin-testamento-granada.html', 'Herencia sin testamento'] ],
-    'herencias', '', [qw(/abogado-herencia-sin-testamento-granada.html)] ],
+  ['/abogado-herencias-granada/', 'Herencias', 'Abogado de herencias en Granada', 'abogado de herencias en Granada',
+    [ ['/abogado-herencias-granada/herencia-sin-testamento/', 'Herencia sin testamento'] ],
+    'herencias', '', [qw(/abogado-herencias-granada/herencia-sin-testamento/)] ],
   ['/abogado-civil.html', 'Civil', 'Abogado civil en Granada', 'abogado civil e inmobiliario en Granada'],
   ['/abogado-derecho-administrativo.html', 'Administrativo', 'Abogado de derecho administrativo en Granada', 'abogado de derecho administrativo en Granada'],
   ['/contacto.html', 'Contacto', 'Contactar con Robledillo &amp; Herrera Abogados', ''],
@@ -77,7 +77,8 @@ my $BLOG_TOP = q{<li><a href="/blog/"><svg aria-hidden="true" fill="currentColor
 };
 
 # Carpetas de sección: la página del área es su index.html y cada subpágina va en su propia carpeta
-# (/abogado-de-familia-granada/ y /abogado-de-familia-granada/divorcios/, desde el 18/12/2026).
+# (/abogado-de-familia-granada/ y /abogado-de-familia-granada/divorcios/, desde el 18/12/2026;
+# penal y herencias, igual: /abogado-penalista-granada/ y /abogado-herencias-granada/).
 my @files = (bsd_glob("$ROOT/*.html"), bsd_glob("$ROOT/blog/*.html"),
              bsd_glob("$ROOT/abogado-*/index.html"), bsd_glob("$ROOT/abogado-*/*/index.html"),
              bsd_glob("$ROOT/.herramientas/blog/fuentes/*.html"), bsd_glob("$ROOT/.herramientas/blog/aparcados/*.html"),

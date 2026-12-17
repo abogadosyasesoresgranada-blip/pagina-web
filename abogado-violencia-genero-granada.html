@@ -489,6 +489,16 @@
 }
 </script>
 <link href="/assets/css/lectura.css?v=1.3" rel="stylesheet"/>
+<style>
+/* Violencia de género: más aire entre párrafos y entre los puntos de las listas (petición del cliente, 17/12) */
+.contenido > p:not(.tabla-nota):not(.tabla-titulo):not(.cta-linea), .contenido .caja > p { margin-bottom: 2.2rem; }
+.contenido .caja > p:last-child { margin-bottom: 0; }
+.contenido li { margin-bottom: 14px; }
+.contenido > h3 { margin-top: 2.4rem; }
+.ubic-nota .ubic-cols p + p, .ubic-nota .ubic-lista + p { margin-top: 14px; }
+/* Tabla de delitos: el artículo, en su propia línea y sin partirse */
+.tabla-datos .art-linea { display: block; margin-top: 4px; font-weight: 500; white-space: nowrap; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -652,14 +662,14 @@
 <table aria-label="Delitos de violencia de género más frecuentes y sus penas" class="tabla-datos">
 <thead><tr><th scope="col">Delito</th><th scope="col">Qué castiga</th><th scope="col">Pena</th></tr></thead>
 <tbody>
-<tr><th scope="row">Maltrato (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a153" rel="noopener nofollow" target="_blank">art. 153.1 CP</a>)</th><td>Golpear, empujar o causar una lesión leve, aunque no deje marca</td><td>Prisión de 6 meses a 1 año o trabajos en beneficio de la comunidad de 31 a 80 días, y privación del derecho a tener armas de 1 año y 1 día a 3 años</td></tr>
-<tr><th scope="row">Amenazas leves (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a171" rel="noopener nofollow" target="_blank">art. 171.4 CP</a>)</th><td>Amenazar de forma leve a la pareja o expareja</td><td>Las mismas que el maltrato</td></tr>
-<tr><th scope="row">Coacciones leves (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a172" rel="noopener nofollow" target="_blank">art. 172.2 CP</a>)</th><td>Obligarla a hacer algo, o impedirle hacerlo, con violencia o intimidación leve</td><td>Las mismas que el maltrato</td></tr>
-<tr><th scope="row">Maltrato habitual (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a173" rel="noopener nofollow" target="_blank">art. 173.2 CP</a>)</th><td>Violencia física o psicológica repetida en el tiempo</td><td>Prisión de 6 meses a 3 años y privación del derecho a tener armas de 3 a 5 años, además de la pena de cada agresión</td></tr>
-<tr><th scope="row">Lesiones con tratamiento médico (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a147" rel="noopener nofollow" target="_blank">art. 147.1</a> y <a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a148" rel="noopener nofollow" target="_blank">148.4.º CP</a>)</th><td>Una lesión que, además de la primera asistencia, necesita tratamiento médico o quirúrgico para curar</td><td>Prisión de 3 meses a 3 años o multa de 6 a 12 meses; si la víctima es la pareja o la expareja, el juez puede elevarla a prisión de 2 a 5 años</td></tr>
-<tr><th scope="row">Acoso (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a172ter" rel="noopener nofollow" target="_blank">art. 172 ter.2 CP</a>)</th><td>Vigilarla, seguirla o contactar con ella de forma insistente y reiterada, también a través de otras personas, hasta alterar su vida cotidiana</td><td>Prisión de 1 a 2 años o trabajos en beneficio de la comunidad de 60 a 120 días. No hace falta que ella denuncie</td></tr>
-<tr><th scope="row">Quebrantamiento (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a468" rel="noopener nofollow" target="_blank">art. 468.2 CP</a>)</th><td>Incumplir una orden de alejamiento o de no comunicarse, aunque la víctima consienta</td><td>Prisión de 6 meses a 1 año</td></tr>
-<tr><th scope="row">Pulsera de control (<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a468" rel="noopener nofollow" target="_blank">art. 468.3 CP</a>)</th><td>Inutilizar el dispositivo, no llevarlo encima o no mantenerlo en funcionamiento</td><td>Multa de 6 a 12 meses, y además quebrantamiento si hay acercamiento</td></tr>
+<tr><th scope="row">Maltrato <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a153" rel="noopener nofollow" target="_blank">art. 153.1 CP</a>)</span></th><td>Golpear, empujar o causar una lesión leve, aunque no deje marca</td><td>Prisión de 6 meses a 1 año o trabajos en beneficio de la comunidad de 31 a 80 días, y privación del derecho a tener armas de 1 año y 1 día a 3 años</td></tr>
+<tr><th scope="row">Amenazas leves <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a171" rel="noopener nofollow" target="_blank">art. 171.4 CP</a>)</span></th><td>Amenazar de forma leve a la pareja o expareja</td><td>Las mismas que el maltrato</td></tr>
+<tr><th scope="row">Coacciones leves <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a172" rel="noopener nofollow" target="_blank">art. 172.2 CP</a>)</span></th><td>Obligarla a hacer algo, o impedirle hacerlo, con violencia o intimidación leve</td><td>Las mismas que el maltrato</td></tr>
+<tr><th scope="row">Maltrato habitual <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a173" rel="noopener nofollow" target="_blank">art. 173.2 CP</a>)</span></th><td>Violencia física o psicológica repetida en el tiempo</td><td>Prisión de 6 meses a 3 años y privación del derecho a tener armas de 3 a 5 años, además de la pena de cada agresión</td></tr>
+<tr><th scope="row">Lesiones con tratamiento médico <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a147" rel="noopener nofollow" target="_blank">art. 147.1</a> y <a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a148" rel="noopener nofollow" target="_blank">148.4.º CP</a>)</span></th><td>Una lesión que, además de la primera asistencia, necesita tratamiento médico o quirúrgico para curar</td><td>Prisión de 3 meses a 3 años o multa de 6 a 12 meses; si la víctima es la pareja o la expareja, el juez puede elevarla a prisión de 2 a 5 años</td></tr>
+<tr><th scope="row">Acoso <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a172ter" rel="noopener nofollow" target="_blank">art. 172 ter.2 CP</a>)</span></th><td>Vigilarla, seguirla o contactar con ella de forma insistente y reiterada, también a través de otras personas, hasta alterar su vida cotidiana</td><td>Prisión de 1 a 2 años o trabajos en beneficio de la comunidad de 60 a 120 días. No hace falta que ella denuncie</td></tr>
+<tr><th scope="row">Quebrantamiento <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a468" rel="noopener nofollow" target="_blank">art. 468.2 CP</a>)</span></th><td>Incumplir una orden de alejamiento o de no comunicarse, aunque la víctima consienta</td><td>Prisión de 6 meses a 1 año</td></tr>
+<tr><th scope="row">Pulsera de control <span class="art-linea">(<a class="fuente-boe" href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a468" rel="noopener nofollow" target="_blank">art. 468.3 CP</a>)</span></th><td>Inutilizar el dispositivo, no llevarlo encima o no mantenerlo en funcionamiento</td><td>Multa de 6 a 12 meses, y además quebrantamiento si hay acercamiento</td></tr>
 </tbody>
 </table>
 </div>

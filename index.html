@@ -674,7 +674,7 @@ p { font-family: var(--font-body); }
   display: flex;
   flex-direction: column;
   min-height: 260px;
-  background-color: #122867;
+  background-color: #14233f;
   background-size: cover;
   background-position: center;
   box-shadow: var(--shadow-card);
@@ -685,7 +685,7 @@ p { font-family: var(--font-body); }
 .dark-card::before {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, #0d2050 0%, #122867 100%);
+  background: #14233f;
   z-index: -1;
 }
 
@@ -714,6 +714,7 @@ p { font-family: var(--font-body); }
   color: var(--gold-light) !important;
   font-family: var(--font-display);
   font-size: 1.4rem;
+  font-weight: 600;
   margin-bottom: 16px;
   line-height: 1.3;
   padding-bottom: 14px;
@@ -732,11 +733,11 @@ p { font-family: var(--font-body); }
 }
 
 .dark-card p {
-  color: #fff;
+  color: #e6e8ee;
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 20px;
-  font-family: var(--font-ui);
+  font-family: var(--font-body);
   flex-grow: 1;
 }
 
@@ -982,10 +983,10 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 .pasos-n-section h2 { color: var(--navy); text-align: center; font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 10px; margin-top: 0 !important; }
 .pasos-n-sub { color: var(--text-muted); text-align: center; font-family: var(--font-ui); max-width: 640px; margin: 0 auto 44px; }
 .pasos-n-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0; padding: 0; counter-reset: paso; }
-.pasos-n-grid li { counter-increment: paso; background: linear-gradient(135deg, #0d2050 0%, #122867 100%); border: 1px solid #122867; box-shadow: 0 10px 28px rgba(10,22,40,0.18); border-radius: 16px; padding: 30px 26px 26px; color: #fff; font-family: var(--font-ui); line-height: 1.6; }
+.pasos-n-grid li { counter-increment: paso; background: #14233f; border: 1px solid #14233f; box-shadow: 0 10px 28px rgba(10,22,40,0.18); border-radius: 16px; padding: 30px 26px 26px; color: #e6e8ee; font-family: var(--font-ui); line-height: 1.6; }
 .pasos-n-grid li::before { content: counter(paso); display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin-bottom: 18px; }
-.pasos-n-grid h3 { color: var(--gold-light); font-size: 1.2rem; margin: 0 0 10px; }
-.pasos-n-grid p { margin: 0; color: #fff; font-size: 1.02rem; line-height: 1.65; }
+.pasos-n-grid h3 { color: var(--gold-light); font-size: 1.4rem; font-weight: 600; line-height: 1.3; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(212,185,122,0.45); }
+.pasos-n-grid p { margin: 0; color: #e6e8ee; font-size: 1.02rem; line-height: 1.65; }
 .pasos-n-grid .pasos-n-precio { color: var(--gold-light); font-weight: 700; }
 @media (max-width: 860px) { .pasos-n-section { padding: 60px 0; } .pasos-n-grid { grid-template-columns: 1fr; } }
 

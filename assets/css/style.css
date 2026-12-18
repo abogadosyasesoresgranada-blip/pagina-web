@@ -1238,3 +1238,25 @@ h1, h2, h3, h4, .main-menu ul li a, .footer-area h3, .footer-area h4 {
 .ubic-nota.ubic-nota .ubic-lista li { list-style: none; position: relative; padding-left: 14px; margin-bottom: 4px; }
 .ubic-nota .ubic-lista li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold, #bfa15f); }
 @media (max-width: 767.98px) { .ubic-nota .ubic-cols { grid-template-columns: 1fr; } }
+
+/* ---------- Blog destacado en el menú principal (18/12/2026) ----------
+   Entrada «Blog», entre Administrativo y Contacto, con contorno dorado en forma de
+   píldora; se rellena de dorado al pasar el ratón y cuando se está en el blog o en
+   uno de sus artículos (.menu-blog-activo, que pone menu.pl). Solo escritorio: por
+   debajo de 992 px el menú principal no se muestra. */
+@media (min-width: 992px) {
+  .main-menu ul li.menu-blog { align-self: center; margin-left: 14px; margin-right: 9px; }
+  .header-menu .main-menu ul li.menu-blog a { padding: 5px 16px !important; line-height: 26px; border: 1.5px solid var(--gold, #bfa15f); border-radius: 999px; transition: background-color .2s; }
+  .header-menu .main-menu ul li.menu-blog a:hover,
+  .header-menu .main-menu ul li.menu-blog a:focus-visible,
+  .header-menu .main-menu ul li.menu-blog.menu-blog-activo a { background: var(--gold, #bfa15f); color: #112031 !important; }
+}
+/* Con ocho entradas el menú necesita unos 90 px más. En pantallas de 992 a 1439 px se
+   estrecha un poco la separación entre entradas (la letra no cambia) para que siga
+   cabiendo en una línea; desde 1440 px va con la separación de siempre. */
+@media (min-width: 992px) and (max-width: 1439.98px) {
+  .header-menu .main-menu nav > ul > li { margin-left: 2px; }
+  .header-menu .main-menu nav > ul > li > a { padding-left: 10px !important; padding-right: 10px !important; }
+  .header-menu .main-menu nav > ul > li.menu-blog { margin-left: 8px; margin-right: 6px; }
+  .header-menu .main-menu ul li.menu-blog a { padding: 4px 12px !important; }
+}

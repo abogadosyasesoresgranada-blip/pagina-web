@@ -12,7 +12,7 @@ use strict; use warnings; use utf8;
 use File::Basename qw(dirname); use Cwd qw(abs_path); use File::Glob ':bsd_glob';
 binmode STDOUT, ':encoding(UTF-8)';
 my $ROOT = abs_path(dirname(abs_path($0)) . '/..');
-my $CSS_V = '3.2'; my $JS_V = '2.2';
+my $CSS_V = '3.3'; my $JS_V = '2.2';
 
 # Menú: [url, texto, title, texto oculto, submenú [[url, texto]], id, páginas de la sección]
 my @MENU = (
@@ -41,6 +41,8 @@ my @MENU = (
     'herencias', '', [qw(/abogado-herencias-granada/herencia-sin-testamento/)] ],
   ['/abogado-civil.html', 'Civil', 'Abogado civil en Granada', 'abogado civil e inmobiliario en Granada'],
   ['/abogado-derecho-administrativo.html', 'Administrativo', 'Abogado de derecho administrativo en Granada', 'abogado de derecho administrativo en Granada'],
+  # Blog: solo en el menú de escritorio (en el móvil va al final, como «Blog jurídico»; ver más abajo)
+  ['/blog/', 'Blog', 'Blog jurídico', ''],
   ['/contacto.html', 'Contacto', 'Contactar con Robledillo &amp; Herrera Abogados', ''],
 );
 # Destino de «Ver todo …» en cada submenú (por defecto, la página de la sección)
@@ -53,11 +55,18 @@ sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/bl
   for my $e (@MENU) {
     my ($href, $txt, $title, $sr, $sub, $id, $todo, $hijas) = @$e;
     my $srh = $sr ? qq{<span class="sr-only"> · $sr</span>} : '';
-    my $en_seccion = $hijas && grep { $_ eq $url } @$hijas;
+    my $es_blog = $href eq '/blog/';
+    my $en_seccion = $es_blog ? scalar($url =~ m{^/blog/.}) : ($hijas && grep { $_ eq $url } @$hijas);   # un artículo marca «Blog» como su sección
     my $marca = $url eq $href ? $ACT : $en_seccion ? $SEC : '';
+    if ($es_blog) {   # destacado con contorno dorado (.menu-blog en style.css); relleno dorado en el blog y sus artículos
+      my $cl = $marca ? 'menu-blog menu-blog-activo' : 'menu-blog';
+      my $ac = $url eq $href ? ' aria-current="page"' : '';
+      push @d, qq{<li class="$cl"><a href="$href"$ac title="$title">$txt</a></li>};
+      next }
     unless ($sub) {
       push @d, qq{<li><a href="$href"$marca title="$title">$txt$srh</a></li>};
-      push @m, qq{<a href="$href"$marca>$txt$srh</a>}; next }
+      push @m, qq{<a href="$href"$marca>$txt$srh</a>};
+      next }
     my $sd = join "\n", (map { my ($u, $t) = @$_; my $a = $u eq $url ? ' aria-current="page"' : '';
       qq{<li><a href="$u"$a>$t</a></li>} } @$sub), ($todo ? qq{<li class="sub-todo"><a href="$href} . ($TODO_ANCLA{$id} // '') . qq{">$todo</a></li>} : ());
     my $sm = join '', (map { my ($u, $t) = @$_; my $a = $u eq $url ? ' aria-current="page"' : '';
@@ -66,15 +75,14 @@ sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/bl
     push @d, qq{<li class="has-sub"><a href="$href"$marca title="$title">$txt$srh</a><button aria-controls="sub-$id" aria-expanded="false" aria-label="Mostrar apartados de $txt" class="sub-toggle" type="button"><span aria-hidden="true" class="chev"></span></button>\n<ul class="submenu" id="sub-$id">\n$sd\n</ul></li>};
     push @m, qq{<div class="mobile-group"><div class="mobile-group-row"><a href="$href"$marca>$txt$srh</a><button aria-controls="msub-$id" aria-expanded="} . ($abierto ? 'true' : 'false') . qq{" aria-label="Mostrar apartados de $txt" class="mobile-sub-toggle" type="button"><span aria-hidden="true" class="chev"></span></button></div><div class="mobile-submenu" id="msub-$id"} . ($abierto ? '' : ' hidden') . qq{>$sm</div></div>};
   }
-  # Móvil: «Blog jurídico» al final (en escritorio va en la barra superior)
+  # Móvil: «Blog jurídico» al final (en escritorio va en el menú principal, antes de Contacto)
   my $mb = $url eq '/blog/' ? $ACT : $url =~ m{^/blog/} ? $SEC : '';
   push @m, qq{<a href="/blog/"$mb>Blog jurídico</a>};
   ("<ul>\n" . join("\n", @d) . "\n</ul>", join("\n", @m));
 }
 
-# Barra superior (escritorio y tableta): enlace al blog antes de la dirección
-my $BLOG_TOP = q{<li><a href="/blog/"><svg aria-hidden="true" fill="currentColor" height="14" viewBox="0 0 16 16" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 10.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/><path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z"/><path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z"/></svg> Blog jurídico</a></li>
-};
+# Barra superior: el blog ya no va aquí; desde el 18/12/2026 está en el menú principal («Blog», antes de Contacto).
+# Si alguna página (por ejemplo, una fuente antigua del blog) todavía trae el enlace, se quita (en el bucle de abajo).
 
 # Carpetas de sección: la página del área es su index.html y cada subpágina va en su propia carpeta
 # (/abogado-de-familia-granada/ y /abogado-de-familia-granada/divorcios/, desde el 18/12/2026;
@@ -91,9 +99,7 @@ for my $f (@files) {
   $url = '/blog/' . ($rel =~ m{([^/]+)$})[0] if $rel =~ m{^/\.herramientas/};   # fuentes: se publican en /blog/
   $url = '/blog/' if $rel =~ m{plantilla-portada\.html$};
   my ($dm, $mm) = menus($url);
-  if ($t =~ m{<div class="top-bar[^"]*">(.*?)</ul>}s && $1 !~ m{href="/blog/"}) {
-    $t =~ s{(<div class="top-bar[^"]*">(?:(?!</ul>).)*?)(<li class="d-none d-lg-block"><a[^>]*href="https://maps\.app)}{$1$BLOG_TOP$2}s
-      or push @avisos, "$rel: no se pudo añadir el blog a la barra superior" }
+  $t =~ s{(<div class="top-bar[^"]*">(?:(?!</ul>).)*?)<li><a href="/blog/">(?:(?!</li>).)*</li>\n?}{$1}s;
   my $nd = ($t =~ s{(<nav[^>]*id="desktop-nav"[^>]*>).*?(</nav>)}{$1\n$dm\n$2}s);
   my $nm = ($t =~ s{(<nav[^>]*id="mobileMenu"[^>]*>)\s*(<button[^>]*id="closeMenuBtn".*?</button>).*?(</nav>)}{$1\n$2\n$mm\n$3}s);
   push @avisos, "$rel: menú de escritorio no encontrado" unless $nd;

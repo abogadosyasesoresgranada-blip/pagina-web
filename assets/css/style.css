@@ -1260,3 +1260,11 @@ h1, h2, h3, h4, .main-menu ul li a, .footer-area h3, .footer-area h4 {
   .header-menu .main-menu nav > ul > li.menu-blog { margin-left: 8px; margin-right: 6px; }
   .header-menu .main-menu ul li.menu-blog a { padding: 4px 12px !important; }
 }
+
+/* «Blog» destacado también en el menú móvil (18/12/2026): va entre Administrativo y
+   Contacto, con la palabra dentro de una píldora de contorno dorado que se rellena
+   dentro del blog y de sus artículos (.mobile-blog-activo, que pone menu.pl). */
+.mobile-nav a.mobile-blog { padding: 8px 25px; }
+.mobile-nav a.mobile-blog span { display: inline-block; padding: 3px 16px; border: 1.5px solid #bfa15f; border-radius: 999px; }
+.mobile-nav a.mobile-blog.mobile-blog-activo span { background: #bfa15f; color: #112031; }
+.mobile-nav a.mobile-blog:hover span, .mobile-nav a.mobile-blog:focus-visible span { border-color: #112031; }

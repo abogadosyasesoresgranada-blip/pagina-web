@@ -20,7 +20,7 @@ my @MENU = (
   ['/abogado-penalista-granada/', 'Penal', 'Abogado penalista en Granada', 'abogado penalista en Granada',
     [ ['/abogado-penalista-granada/violencia-genero/', 'Violencia de género'] ],
     'penal', '', [qw(/abogado-penalista-granada/violencia-genero/)] ],
-  ['/abogado-de-familia-granada/', 'Familia y divorcios', 'Abogado de familia en Granada', 'abogado de familia en Granada',
+  ['/abogado-de-familia-granada/', 'Familia', 'Abogado de familia en Granada', 'abogado de familia en Granada',
     [ ['/abogado-de-familia-granada/divorcios/', 'Divorcios'],
       ['/abogado-de-familia-granada/custodia-compartida/', 'Custodia compartida'],
       ['/abogado-de-familia-granada/regimen-visitas/', 'Régimen de visitas'],

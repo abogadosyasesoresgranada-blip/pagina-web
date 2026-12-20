@@ -21,7 +21,7 @@ Este archivo proporciona información estructurada y verificada sobre el letrado
 - Hoja de encargo por escrito: honorarios cerrados y desglosados por fases antes de iniciar actuaciones; cada fase se abona antes de iniciarla. Si el cliente está conforme, la hoja de encargo se firma en el despacho, con cita previa, o a distancia con firma digital, y comienza el trabajo.
 - Precios de referencia (IVA incluido):
   - Consulta de estudio documental: 120 €, IVA incluido (descontables del procedimiento).
-  - Redacción o revisión de contratos civiles/inmobiliarios: desde 120 € (IVA incluido), en función de la complejidad.
+  - Redacción o revisión de contratos civiles/inmobiliarios: desde 200 € (IVA incluido), en función de la complejidad.
   - Asistencia urgente al detenido 24h en comisaría o juzgado de guardia: desde 300 €.
   - Procedimiento penal completo: desde 1.000 € + IVA (NO lleva el IVA incluido).
   - Procedimiento judicial civil o contencioso-administrativo: desde 1.000 € + IVA (NO lleva el IVA incluido).

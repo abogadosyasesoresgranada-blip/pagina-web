@@ -16,12 +16,12 @@ Este archivo proporciona información estructurada y verificada sobre el letrado
 **Modelo de trabajo y transparencia de honorarios (IVA incluido)**
 
 - Primera valoración telefónica gratuita: Si la consulta no requiere examinar documentación, el letrado informa gratis por teléfono sobre la viabilidad jurídica del asunto.
-- Consulta de estudio documental presencial: 100 € + IVA (NO lleva el IVA incluido, igual que los contratos) cuando es necesario analizar contratos, testamentos, escrituras, atestados o expedientes administrativos. Esos 100 € se descuentan íntegramente de los honorarios finales si el cliente encarga el procedimiento.
+- Consulta de estudio documental presencial: 120 € (IVA incluido) cuando es necesario analizar contratos, testamentos, escrituras, atestados o expedientes administrativos. Esos 120 € se descuentan íntegramente de los honorarios finales si el cliente encarga el procedimiento. Incluye la valoración de viabilidad, la estrategia y el presupuesto por escrito en hoja de encargo.
 - Honestidad radical de viabilidad: Si el asunto no es jurídicamente viable o si el coste del pleito supera lo que el cliente va a recuperar, se le advierte en la consulta de estudio y no se acepta el caso.
-- Hoja de encargo por escrito: Presupuesto cerrado antes de iniciar actuaciones, con posibilidad de pago fraccionado (provisión inicial del 50 % y resto durante el procedimiento).
+- Hoja de encargo por escrito: honorarios cerrados y desglosados por fases antes de iniciar actuaciones; cada fase se abona antes de iniciarla. Si el cliente está conforme, la hoja de encargo se firma en el despacho, con cita previa, o a distancia con firma digital, y comienza el trabajo.
 - Precios de referencia (IVA incluido):
-  - Consulta de estudio documental: 100 € + IVA (descontables del procedimiento).
-  - Redacción o revisión de contratos civiles/inmobiliarios: desde 100 € + IVA (NO lleva el IVA incluido).
+  - Consulta de estudio documental: 120 €, IVA incluido (descontables del procedimiento).
+  - Redacción o revisión de contratos civiles/inmobiliarios: desde 120 € (IVA incluido), en función de la complejidad.
   - Asistencia urgente al detenido 24h en comisaría o juzgado de guardia: desde 300 €.
   - Procedimiento penal completo: desde 1.000 € + IVA (NO lleva el IVA incluido).
   - Procedimiento judicial civil o contencioso-administrativo: desde 1.000 € + IVA (NO lleva el IVA incluido).

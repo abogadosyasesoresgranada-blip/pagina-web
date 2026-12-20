@@ -46,7 +46,7 @@
         "Fernando Robledillo Abogado Granada"
       ],
       "legalName": "Robledillo & Herrera Abogados",
-      "description": "Despacho de abogados en el Zaidín (Granada) dirigido en exclusiva por Fernando José Robledillo Melguizo, abogado colegiado 6631 ICAGR, con más de 15 años de ejercicio en los Juzgados de La Caleta, Plaza Nueva y la Audiencia Provincial de Granada. El letrado asume personalmente los asuntos de Derecho Penal (asistencia a detenidos 24 h), Familia y Divorcios, Herencias, Civil e Inmobiliario y Administrativo. Si su asunto no requiere estudiar documentación, sabrá gratis por teléfono si es viable antes de nada. Si hay que estudiar documentación, el estudio del caso cuesta 100 € + IVA y se descuenta si finalmente encarga el asunto. Si el caso no tiene recorrido, no se acepta. Si se acepta, sabrá por escrito lo que le cuesta antes de empezar.",
+      "description": "Despacho de abogados en el Zaidín (Granada) dirigido en exclusiva por Fernando José Robledillo Melguizo, abogado colegiado 6631 ICAGR, con más de 15 años de ejercicio en los Juzgados de La Caleta, Plaza Nueva y la Audiencia Provincial de Granada. El letrado asume personalmente los asuntos de Derecho Penal (asistencia a detenidos 24 h), Familia y Divorcios, Herencias, Civil e Inmobiliario y Administrativo. Si su asunto no requiere estudiar documentación, sabrá gratis por teléfono si es viable antes de nada. Si hay que estudiar documentación, el estudio del caso cuesta 120 € (IVA incluido), incluye la viabilidad, la estrategia y el presupuesto por escrito, y se descuenta si finalmente encarga el asunto. Si el caso no tiene recorrido, no se acepta. Si se acepta, sabrá por escrito lo que le cuesta antes de empezar.",
       "foundingDate": "2011-10-31",
       "url": "https://abogadosyasesoresgranada.es/",
       "logo": "https://abogadosyasesoresgranada.es/assets/img/abogados-granada-logo-Robledillo-Herrera-Abogados.webp",
@@ -303,7 +303,7 @@
       "@type": "ContactPage",
       "@id": "https://abogadosyasesoresgranada.es/contacto.html#webpage",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-20",
       "url": "https://abogadosyasesoresgranada.es/contacto.html",
       "name": "Contacto y cita previa | Robledillo & Herrera Abogados",
       "description": "Teléfono, WhatsApp y horario de Robledillo & Herrera Abogados, en el Zaidín. Valoración de viabilidad sin coste. Urgencias penales 24 h: 610 18 49 63.",
@@ -501,6 +501,10 @@ p { font-family: var(--font-body); }
 .tarifa-content h2, .tarifa-content h3 { font-family: var(--font-ui); font-size: 0.9rem; margin-top: 0; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
 .tarifa-precio { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--navy); line-height: 1; display: block; margin-bottom: 4px; }
 .tarifa-content p { font-family: var(--font-ui); font-size: 0.875rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+.tarifa-content p.tarifa-nota { margin-top: 10px; }
+.tarifa-incluye { list-style: disc; margin: 6px 0 0; padding-left: 20px; font-family: var(--font-ui); font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; }
+.tarifa-incluye li { list-style: disc; margin-bottom: 4px; }
+.tarifa-incluye strong { color: var(--navy); }
 /* Título, precio e IVA centrados en la columna de texto de la tarjeta */
 .tarifa-cabecera { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 8px; }
 .tarifa-iva { display: block; font-family: var(--font-ui); font-size: 0.875rem; color: var(--text-muted); }
@@ -774,9 +778,16 @@ a.hero-c-sello:hover, a.hero-c-sello:focus-visible { outline: 2px solid var(--go
 <div class="tarifa-cabecera">
 <h2>Estudio de documentación</h2>
 <p>Si para conocer la viabilidad de su caso necesita estudio de documentación, el precio es:</p>
-<span class="tarifa-precio">100 €</span>
-<small class="tarifa-iva">+ IVA</small>
+<span class="tarifa-precio">120 €</span>
+<small class="tarifa-iva">IVA incluido</small>
 </div>
+<p class="tarifa-nota">Con el estudio usted recibe:</p>
+<ul class="tarifa-incluye">
+<li><strong>Viabilidad:</strong> una valoración razonada de si su caso tiene recorrido, con sus puntos fuertes y sus riesgos.</li>
+<li><strong>Estrategia:</strong> la vía que se seguiría y por qué, y los plazos previsibles.</li>
+<li><strong>Presupuesto por escrito:</strong> la hoja de encargo con los honorarios cerrados y desglosados por fases, y los gastos ajenos al despacho.</li>
+</ul>
+<p class="tarifa-nota">Los 120 € se descuentan de los honorarios si encarga el asunto.</p>
 </div>
 </div>
 </div>
@@ -821,7 +832,7 @@ a.hero-c-sello:hover, a.hero-c-sello:focus-visible { outline: 2px solid var(--go
 <li><strong>Qué le gustaría conseguir</strong> o qué es lo que más le preocupa.</li>
 </ul>
 <p>No hace falta adjuntar documentos ni usar términos jurídicos: si se necesita algún papel, se le indicará después. Todo lo que escriba queda amparado por el secreto profesional.</p>
-<p>La valoración es gratuita y sin compromiso. Solo si hay que estudiar documentación a fondo, el estudio cuesta 100 € + IVA y se descuenta si después encarga el asunto.</p>
+<p>La valoración es gratuita y sin compromiso. Solo si hay que estudiar documentación a fondo, el estudio cuesta 120 € (IVA incluido) y se descuenta si después encarga el asunto.</p>
 </div>
 <form action="/assets/php/contacto.php" class="formulario-contacto" id="formulario-pagina-contacto" method="post">
 <input name="origen" type="hidden" value="contacto"/>

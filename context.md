@@ -120,6 +120,7 @@ Ficha estructurada para LLMs (identidad, E-E-A-T, honorarios, materias, enlaces)
 - Al cambiar contenido de una página → actualizar su `dateModified` y su `lastmod` en `sitemap.xml`.
 - Mantener trato de usted. Toda la web en tono neutro, sin 1ª persona, salvo la presentación de la home (ver «Tono de voz»).
 - No reintroducir materias descartadas (bancario, accidentes de tráfico, multas).
+- No usar «provisión de fondos» (ni «provisión inicial») al hablar de honorarios: el despacho cobra **por fases, cada una por anticipado**. Decir «cada fase se abona antes de iniciarla» o «pago anticipado por fases». Tampoco ofrecer el 50 % inicial, cuotas ni pago fraccionado. Regla del cliente, 20/12/2026: «provisión de fondos» induce a confusión.
 
 ### Flujo de cambios, commits y despliegue (acordado 2026-11-12)
 - Repositorio git: rama `main` → `origin` = `github.com/abogadosyasesoresgranada-blip/pagina-web`.
@@ -484,3 +485,4 @@ _(Pendiente de definir con el cliente.)_
   - **Pendiente fuera de la web:** si la ficha de Google, los mensajes de WhatsApp o los correos del despacho citan «100 € + IVA», no se han tocado.
   - **Contratos desde 200 € (IVA incluido): segundo despliegue del 20/12** (commit 09d65d2; backup 20261220-094919, hora UTC). El cliente corrigió el importe a los pocos minutos de publicar: quería 200 €, no 120 €. Cambiadas las mismas 7 menciones con `contratos-200.pl` (scratchpad); el estudio de documentación sigue en 120 €. Se dio por hecho que los 200 € llevan el IVA incluido, como el resto de precios cerrados de ese día, y así se le dijo. Comprobado en producción: las 40 páginas, `llms.txt` y `sitemap.xml` idénticos a lo local; civil (3), portada (2), el artículo de incumplimiento de contrato (1) y `llms.txt` (1) dicen «desde 200 €» y ninguno «desde 120 €».
   - **IndexNow enviado el 20/12** tras ese segundo despliegue, con las 37 URL del sitemap (respuesta 200).
+  - **20/12 — regla nueva (apartado 7):** no usar «provisión de fondos» al hablar de honorarios; cobro anticipado por fases. A petición del cliente. Comprobado antes de anotarla: la web publicada, las fuentes del blog y `llms.txt` no contienen «provisión de fondos»; las dos únicas menciones a una provisión (el 50 % inicial de la portada y de `llms.txt`) se quitaron en el despliegue del mismo día. Las demás apariciones de «provisional» son términos jurídicos (medidas provisionales, prisión provisional, modificación provisional).

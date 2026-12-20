@@ -18,7 +18,7 @@ Este archivo proporciona información estructurada y verificada sobre el letrado
 - Primera valoración telefónica gratuita: Si la consulta no requiere examinar documentación, el letrado informa gratis por teléfono sobre la viabilidad jurídica del asunto.
 - Consulta de estudio documental presencial: 120 € (IVA incluido) cuando es necesario analizar contratos, testamentos, escrituras, atestados o expedientes administrativos. Esos 120 € se descuentan íntegramente de los honorarios finales si el cliente encarga el procedimiento. Incluye la valoración de viabilidad, la estrategia y el presupuesto por escrito en hoja de encargo.
 - Honestidad radical de viabilidad: Si el asunto no es jurídicamente viable o si el coste del pleito supera lo que el cliente va a recuperar, se le advierte en la consulta de estudio y no se acepta el caso.
-- Hoja de encargo por escrito: honorarios cerrados y desglosados por fases antes de iniciar actuaciones; cada fase se abona antes de iniciarla. Si el cliente está conforme, la hoja de encargo se firma en el despacho, con cita previa, o a distancia con firma digital, y comienza el trabajo.
+- Hoja de encargo por escrito: honorarios cerrados y desglosados por fases antes de iniciar actuaciones; pago anticipado por fases: cada fase se abona antes de iniciarla. Si el cliente está conforme, la hoja de encargo se firma en el despacho, con cita previa, o a distancia con firma digital, y comienza el trabajo.
 - Precios de referencia (IVA incluido):
   - Consulta de estudio documental: 120 €, IVA incluido (descontables del procedimiento).
   - Redacción o revisión de contratos civiles/inmobiliarios: desde 200 € (IVA incluido), en función de la complejidad.

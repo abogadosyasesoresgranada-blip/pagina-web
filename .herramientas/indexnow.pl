@@ -4,7 +4,7 @@
 #
 # Uso (desde la raíz del proyecto, DESPUÉS de desplegar):
 #   perl .herramientas/indexnow.pl                      -> todas las URL del sitemap
-#   perl .herramientas/indexnow.pl /blog/articulo.html  -> solo las indicadas
+#   perl .herramientas/indexnow.pl /blog/articulo/      -> solo las indicadas
 #
 # La clave es el archivo <clave>.txt de la raíz (32 caracteres hexadecimales).
 # Debe estar publicado en el servidor; si se borra, IndexNow deja de funcionar.

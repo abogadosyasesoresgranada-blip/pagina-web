@@ -39,18 +39,18 @@ my @MENU = (
   ['/abogado-herencias-granada/', 'Herencias', 'Abogado de herencias en Granada', 'abogado de herencias en Granada',
     [ ['/abogado-herencias-granada/herencia-sin-testamento/', 'Herencia sin testamento'] ],
     'herencias', '', [qw(/abogado-herencias-granada/herencia-sin-testamento/)] ],
-  ['/abogado-civil.html', 'Civil', 'Abogado civil en Granada', 'abogado civil e inmobiliario en Granada'],
-  ['/abogado-derecho-administrativo.html', 'Administrativo', 'Abogado de derecho administrativo en Granada', 'abogado de derecho administrativo en Granada'],
+  ['/abogado-civil-granada/', 'Civil', 'Abogado civil en Granada', 'abogado civil e inmobiliario en Granada'],
+  ['/abogado-administrativo-granada/', 'Administrativo', 'Abogado de derecho administrativo en Granada', 'abogado de derecho administrativo en Granada'],
   # Blog: en el menú de escritorio y en el móvil, entre Administrativo y Contacto, destacado con contorno dorado
   ['/blog/', 'Blog', 'Blog jurídico', ''],
-  ['/contacto.html', 'Contacto', 'Contactar con Robledillo &amp; Herrera Abogados', ''],
+  ['/contacto/', 'Contacto', 'Contactar con Robledillo &amp; Herrera Abogados', ''],
 );
 # Destino de «Ver todo …» en cada submenú (por defecto, la página de la sección)
 my %TODO_ANCLA = (familia => '#todos-los-asuntos');
 my $ACT = ' aria-current="page" style="color:var(--gold);"';
 my $SEC = ' style="color:var(--gold);"';
 
-sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/blog/…")
+sub menus { my $url = shift;   # $url = ruta de la página ("/", "/contacto/", "/blog/", "/blog/<slug>/"…)
   my (@d, @m);
   for my $e (@MENU) {
     my ($href, $txt, $title, $sr, $sub, $id, $todo, $hijas) = @$e;
@@ -86,16 +86,19 @@ sub menus { my $url = shift;   # $url = ruta de la página ("/", "/x.html", "/bl
 # Carpetas de sección: la página del área es su index.html y cada subpágina va en su propia carpeta
 # (/abogado-de-familia-granada/ y /abogado-de-familia-granada/divorcios/, desde el 18/12/2026;
 # penal y herencias, igual: /abogado-penalista-granada/ y /abogado-herencias-granada/).
-my @files = (bsd_glob("$ROOT/*.html"), bsd_glob("$ROOT/blog/*.html"),
-             bsd_glob("$ROOT/abogado-*/index.html"), bsd_glob("$ROOT/abogado-*/*/index.html"),
+# Desde el 20/12/2026 ninguna dirección lleva «.html»: todas las páginas son el index.html de su
+# carpeta (/contacto/, /abogado-civil-granada/, /blog/<slug>/…). En la raíz solo queda index.html.
+my @files = (bsd_glob("$ROOT/*.html"), bsd_glob("$ROOT/*/index.html"), bsd_glob("$ROOT/*/*/index.html"),
              bsd_glob("$ROOT/.herramientas/blog/fuentes/*.html"), bsd_glob("$ROOT/.herramientas/blog/aparcados/*.html"),
              "$ROOT/.herramientas/blog/plantilla-portada.html");
-my ($cambiados, @avisos) = (0);
+my ($cambiados, $puentes, @avisos) = (0, 0);
 for my $f (@files) {
   open my $i, '<:encoding(UTF-8)', $f or die "$f: $!"; local $/; my $t = <$i>; close $i; my $o = $t;
+  # Páginas puente (dirección antigua que salta a la nueva): no llevan menú
+  if ($t =~ /http-equiv="refresh"/) { $puentes++; next }
   (my $rel = $f) =~ s{^\Q$ROOT\E}{}; $rel =~ s{\\}{/}g;
   (my $url = $rel) =~ s{/index\.html$}{/};   # "/index.html" -> "/", "/blog/index.html" -> "/blog/", "/carpeta/x/index.html" -> "/carpeta/x/"
-  $url = '/blog/' . ($rel =~ m{([^/]+)$})[0] if $rel =~ m{^/\.herramientas/};   # fuentes: se publican en /blog/
+  $url = '/blog/' . ($rel =~ m{([^/]+)\.html$})[0] . '/' if $rel =~ m{^/\.herramientas/};   # fuentes: se publican en /blog/<slug>/
   $url = '/blog/' if $rel =~ m{plantilla-portada\.html$};
   my ($dm, $mm) = menus($url);
   $t =~ s{(<div class="top-bar[^"]*">(?:(?!</ul>).)*?)<li><a href="/blog/">(?:(?!</li>).)*</li>\n?}{$1}s;
@@ -108,5 +111,6 @@ for my $f (@files) {
   next if $t eq $o;
   open my $w, '>:encoding(UTF-8)', $f or die; print $w $t; close $w; $cambiados++;
 }
-print "Páginas actualizadas: $cambiados de ", scalar @files, "\n";
+print "Páginas actualizadas: $cambiados de ", scalar(@files) - $puentes, "\n";
+print "Páginas puente omitidas: $puentes\n" if $puentes;
 print "AVISO: $_\n" for @avisos;

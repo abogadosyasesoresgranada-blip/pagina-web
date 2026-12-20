@@ -14,7 +14,8 @@
 #            "slug" sin fecha = en cola, por orden)
 # La carpeta .herramientas no se publica (el deploy excluye ficheros ocultos).
 #
-# Genera: blog/<slug>.html, blog/index.html, entradas /blog/ de sitemap.xml,
+# Genera: blog/<slug>/index.html (dirección /blog/<slug>/, sin «.html» desde el
+# 20/12/2026), blog/index.html, entradas /blog/ de sitemap.xml,
 # sección «Blog jurídico» de llms.txt, bloque «Artículos del blog» en la
 # página de servicio de cada artículo y enlace «Blog jurídico» en el pie de
 # todas las páginas. Los enlaces a artículos aún no publicados se ocultan.
@@ -83,7 +84,7 @@ for (glob "$HERR/fuentes/*.html") { my ($s) = m{([^/\\]+)\.html$}; warn "AVISO: 
 
 # ---------- arreglos comunes de pie ----------
 sub pie { my ($t, $blog) = @_;
-  $blog and $t =~ s{(<h4>SERVICIOS</h4>\s*<ul>\s*<li><a href="/contacto\.html">Contacto y Cita Previa</a></li>)(\s*+)(?!<li><a href="/abogado-penalista-granada/">)}{$1$2<li><a href="/abogado-penalista-granada/">Abogado penalista</a></li>$2};
+  $blog and $t =~ s{(<h4>SERVICIOS</h4>\s*<ul>\s*<li><a href="/contacto/">Contacto y Cita Previa</a></li>)(\s*+)(?!<li><a href="/abogado-penalista-granada/">)}{$1$2<li><a href="/abogado-penalista-granada/">Abogado penalista</a></li>$2};
   $t =~ s{(<h4>SERVICIOS</h4>\s*<ul>(?:(?!</ul>).)*?)(\s*</ul>)}{ my ($a, $b) = ($1, $2); $a =~ m{href="/blog/"} ? "$a$b" : "$a\n<li><a href=\"/blog/\">Blog jurídico</a></li>$b" }se;
   $t }
 
@@ -102,9 +103,9 @@ for my $s (@pub) {
   $t = pie($t, 1);
   # Enlaces a artículos aún no publicados
   my $oculto = sub { my $x = shift; $x ne $s && !$publicado{$x} };
-  $t =~ s{<li><a href="/blog/([^"/]+)\.html">[^<]*</a></li>}{ $oculto->($1) ? '' : $& }ge;
-  $t =~ s{<div class="rel-card"><a href="/blog/([^"/]+)\.html">.*?</div>}{ $oculto->($1) ? '' : $& }ge;
-  $t =~ s{<a\b[^>]*href="/blog/([^"/]+)\.html"[^>]*>(.*?)</a>}{ $oculto->($1) ? $2 : $& }ge;
+  $t =~ s{<li><a href="/blog/([^"/]+)/">[^<]*</a></li>}{ $oculto->($1) ? '' : $& }ge;
+  $t =~ s{<div class="rel-card"><a href="/blog/([^"/]+)/">.*?</div>}{ $oculto->($1) ? '' : $& }ge;
+  $t =~ s{<a\b[^>]*href="/blog/([^"/]+)/"[^>]*>(.*?)</a>}{ $oculto->($1) ? $2 : $& }ge;
   $t =~ s{<div class="sidebar-relacionados"><p class="rel-titulo">[^<]*</p><ul></ul></div>}{}g;
   # FAQPage = texto de las FAQ visibles
   my @faq;
@@ -122,25 +123,28 @@ for my $s (@pub) {
   { my $src = imagen($s);
     my ($hh) = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s; my $alt = alt_foto($hh);
     my $foto = qq{<div class="hero-a-foto">\n<img alt="$alt" decoding="async" fetchpriority="high" height="540" src="$src" width="960"/>\n}
-      . qq{<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo.html"><strong>Fernando José Robledillo</strong><span>Abogado colegiado nº 6631 del ICAGR</span></a>\n</div>\n};
+      . qq{<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo/"><strong>Fernando José Robledillo</strong><span>Abogado colegiado nº 6631 del ICAGR</span></a>\n</div>\n};
     $t =~ s{(<section[^>]*class="hero-[a-z]+">\s*<div class="container-rh"[^>]*>\n?)(.*?)([ \t]*</div>\s*</section>)}{$1<div class="hero-a">\n<div class="hero-a-texto">\n$2</div>\n$foto</div>\n$3}s
       or push @avisos, "$s: no se ha podido poner la foto en la cabecera"; }
   # Datos para la portada, el sitemap y las páginas de servicio
   my ($h1)   = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s;
   my ($desc) = $t =~ m{<meta content="([^"]*)" name="description"/>};
   my ($sec)  = $t =~ m{<meta content="([^"]*)" property="article:section"/>};
-  # Página de servicio: "x.html" (raíz) o "carpeta/sub/" (subpáginas de familia, en /abogado-de-familia-granada/)
-  my ($land) = $t =~ m{Más información[^<]*<a class="enlace-tema" href="/((?:[^"/#?]+/)*(?:[^"/#?]+\.html)?)"};
+  # Página de servicio: "carpeta/" o "carpeta/sub/" (todas las páginas son el index.html de su carpeta)
+  my ($land) = $t =~ m{Más información[^<]*<a class="enlace-tema" href="/((?:[^"/#?]+/)+)"};
   push @avisos, "$s: no indica página de servicio («Más información…»)" unless $land;
   push @avisos, "$s: el título lleva raya (—)" if $h1 =~ /—/;
   # Texto opcional del enlace en la página de servicio (si no, el H1)
   my ($ancla) = $t =~ m{<meta content="([^"]*)" name="blog:ancla-servicio"/>};
   my ($mod) = $t =~ /"dateModified":"(\d{4}-\d\d-\d\d)/;
   $meta{$s} = { h1 => $h1, mod => $mod, desc => $desc, sec => $sec // 'Blog', land => $land, ancla => $ancla // $h1, n => scalar @faq };
-  print "blog/$s.html", (escribir("$ROOT/blog/$s.html", $t) ? ' (actualizado)' : ''), "\n";
+  mkdir "$ROOT/blog/$s" unless -d "$ROOT/blog/$s";
+  print "blog/$s/index.html", (escribir("$ROOT/blog/$s/index.html", $t) ? ' (actualizado)' : ''), "\n";
 }
 mkdir "$ROOT/blog" unless -d "$ROOT/blog";
-for (glob "$ROOT/blog/*.html") { my ($x) = m{([^/\\]+)\.html$}; next if $x eq 'index' || $publicado{$x}; unlink $_; print "retirado: blog/$x.html\n" }
+# Retira la carpeta de los artículos que ya no están publicados. Las páginas puente blog/<slug>.html
+# (dirección antigua, mientras la redirección 301 no esté en Nginx) no se tocan aquí.
+for (glob "$ROOT/blog/*/index.html") { my ($x) = m{([^/\\]+)/index\.html$}; next if $publicado{$x}; unlink $_; rmdir "$ROOT/blog/$x"; print "retirado: blog/$x/\n" }
 
 # Orden: más recientes primero; a igual fecha, el orden del calendario
 my %pos; @pos{@pub} = 0 .. $#pub;
@@ -155,12 +159,12 @@ sub esc { my $x = shift; $x =~ s/&(?!amp;|lt;|gt;|quot;|#)/&amp;/g; $x }
   my $cards = join '', map { my $m = $meta{$_};
     my $tag = $m->{sec} =~ /penal/i ? 'tag-penal' : 'tag-familia';
     my $src = imagen($_); my $alt = alt_foto($m->{h1});
-    qq{<article class="blog-card"><a aria-hidden="true" href="/blog/$_.html" tabindex="-1"><img alt="$alt" class="blog-card-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/></a><span class="tag $tag">$m->{sec}</span><h2><a href="/blog/$_.html">$m->{h1}</a></h2><p>$m->{desc}</p><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time></article>} } @orden;
+    qq{<article class="blog-card"><a aria-hidden="true" href="/blog/$_/" tabindex="-1"><img alt="$alt" class="blog-card-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/></a><span class="tag $tag">$m->{sec}</span><h2><a href="/blog/$_/">$m->{h1}</a></h2><p>$m->{desc}</p><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time></article>} } @orden;
   $t =~ s{(<div class="blog-grid">).*?(?=</div></div>\s*</main>)}{$1$cards}s or die "plantilla de portada sin blog-grid\n";
   $t =~ s{(<script type="application/ld\+json">)(.*?)(</script>)}{
     my ($a, $j, $c) = ($1, $2, $3); my $d = $J->decode($j);
     for my $n (@{ $d->{'@graph'} }) { next unless $n->{'@type'} eq 'Blog';
-      $n->{blogPost} = [ map { { '@type' => 'BlogPosting', headline => texto($meta{$_}{h1}), url => "$DOM/blog/$_.html", datePublished => $fecha{$_} } } @orden ] }
+      $n->{blogPost} = [ map { { '@type' => 'BlogPosting', headline => texto($meta{$_}{h1}), url => "$DOM/blog/$_/", datePublished => $fecha{$_} } } @orden ] }
     $a . $J->encode($d) . $c }se;
   $t = pie($t, 1);
   print "blog/index.html", (escribir("$ROOT/blog/index.html", $t) ? ' (actualizado)' : ''), "\n" }
@@ -172,22 +176,22 @@ sub esc { my $x = shift; $x =~ s/&(?!amp;|lt;|gt;|quot;|#)/&amp;/g; $x }
   my $lm = sub { my ($pag, @f) = @_; my @o = sort grep { defined } @f, $mod{$pag}; $o[-1] };
   $t =~ s{<url>\s*<loc>\Q$DOM\E/blog/[^<]*</loc>.*?</url>\s*}{}gs;
   my $u = sub { my ($loc, $d) = @_; "<url>\n<loc>$loc</loc>\n<lastmod>${d}T00:00:00+00:00</lastmod>\n<priority>0.60</priority>\n</url>\n" };
-  my $add = $u->("$DOM/blog/", $lm->('', $ultima)) . join '', map { $u->("$DOM/blog/$_.html", $lm->("$_.html", $fecha{$_}, $meta{$_}{mod})) } @orden;
+  my $add = $u->("$DOM/blog/", $lm->('', $ultima)) . join '', map { $u->("$DOM/blog/$_/", $lm->("$_/", $fecha{$_}, $meta{$_}{mod})) } @orden;
   $t =~ s{</urlset>}{$add</urlset>} or die "sitemap sin </urlset>\n";
   print "sitemap.xml", (escribir($f, $t) ? ' (actualizado)' : ''), "\n" }
 
 # ---------- llms.txt ----------
 { my $f = "$ROOT/llms.txt"; my $t = leer($f);
   my $sec = "## Blog jurídico\n\nArtículos divulgativos firmados por Fernando José Robledillo Melguizo ($DOM/blog/):\n\n"
-    . join('', map { "- [" . texto($meta{$_}{h1}) . "]($DOM/blog/$_.html): " . texto($meta{$_}{desc}) . " Publicado el " . humana($fecha{$_}) . ".\n" } @orden) . "\n";
+    . join('', map { "- [" . texto($meta{$_}{h1}) . "]($DOM/blog/$_/): " . texto($meta{$_}{desc}) . " Publicado el " . humana($fecha{$_}) . ".\n" } @orden) . "\n";
   $t =~ s{## Blog jurídico\n.*?(?=## )}{}s;
   $t =~ s{(?=## Páginas legales)}{$sec} or die "llms.txt sin «## Páginas legales»\n";
   print "llms.txt", (escribir($f, $t) ? ' (actualizado)' : ''), "\n" }
 
 # ---------- páginas de la web: pie y bloque de artículos ----------
 my %por_land; push @{ $por_land{ $meta{$_}{land} } }, $_ for grep { $meta{$_}{land} } @orden;
-for my $f (glob("$ROOT/*.html"), glob("$ROOT/abogado-*/index.html"), glob("$ROOT/abogado-*/*/index.html")) {
-  # $base = ruta de la página sin la barra inicial: "x.html" en la raíz; "carpeta/" o "carpeta/sub/" si es el index.html de una carpeta
+for my $f ("$ROOT/index.html", (grep { !m{/blog/index\.html$} } glob("$ROOT/*/index.html")), glob("$ROOT/abogado-*/*/index.html")) {
+  # $base = ruta de la página sin la barra inicial: "index.html" para la portada; "carpeta/" o "carpeta/sub/" para las demás
   (my $base = $f) =~ s{\\}{/}g; $base =~ s{^\Q$ROOT\E/}{}; $base =~ s{(?<=/)index\.html$}{};
   my $t = leer($f); my $o = $t;
   $t = pie($t);
@@ -195,10 +199,10 @@ for my $f (glob("$ROOT/*.html"), glob("$ROOT/abogado-*/index.html"), glob("$ROOT
   if (my $arts = $por_land{$base}) {
     # Tarjetas: foto, materia, título (ancla o H1), resumen (meta description), fecha y llamada a leer. Estilos: .blog-rel en assets/css/style.css
     my $li = join '', map { my $m = $meta{$_}; my $src = imagen($_); my $alt = alt_foto($m->{h1});
-      qq{<li class="blog-rel-card"><a class="blog-rel-link" href="/blog/$_.html"><img alt="$alt" class="blog-rel-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/><span class="blog-rel-body"><span class="blog-rel-tag">$m->{sec}</span><span class="blog-rel-title">$m->{ancla}</span><span class="blog-rel-desc">$m->{desc}</span><span class="blog-rel-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @$arts;
+      qq{<li class="blog-rel-card"><a class="blog-rel-link" href="/blog/$_/"><img alt="$alt" class="blog-rel-img" decoding="async" height="540" loading="lazy" src="$src" width="960"/><span class="blog-rel-body"><span class="blog-rel-tag">$m->{sec}</span><span class="blog-rel-title">$m->{ancla}</span><span class="blog-rel-desc">$m->{desc}</span><span class="blog-rel-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span class="blog-rel-more" aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @$arts;
     my $blk = qq{\n<!-- blog:inicio --><section aria-labelledby="articulos-blog-titulo" class="section-rh blog-rel" id="articulos-blog"><div class="container-rh"><div class="blog-rel-head"><h2 id="articulos-blog-titulo">Artículos del blog sobre este tema</h2><p class="blog-rel-sub">Guías prácticas, sin tecnicismos, para entender su situación antes de la primera consulta.</p></div><ul class="blog-rel-grid">$li</ul><p class="blog-rel-all"><a class="blog-rel-btn" href="/blog/">Ver todos los artículos del blog jurídico</a></p></div></section><!-- blog:fin -->};
     # Sitio del bloque: tras «servicios relacionados»; en civil, tras las preguntas frecuentes (petición del cliente, 17/12)
-    my $sitio = $base eq 'abogado-civil.html' ? qr{id="preguntas-frecuentes".*?</section>}s : qr{id="servicios-relacionados".*?</section>}s;
+    my $sitio = $base eq 'abogado-civil-granada/' ? qr{id="preguntas-frecuentes".*?</section>}s : qr{id="servicios-relacionados".*?</section>}s;
     $t =~ s{($sitio)}{$1$blk} or push @avisos, "$base: sin la sección tras la que va el bloque del blog, no se ha añadido";
   }
   # Home: carrusel con los 12 últimos artículos (3 a la vista en ordenador, flechas para pasar) con su ilustración (assets/img/blog/<slug>.svg; si falta, blog.svg) y barra de acceso al blog.
@@ -207,7 +211,7 @@ for my $f (glob("$ROOT/*.html"), glob("$ROOT/abogado-*/index.html"), glob("$ROOT
     my @ult = @orden[0 .. ($#orden < 11 ? $#orden : 11)];
     my $cards = join '', map { my $m = $meta{$_}; my ($img) = grep { -e "$ROOT/assets/img/blog/$_" } "$_.webp", "$_.jpg", "$_.png", "$_.svg"; $img //= 'blog.svg';  # una foto (webp/jpg/png) tiene preferencia sobre la ilustración
       my $alt = alt_foto($m->{h1});
-      qq{<li class="blog-home-card"><a class="blog-home-link" href="/blog/$_.html"><img alt="$alt" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/$img" width="640"/><span class="blog-home-body"><span class="blog-home-tag">$m->{sec}</span><span class="blog-home-title">$m->{h1}</span><span class="blog-home-desc">$m->{desc}</span><span class="blog-home-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @ult;
+      qq{<li class="blog-home-card"><a class="blog-home-link" href="/blog/$_/"><img alt="$alt" class="blog-home-img" decoding="async" height="360" loading="lazy" src="/assets/img/blog/$img" width="640"/><span class="blog-home-body"><span class="blog-home-tag">$m->{sec}</span><span class="blog-home-title">$m->{h1}</span><span class="blog-home-desc">$m->{desc}</span><span class="blog-home-meta"><time datetime="$fecha{$_}">} . humana($fecha{$_}) . qq{</time><span aria-hidden="true">Leer el artículo →</span></span></span></a></li>} } @ult;
     my $total = scalar @orden;
     my $home = qq{<!-- blog-home:inicio --><div class="blog-home-carrusel"><button aria-controls="blog-home-pista" aria-label="Artículos anteriores" class="blog-home-flecha blog-home-prev" disabled type="button"><span aria-hidden="true">‹</span></button><ul aria-label="Artículos del blog" class="blog-home-grid" id="blog-home-pista" tabindex="0">$cards</ul><button aria-controls="blog-home-pista" aria-label="Artículos siguientes" class="blog-home-flecha blog-home-next" type="button"><span aria-hidden="true">›</span></button></div><div class="blog-home-barra"><p>Hay <strong>$total artículos</strong> publicados sobre penal, familia, herencias y civil.</p><a class="blog-home-btn" href="/blog/">Ver todos los artículos del blog →</a></div><!-- blog-home:fin -->};
     $t =~ s{<!-- blog-home:inicio -->.*?<!-- blog-home:fin -->}{$home}s;
@@ -216,11 +220,11 @@ for my $f (glob("$ROOT/*.html"), glob("$ROOT/abogado-*/index.html"), glob("$ROOT
 }
 
 # ---------- comprobaciones ----------
-for my $f ("$ROOT/blog/index.html", map { "$ROOT/blog/$_.html" } @pub) {
+for my $f ("$ROOT/blog/index.html", map { "$ROOT/blog/$_/index.html" } @pub) {
   my $t = leer($f);
   while ($t =~ m{<script type="application/ld\+json">(.*?)</script>}gs) { eval { $J->decode($1); 1 } or push @avisos, "$f: JSON-LD inválido" }
-  while ($t =~ m{href="/blog/([^"/]+)\.html"}g) { push @avisos, "$f: enlaza a blog/$1.html, que no está publicado" unless $publicado{$1} }
-  while ($t =~ m{href="/([^"/#?]+\.html)"}g) { push @avisos, "$f: enlace roto /$1" unless -e "$ROOT/$1" }
+  while ($t =~ m{href="/blog/([^"/]+)/"}g) { push @avisos, "$f: enlaza a /blog/$1/, que no está publicado" unless $publicado{$1} }
+  while ($t =~ m{href="/([^"#?]+\.html)"}g) { push @avisos, "$f: enlace a una dirección con .html: /$1" }
   while ($t =~ m{href="/((?:[^"/#?]+/)+)(?:[#?][^"]*)?"}g) { push @avisos, "$f: enlace roto /$1" unless -e "$ROOT/$1index.html" }
 }
 print "\nPublicados: ", scalar @pub, " · en cola: ", scalar @cola, ($cola[0] ? " · siguiente: $cola[0]" : ''), "\n";

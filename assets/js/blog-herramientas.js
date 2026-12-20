@@ -296,7 +296,7 @@
     } else {
       t = "Depende de cuánto se deba: primero, un requerimiento de pago.";
       l.push("El impago de la parte principal del precio puede justificar la resolución; el de una cantidad menor, normalmente no.");
-      if (!inmueble) l.push('Si solo quiere cobrar una cantidad determinada y documentada, suele ser más rápido el <a class="enlace-tema" href="/blog/reclamar-deuda-procedimiento-monitorio.html">procedimiento monitorio</a>.');
+      if (!inmueble) l.push('Si solo quiere cobrar una cantidad determinada y documentada, suele ser más rápido el <a class="enlace-tema" href="/blog/reclamar-deuda-procedimiento-monitorio/">procedimiento monitorio</a>.');
     }
     if (inmueble && fallo === "impago") l.push("Si vendió un inmueble y el comprador no paga, el burofax no basta para resolver: hace falta un requerimiento judicial o notarial (art. 1504 CC).");
     if (propio === "pendiente") l.push("Deje constancia de que usted está dispuesto a cumplir su parte.");

@@ -22,7 +22,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 #       oct-2026. Desde el 18/12/2026 la pagina de familia es /abogado-de-familia-granada/:
 #       ver el bloque 1.7.)
 RewriteRule ^delitos-salud-publica\.html$       /abogado-penalista-granada/ [R=301,L]
-RewriteRule ^reclamaciones-bancarias\.html$     /abogado-civil.html [R=301,L]
+RewriteRule ^reclamaciones-bancarias\.html$     /abogado-civil-granada/ [R=301,L]
 # (oct-2026) Accidentes de tráfico: el 301 a la home se sustituye por 410 Gone.
 # Un 301 a una página que no trata la materia traslada su relevancia al destino
 # y Google tiende a tratarlo como soft 404: la URL seguía indexada y arrastraba
@@ -32,9 +32,9 @@ RewriteRule ^abogado-divorcio-granada\.html$    /abogado-de-familia-granada/divo
 RewriteRule ^abogado-herencias\.html$           /abogado-herencias-granada/ [R=301,L]
 # (oct-2026) Entrada de blog retirada. 301 y no 410: la materia (conflictos
 #            entre vecinos, propiedad horizontal, lindes y danos por obras del
-#            vecino) SI se sigue llevando y esta tratada en abogado-civil.html,
+#            vecino) SI se sigue llevando y esta tratada en /abogado-civil-granada/,
 #            asi que el destino trata de verdad el tema y no es un soft 404.
-RewriteRule ^blog-conflicto-vecinos\.html$     /abogado-civil.html#conflictos-vecinales [NE,R=301,L]
+RewriteRule ^blog-conflicto-vecinos\.html$     /abogado-civil-granada/#conflictos-vecinales [NE,R=301,L]
 
 # 1.4) HIPERESPECIALIZACIÓN (ago-2026, revisado oct-2026): materias descartadas.
 #      Accidentes de tráfico (reclamación civil de indemnizaciones) y derecho
@@ -43,7 +43,7 @@ RewriteRule ^blog-conflicto-vecinos\.html$     /abogado-civil.html#conflictos-ve
 #      SÍ se siguen llevando: están en /abogado-penalista-granada/.
 #      410 para lo retirado, 301 solo donde el destino trata de verdad la materia.
 RewriteRule ^abogados-accidentes-trafico-granada\.html$   - [G,L]
-RewriteRule ^abogados-derecho-bancario-en-granada\.html$  /abogado-civil.html [R=301,L]
+RewriteRule ^abogados-derecho-bancario-en-granada\.html$  /abogado-civil-granada/ [R=301,L]
 RewriteRule ^abogado-trafico-de-drogas\.html$             /abogado-penalista-granada/ [R=301,L]
 
 # 1.2) FUSIÓN anti-canibalización: Divorcio absorbido por Familia (jul-2026)
@@ -56,12 +56,13 @@ RewriteRule ^abogados-divorcio-granada\.html$   /abogado-de-familia-granada/divo
 #      *** MANTENER de forma permanente. ***
 RewriteRule ^abogados-de-familia-granada\.html$      /abogado-de-familia-granada/ [R=301,L]
 RewriteRule ^abogados-herencias-granada\.html$       /abogado-herencias-granada/ [R=301,L]
-RewriteRule ^abogados-derecho-administrativo\.html$  /abogado-derecho-administrativo.html [R=301,L]
+RewriteRule ^abogados-derecho-administrativo\.html$  /abogado-administrativo-granada/ [R=301,L]
 
 # 1.6) URLs de la WEB ANTIGUA (WordPress, marca «F&F Abogados», Avda. de la Constitución)
 #      Google aún las tiene indexadas con la dirección antigua. 301 a sus equivalentes.
 #      *** MANTENER de forma permanente. ***
-RewriteRule ^contacto/?$            /contacto.html [R=301,L]
+# (20/12/2026) La regla  ^contacto/?$ -> /contacto.html  se retira: /contacto/ vuelve a ser
+#              la pagina de contacto (bloque 1.9) y mantenerla formaria un bucle.
 RewriteRule ^abogados-en-granada/?$ / [R=301,L]
 
 # 1.7) FAMILIA EN CARPETA (18/12/2026): la pagina de familia pasa a ser la raiz de
@@ -93,6 +94,37 @@ RewriteRule ^abogado-penalista-granada\.html$                /abogado-penalista-
 RewriteRule ^abogado-violencia-genero-granada\.html$         /abogado-penalista-granada/violencia-genero/ [R=301,L]
 RewriteRule ^abogado-herencias-granada\.html$                /abogado-herencias-granada/ [R=301,L]
 RewriteRule ^abogado-herencia-sin-testamento-granada\.html$  /abogado-herencias-granada/herencia-sin-testamento/ [R=301,L]
+
+# 1.9) SIN «.html» (20/12/2026): las 22 paginas que aun lo llevaban pasan a ser el
+#      index.html de su carpeta (7 de la raiz y los 15 articulos del blog). Civil y
+#      administrativo cambian ademas de nombre, para seguir el patron de penal,
+#      familia y herencias. Desde hoy ninguna direccion de la web termina en .html.
+#      *** MANTENER de forma permanente. ***
+#      OJO: Nginx NO lee este archivo; estas 22 redirecciones hay que pedirselas al
+#      administrador, para que las active DESPUES de publicar. Mientras tanto, en
+#      cada direccion antigua hay una pagina puente que salta a la nueva.
+RewriteRule ^abogado-civil\.html$                                          /abogado-civil-granada/ [R=301,L]
+RewriteRule ^abogado-derecho-administrativo\.html$                         /abogado-administrativo-granada/ [R=301,L]
+RewriteRule ^contacto\.html$                                               /contacto/ [R=301,L]
+RewriteRule ^fernando-jose-robledillo-melguizo\.html$                      /fernando-jose-robledillo-melguizo/ [R=301,L]
+RewriteRule ^aviso-legal\.html$                                            /aviso-legal/ [R=301,L]
+RewriteRule ^politica-cookies\.html$                                       /politica-cookies/ [R=301,L]
+RewriteRule ^politica-privacidad\.html$                                    /politica-privacidad/ [R=301,L]
+RewriteRule ^blog/alcoholemia-positiva-penas-juicio-rapido\.html$          /blog/alcoholemia-positiva-penas-juicio-rapido/ [R=301,L]
+RewriteRule ^blog/cambio-residencia-menor-sin-consentimiento\.html$        /blog/cambio-residencia-menor-sin-consentimiento/ [R=301,L]
+RewriteRule ^blog/cancelacion-antecedentes-penales\.html$                  /blog/cancelacion-antecedentes-penales/ [R=301,L]
+RewriteRule ^blog/denuncia-violencia-genero-primeras-72-horas\.html$       /blog/denuncia-violencia-genero-primeras-72-horas/ [R=301,L]
+RewriteRule ^blog/desahucio-impago-alquiler-plazos-fases\.html$            /blog/desahucio-impago-alquiler-plazos-fases/ [R=301,L]
+RewriteRule ^blog/desahucio-precario-familiar\.html$                       /blog/desahucio-precario-familiar/ [R=301,L]
+RewriteRule ^blog/desheredar-hijo-causas\.html$                            /blog/desheredar-hijo-causas/ [R=301,L]
+RewriteRule ^blog/dispensa-declarar-416-lecrim\.html$                      /blog/dispensa-declarar-416-lecrim/ [R=301,L]
+RewriteRule ^blog/gastos-extraordinarios-pension-alimentos\.html$          /blog/gastos-extraordinarios-pension-alimentos/ [R=301,L]
+RewriteRule ^blog/incumplimiento-contrato-resolucion-indemnizacion\.html$  /blog/incumplimiento-contrato-resolucion-indemnizacion/ [R=301,L]
+RewriteRule ^blog/pension-compensatoria-nueva-pareja\.html$                /blog/pension-compensatoria-nueva-pareja/ [R=301,L]
+RewriteRule ^blog/prescripcion-delitos-plazos\.html$                       /blog/prescripcion-delitos-plazos/ [R=301,L]
+RewriteRule ^blog/reclamar-deuda-procedimiento-monitorio\.html$            /blog/reclamar-deuda-procedimiento-monitorio/ [R=301,L]
+RewriteRule ^blog/reducir-pension-alimentos-paro\.html$                    /blog/reducir-pension-alimentos-paro/ [R=301,L]
+RewriteRule ^blog/suspension-pena-prision-requisitos\.html$                /blog/suspension-pena-prision-requisitos/ [R=301,L]
 
 # 1.3) BLOQUEO DE DOCUMENTOS JUDICIALES CONFIDENCIALES (/pdf/)
 #      Corta el acceso HTTP directo a TODO el directorio /pdf/ (devuelve 410 Gone (retirada permanente)).

@@ -1,4 +1,4 @@
-/* /assets/js/main.js - v2.2 (RGPD: solo cookies técnicas y de analítica) */
+/* /assets/js/main.js - v2.3 (RGPD: cookies técnicas, de analítica y permiso para el mapa de Google) */
 document.addEventListener("DOMContentLoaded", function () {
     
     // --- 1. LÓGICA DEL MENÚ MÓVIL ---
@@ -69,6 +69,14 @@ document.addEventListener("DOMContentLoaded", function () {
         desactivarAnalytics();
     }
 
+    // Mapa de Google (portada y contacto): el permiso se guarda aparte, en "cookieMapa".
+    // Así, un «Aceptar todo» anterior a que el aviso mencionara el mapa no lo abre.
+    // El script del mapa de cada página escucha el evento "cookieMapa".
+    function guardarMapa(valor) {
+        localStorage.setItem("cookieMapa", valor);
+        document.dispatchEvent(new CustomEvent("cookieMapa", { detail: valor }));
+    }
+
     function esconderModales() {
         if(cookieBanner) cookieBanner.style.display = "none";
         if(cookieSettings) cookieSettings.classList.add("d-none");
@@ -78,6 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (acceptBtn) {
         acceptBtn.addEventListener("click", () => {
             localStorage.setItem("cookieConsent", "accepted");
+            guardarMapa("Permitir");
             esconderModales();
             activarAnalytics();
         });
@@ -87,6 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (rejectBtn) {
         rejectBtn.addEventListener("click", () => {
             localStorage.setItem("cookieConsent", "rejected");
+            guardarMapa("Denegar");
             esconderModales();
             desactivarAnalytics();
         });
@@ -103,6 +113,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function guardarPreferencias() {
         const analitica = document.querySelector('input[name="cookiesAnalitica"]:checked')?.value || 'Denegar';
         localStorage.setItem("cookieConsent", JSON.stringify({ analitica }));
+        const mapa = document.querySelector('input[name="cookiesMapa"]:checked')?.value || 'Denegar';
+        guardarMapa(mapa);
 
         esconderModales();
 
@@ -132,6 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (rejectAllBtn) {
         rejectAllBtn.addEventListener("click", () => {
             localStorage.setItem("cookieConsent", "rejected");
+            guardarMapa("Denegar");
             esconderModales();
             desactivarAnalytics();
         });
@@ -139,6 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (acceptAllBtn) {
         acceptAllBtn.addEventListener("click", () => {
             localStorage.setItem("cookieConsent", "accepted");
+            guardarMapa("Permitir");
             esconderModales();
             activarAnalytics();
         });
@@ -154,6 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 cookieBanner.style.display = "none";
                 if (!localStorage.getItem("cookieConsent")) {
                     localStorage.setItem("cookieConsent", "rejected");
+                    guardarMapa("Denegar");
                 }
             }
         });

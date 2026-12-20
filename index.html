@@ -1535,7 +1535,7 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 <div class="cookie-banner__inner">
 <div class="cookie-banner__content">
 <div class="cookie-banner__title">Su privacidad importa</div>
-<p class="cookie-banner__text">Esta web usa cookies técnicas, necesarias para que la web funcione, y, solo si usted las acepta, cookies de analítica (Google Analytics) para saber cómo se usa. Puede aceptarlas, rechazarlas o configurarlas.</p>
+<p class="cookie-banner__text">Esta web usa cookies técnicas, necesarias para que la web funcione, y, solo si usted las acepta, cookies de analítica (Google Analytics) para saber cómo se usa y las del mapa de Google Maps. Puede aceptarlas, rechazarlas o configurarlas.</p>
 </div>
 <div aria-label="Opciones de cookies" class="cookie-banner__actions" role="group">
 <button class="cookie-banner__btn" id="opcionesBtn" type="button">Personalizar</button>
@@ -1549,10 +1549,11 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 <div class="cookie-settings__panel" role="document">
 <button aria-label="Cerrar preferencias" class="cookie-settings__close" data-cookie-close="1" type="button">×</button>
 <div class="cookie-settings__title">Preferencias de cookies</div>
-<p class="cookie-settings__desc">Las cookies técnicas son necesarias y no requieren consentimiento. Elija si permite las de analítica. Puede consultar más información en la política de cookies.</p>
+<p class="cookie-settings__desc">Las cookies técnicas son necesarias y no requieren consentimiento. Elija si permite las de analítica y el mapa de Google Maps. Puede consultar más información en la política de cookies.</p>
 <form action="javascript:void(0)" aria-label="Configuración de cookies" class="cookie-settings__form">
 <div class="cookie-settings__row"><div class="cookie-settings__label">Técnicas (necesarias)</div><div class="cookie-settings__choices"><span style="font-size:14px;color:#4b5563;">Siempre activas</span></div></div>
 <div class="cookie-settings__row"><div class="cookie-settings__label">Analítica</div><div class="cookie-settings__choices"><label><input aria-label="Permitir cookies de analítica" name="cookiesAnalitica" type="radio" value="Permitir"/> Permitir</label><label><input aria-label="Denegar cookies de analítica" checked="" name="cookiesAnalitica" type="radio" value="Denegar"/> Denegar</label></div></div>
+<div class="cookie-settings__row"><div class="cookie-settings__label">Mapa de Google</div><div class="cookie-settings__choices"><label><input aria-label="Permitir el mapa de Google Maps" name="cookiesMapa" type="radio" value="Permitir"/> Permitir</label><label><input aria-label="Denegar el mapa de Google Maps" checked="" name="cookiesMapa" type="radio" value="Denegar"/> Denegar</label></div></div>
 </form>
 <div aria-label="Acciones de preferencias" class="cookie-settings__actions" role="group">
 <button class="cookie-banner__btn" id="rechazatAll" type="button">Rechazar todo</button>
@@ -1562,7 +1563,7 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 <a class="cookie-banner__link" href="/politica-cookies.html">Política de cookies</a>
 </div>
 </div>
-<script defer="" src="/assets/js/main.js?v=2.2"></script>
+<script defer="" src="/assets/js/main.js?v=2.3"></script>
 <script>
   // Carrusel del blog en la home: las flechas avanzan una tarjeta; también se puede arrastrar o deslizar.
   (function () {
@@ -1586,16 +1587,40 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 </div>
 <script>
 (function(){
-  // Mapa de Google: solo se carga si el visitante pulsa «Cargar mapa» (Google puede instalar cookies)
+  // Mapa de Google (Google puede instalar cookies). Se carga en dos casos:
+  //  - si el visitante pulsa «Cargar mapa»;
+  //  - si lo permitió en el aviso de cookies (localStorage "cookieMapa", lo guarda main.js):
+  //    entonces se abre solo, pero únicamente al acercarse a él, para no cargar nada al abrir la página.
+  function cargar(box){
+    var f = box.querySelector("iframe[data-src]");
+    if (f) { f.src = f.getAttribute("data-src"); f.removeAttribute("data-src"); }
+    var aviso = box.querySelector(".map-consent");
+    if (aviso) { aviso.remove(); }
+  }
   document.querySelectorAll("[data-map-load]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var box = btn.closest(".map-container");
-      var f = box ? box.querySelector("iframe[data-src]") : null;
-      if (f) { f.src = f.getAttribute("data-src"); }
-      var aviso = btn.closest(".map-consent");
-      if (aviso) { aviso.remove(); }
+      if (box) { cargar(box); }
     });
   });
+  function permitido(){
+    try { return localStorage.getItem("cookieMapa") === "Permitir"; } catch (e) { return false; }
+  }
+  var obs = null;
+  function vigilar(){
+    if (obs) { obs.disconnect(); obs = null; }
+    if (!permitido()) { return; }
+    var cajas = document.querySelectorAll(".map-container");
+    if (!("IntersectionObserver" in window)) { cajas.forEach(cargar); return; }
+    obs = new IntersectionObserver(function(entradas, o){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { o.unobserve(e.target); cargar(e.target); }
+      });
+    }, { rootMargin: "600px 0px" });
+    cajas.forEach(function(c){ if (c.querySelector("iframe[data-src]")) { obs.observe(c); } });
+  }
+  vigilar();
+  document.addEventListener("cookieMapa", vigilar);
 })();
 </script>
 </body>

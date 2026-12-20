@@ -12,7 +12,7 @@ use strict; use warnings; use utf8;
 use File::Basename qw(dirname); use Cwd qw(abs_path); use File::Glob ':bsd_glob';
 binmode STDOUT, ':encoding(UTF-8)';
 my $ROOT = abs_path(dirname(abs_path($0)) . '/..');
-my $CSS_V = '3.4'; my $JS_V = '2.2';
+my $CSS_V = '3.4'; my $JS_V = '2.3';
 
 # Menú: [url, texto, title, texto oculto, submenú [[url, texto]], id, páginas de la sección]
 my @MENU = (

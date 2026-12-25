@@ -16,3 +16,4 @@ desahucio-impago-alquiler-plazos-fases           2026-11-24
 incumplimiento-contrato-resolucion-indemnizacion 2026-11-24
 cancelacion-antecedentes-penales                 2026-11-28
 orden-alejamiento-duracion-quebrantamiento       2026-12-25
+heredar-con-deudas-renunciar-beneficio-inventario 2026-12-26

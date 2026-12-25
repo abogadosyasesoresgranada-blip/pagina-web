@@ -120,7 +120,8 @@ for my $s (@pub) {
   # La tarjeta lateral del abogado, que antes llevaba la foto, se quita entera (el autor ya figura en la firma).
   $t =~ s{<figure class="post-foto">.*?</figure>\s*}{}s;
   $t = quitar_div($t, '<div class="sidebar-abogado">');
-  { my $src = imagen($s);
+  # Un artículo sin imagen propia (ni foto ni ilustración con su slug) no lleva foto en la cabecera; en las tarjetas usa la genérica (blog.svg).
+  if (grep { -e "$ROOT/assets/img/blog/$s.$_" } qw(webp jpg png svg)) { my $src = imagen($s);
     my ($hh) = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s; my $alt = alt_foto($hh);
     my $foto = qq{<div class="hero-a-foto">\n<img alt="$alt" decoding="async" fetchpriority="high" height="540" src="$src" width="960"/>\n}
       . qq{<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo/"><strong>Fernando José Robledillo</strong><span>Abogado colegiado nº 6631 del ICAGR</span></a>\n</div>\n};

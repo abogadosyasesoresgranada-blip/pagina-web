@@ -565,3 +565,10 @@ _(Pendiente de definir con el cliente.)_
   - **Avisado y sin decidir:** el párrafo nuevo es una sola frase de más de 60 palabras, y «nuestra forma de trabajar» usa «nuestra» fuera de la presentación.
   - **Antes de un commit, revisar siempre el `git diff` completo:** el cliente edita `index.html` a mano en VS Code mientras se trabaja.
   - **IndexNow enviado el 26/12** con la portada (respuesta 200). Producción idéntica a local.
+- **Home, cursiva (26/12/2026; commit 802a939; backup 20261226-131417, hora UTC):** en la presentación, «buscar en internet o preguntar a ChatGPT u otra IA, o a un conocido "al que le pasó algo parecido"» va en `<em>`. Solo forma: sin cambio de fecha ni IndexNow. El cliente decidió no partir ese párrafo largo.
+- **Penal revisada con las reglas de copywriting (26/12/2026; commit f4a7e71; backup 20261226-141115, hora UTC):**
+  - **Honorarios:** dos párrafos; primero los precios con su razón y el más completo delante (procedimiento desde 1.000 € + IVA «porque el atestado y cada prueba se estudian desde el primer día», asistencia al detenido desde 300 €, presupuesto cerrado en los complejos) y después el «solo cobro si gano». **«hay otros despachos» → «este no es su despacho»** (deontología: no aludir a compañeros). Fuera «Más de 15 años de experiencia […] lo respaldan».
+  - **Casos reales:** línea de aviso debajo (texto dado por el cliente): «Son asuntos reales, contados sin datos que identifiquen a nadie. Cada caso depende de su prueba: lo que pasó en estos no anticipa lo que pasará en el suyo». **El enlace a la noticia de Ideal (estudiantes de Almería) se mantiene por decisión del cliente**, avisado de que identifica el asunto y de que choca con la frase.
+  - **Otros:** «no espere a mañana» → «llame antes de que declare»; título de sección «…cuando alguien busca un abogado penalista» (sin «experto», que contradecía una pregunta frecuente).
+  - **Sin tocar:** las 24 horas (en penal se mantienen), los tres grupos de botones seguidos, título, H1 y metadescripción.
+  - **IndexNow enviado el 26/12** con la página de penal (respuesta 200). Producción idéntica a local. Las fechas ya eran del 26/12.

@@ -592,3 +592,10 @@ _(Pendiente de definir con el cliente.)_
   - **Con el número a la vista, a propósito:** barra superior, menú, pie, las dos tarjetas de teléfono de contacto, `sidebar-phone-link` y las frases del texto que lo citan.
   - **Decidido con criterio propio, pendiente de que el cliente lo confirme:** violencia de género tratada como penal (móvil).
   - Cambiado también en las fuentes del blog, `plantilla-portada.html` y el artículo aparcado. **Sin mover fechas ni enviar IndexNow** (no cambia el contenido). Producción idéntica a local (38 páginas).
+- **Civil revisada con las reglas de copywriting (26/12/2026; commit fe860fb; backup 20261226-173329, hora UTC):**
+  - Título «Lo que casi todo el mundo hace mal antes de llamar a un abogado civil» (sin «experto»); rótulo del recuadro «Sepa si le sale a cuenta reclamar»; párrafo de servicios en lenguaje hablado («Alquileres, compraventas, comunidades de propietarios, deudas y contratos que no se cumplen…»).
+  - **La fórmula «cuánto puede recuperar, cuánto le costará y…» queda solo en la cabecera y en «¿Vale la pena demandar?»;** en la entradilla («de nada sirve ganar un juicio a quien no tiene con qué pagar»), en el cuarto error y en la FAQ de la deuda pequeña se dice con otras palabras.
+  - **FAQ (visible y FAQPage):** «El plazo es corto:» en lugar de «No lo deje pasar:»; fuera «se le explica cómo reclamar por su cuenta» (ahora «se le dice en esa primera llamada, antes de que gaste nada»); precio con su razón: «un procedimiento judicial cuesta desde 1.000 € + IVA, porque antes de demandar se estudian los documentos y se comprueba si el deudor tiene con qué pagar»; fuera «sin sorpresas».
+  - **Suavizado por deontología:** en la materia relacionada de penal, «y entonces el asunto ya no es solo civil» en lugar de «la vía penal a veces recupera más y antes que la civil» (podía leerse como animar a denunciar para cobrar).
+  - **Sin tocar, pendiente de decisión del cliente:** «120 € que se descuentan si encarga el asunto» y «ante los juzgados de Granada» (sin provincia). Fechas ya a 26/12.
+  - **IndexNow enviado el 26/12** con la página de civil (respuesta 200). Producción idéntica a local.

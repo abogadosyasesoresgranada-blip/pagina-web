@@ -976,6 +976,9 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 
 /* Presentación: una sola columna, más legible */
 .intro-n { max-width: 860px; margin: 0 auto; }
+.situ-lista { list-style: none; margin: 0 0 20px; padding: 0; }
+.situ-lista li { position: relative; padding-left: 30px; margin-bottom: 6px; font-style: italic; color: var(--navy, #0a1628); }
+.situ-lista li::before { content: "\2014"; position: absolute; left: 0; top: 0; font-style: normal; color: var(--navy, #0a1628); opacity: .55; }
 
 /* Banda «Qué ocurre cuando contacta» */
 .pasos-n-section { background: var(--white); padding: 80px 0; border-top: 1px solid var(--gray-200); }
@@ -1123,18 +1126,25 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 <div class="col-12">
 <div class="intro-copy intro-n">
 <h2 class="intro-titulo">Abogados en Granada: sabrá qué opciones tiene y cuánto le costará antes de empezar</h2>
-<p>Le ha llegado una citación del juzgado. Le han detenido o denunciado, o es usted la víctima y quiere que se haga justicia. Se está separando y hay hijos de por medio. La herencia lleva años parada porque los herederos no se ponen de acuerdo. Le han puesto una multa que considera injusta y el plazo para recurrir corre. O la otra parte no cumple lo que firmó.</p>
+<ul class="situ-lista">
+<li>Le ha llegado una citación del juzgado.</li>
+<li>Le han detenido o denunciado, o es usted la víctima y quiere que se haga justicia.</li>
+<li>Se está separando y hay hijos de por medio.</li>
+<li>La herencia lleva años parada porque los herederos no se ponen de acuerdo.</li>
+<li>Le han puesto una multa que considera injusta y el plazo para recurrir corre.</li>
+<li>Su inquilino ha dejado de pagar, o le deben un dinero y no hay forma de cobrarlo.</li>
+</ul>
 
 <p>Son problemas que quitan el sueño, y en casi todos el tiempo juega en contra: lo que se haga, o se deje de hacer, en los primeros días suele pesar hasta el final.</p>
 
-<p>Antes de llamar, casi todo el mundo ha hecho lo mismo: buscar en internet, preguntar a un conocido «al que le pasó algo parecido» y esperar a ver si se arreglaba solo. Y casi todos llegan con la misma queja: nadie les ha hablado claro. No saben si tienen razón, ni qué va a pasar, ni cuánto les va a costar.</p>
+<p>Antes de llamar a un abogado, casi todo el mundo ha hecho lo mismo: buscar en internet o preguntar a ChatGPT u otra IA, o a un conocido «al que le pasó algo parecido», pero al final su tema solo lo puede arreglar de verdad un abogado experimentado que le hable claro antes de empezar, sabiendo también qué le va a costar y los pros y contras de su caso antes de avanzar y gastar dinero.</p>
 
 <p class="nota-manuscrita">Por eso lo primero que hago es hablarle claro: qué opciones tiene, qué riesgos hay y cuánto le va a costar, por escrito y antes de empezar.</p>
 <p>Soy <a href="/fernando-jose-robledillo-melguizo/">Fernando José Robledillo Melguizo</a>. El despacho está organizado para que yo me dedique a una sola cosa: estudiar su asunto, redactar los escritos y defenderlo en el juicio.</p>
 
-<p>Y acepto un número limitado de asuntos: si me hago cargo del suyo, es porque puedo dedicarle el tiempo que necesita. Y si su caso no tiene recorrido, se lo diré antes de que gaste un euro. Quiero que de la primera conversación salga sabiendo a qué atenerse, aunque no me encargue nada.</p>
+<p>Acepto un número limitado de asuntos: si me hago cargo del suyo, es porque puedo dedicarle el tiempo que necesita. Si su caso no tiene recorrido, se lo diré antes de que gaste un euro. Quiero que de la primera conversación salga sabiendo a qué atenerse, aunque no me encargue nada.</p>
 
-<p>Litigo a diario en los Juzgados de La Caleta, en los de Plaza Nueva y en los de toda la provincia de Granada, con práctica centrada en cinco áreas: <a href="/abogado-penalista-granada/">derecho penal</a> (también <a href="/abogado-penalista-granada/violencia-genero/">violencia de género</a>), <a href="/abogado-de-familia-granada/divorcios/">divorcios</a> y <a href="/abogado-de-familia-granada/">familia</a>, <a href="/abogado-herencias-granada/">herencias</a> (incluida la <a href="/abogado-herencias-granada/herencia-sin-testamento/">herencia sin testamento</a>), <a href="/abogado-civil-granada/">derecho civil e inmobiliario</a> y <a href="/abogado-administrativo-granada/">derecho administrativo</a>. Si su asunto no es de ninguna de ellas, no lo llevo: se lo diré en la primera llamada y no le haré perder el tiempo.</p>
+<p>Litigo a diario en los Juzgados de La Caleta, en los de Plaza Nueva y en los de toda la provincia de Granada, con práctica centrada en cinco áreas: <a href="/abogado-penalista-granada/">derecho penal</a> (también <a href="/abogado-penalista-granada/violencia-genero/">violencia de género</a>), <a href="/abogado-de-familia-granada/divorcios/">divorcios</a> y <a href="/abogado-de-familia-granada/">familia</a>, <a href="/abogado-herencias-granada/">herencias</a> (incluida la <a href="/abogado-herencias-granada/herencia-sin-testamento/">herencia sin testamento</a>), <a href="/abogado-civil-granada/">derecho civil e inmobiliario</a> y <a href="/abogado-administrativo-granada/">derecho administrativo</a>.</p>
 </div>
 </div>
 </div>
@@ -1145,14 +1155,14 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
          ══════════════════════════════════════════════════ -->
 <section aria-labelledby="servicios-title" class="servicios-section">
 <div class="container-rh">
-<h2 class="servicios-titulo" id="servicios-title">Asuntos que lleva el bufete en el partido judicial de Granada y en toda la provincia</h2>
+<h2 class="servicios-titulo" id="servicios-title">Asuntos que lleva este bufete en toda la provincia de Granada</h2>
 
 <div class="servicios-dark-grid">
 <div class="dark-card urgencias" style="background-image:none;">
 <div class="dark-card-content">
 <span class="card-tagline">🚨 Urgencias 24h · 610 18 49 63</span>
 <h3>Le han detenido o le van a tomar declaración</h3>
-<p>Lo que diga o calle ante la policía o el juez en las primeras horas pesa hasta el juicio. Tiene derecho a hablar con su abogado antes de declarar: úselo. Sea usted investigado o víctima, actuar bien desde el primer momento puede marcar la diferencia entre una condena y una absolución.</p>
+<p>Lo que diga o calle ante la policía o el juez en las primeras horas pesa hasta el juicio. Tiene derecho a hablar con su abogado en privado antes de declarar: úselo. Sea usted investigado o víctima, actuar bien desde el primer momento puede marcar la diferencia entre una condena y una absolución.</p>
 <a class="dark-card-link" href="/abogado-penalista-granada/">Abogado penalista en Granada →</a>
 </div>
 </div>
@@ -1247,8 +1257,7 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 </section>
 <section aria-labelledby="pasos-title" class="pasos-n-section">
 <div class="container-rh">
-<h2 id="pasos-title">Cómo se trabaja su caso, en cuatro pasos</h2>
-<p class="pasos-n-sub">Cuatro pasos. No encarga nada hasta que firma la hoja de encargo.</p>
+<h2 id="pasos-title">Cómo es nuestra forma de trabajar en cuatro pasos</h2>
 <ol class="pasos-n-grid">
 <li><h3>Cuente su caso, gratis</h3><p>Por teléfono, por WhatsApp o con el <a href="#formulario-contacto" style="color:var(--gold-light);">formulario</a>. Si su asunto no exige revisar documentación, en esa primera valoración sabrá si tiene solución y cómo se plantearía, sin coste. Si hay papeles que estudiar, se pasa al paso 2.</p></li>
 <li><h3>Estudio de la documentación: 120 € (IVA incluido)</h3><p>Solo cuando el caso lo exige: un contrato, una sentencia, un atestado, un testamento. El abogado los estudia y le explica la viabilidad del caso, la estrategia y lo que costaría llevarlo.</p></li>
@@ -1313,18 +1322,6 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 })();
 </script>
 <!-- formulario:fin -->
-<section aria-labelledby="cta-final-title" class="cta-n-band">
-<div class="container-rh">
-<div class="cta-n-caja">
-<h2 id="cta-final-title">¿Prefiere exponer su caso por teléfono o por WhatsApp?</h2>
-<p>Llame o envíe un audio de WhatsApp: en unos minutos sabrá si su caso tiene solución, qué puede hacerse y cuánto costaría. La primera valoración es gratuita.</p>
-<div class="hero-cta-group">
-<a class="btn-hero-primary" href="tel:+34958194663">📞 Llamar al 958 19 46 63</a>
-<a class="btn-hero-urgencia" href="https://wa.me/34610184963?text=Hola%2C%20quisiera%20hacer%20una%20consulta" rel="noopener" target="_blank">Enviar WhatsApp</a>
-</div>
-</div>
-</div>
-</section>
 <!-- FAQ + UBICACIÓN: dos columnas en ordenador (preguntas a la izquierda, despacho y mapa a la derecha) -->
 <div class="faq-location">
 <!-- ══════════════════════════════════════════════════

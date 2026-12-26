@@ -599,3 +599,7 @@ _(Pendiente de definir con el cliente.)_
   - **Suavizado por deontología:** en la materia relacionada de penal, «y entonces el asunto ya no es solo civil» en lugar de «la vía penal a veces recupera más y antes que la civil» (podía leerse como animar a denunciar para cobrar).
   - **Sin tocar, pendiente de decisión del cliente:** «120 € que se descuentan si encarga el asunto» y «ante los juzgados de Granada» (sin provincia). Fechas ya a 26/12.
   - **IndexNow enviado el 26/12** con la página de civil (respuesta 200). Producción idéntica a local.
+- **Civil: provincia y decisión sobre los 120 € (26/12/2026; commit c65d6f5; backup 20261226-173956, hora UTC):**
+  - **El despacho lleva asuntos civiles en toda la provincia.** Añadido en la cabecera («ante los juzgados de Granada y de toda la provincia»), la entradilla («…, los del resto de la provincia y su Audiencia Provincial»), el párrafo de servicios, «Dónde se tramita» (línea «Juzgados de los partidos judiciales de la provincia, como Santa Fe, Loja, Motril, Almuñécar, Órgiva, Guadix, Baza o Huéscar», igual que en familia) y la descripción del servicio de alquileres en el JSON-LD.
+  - **Decisión del cliente (26/12): la frase «120 € (IVA incluido), que se descuentan si encarga el asunto» se queda como está en toda la web y en `llms.txt`.** No es una oferta ni una rebaja: la consulta pagada cuenta como parte de los honorarios. No volver a plantearlo como choque con la regla de «nunca descuentos».
+  - **IndexNow enviado el 26/12** con la página de civil (respuesta 200). Producción idéntica a local.

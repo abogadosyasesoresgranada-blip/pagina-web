@@ -585,3 +585,10 @@ _(Pendiente de definir con el cliente.)_
   - **Criterio de teléfonos a 26/12:** los botones de llamada (cabecera «Exponer mi caso», lateral «Llamar») van al móvil 610 18 49 63; el fijo 958 19 46 63 queda como teléfono oficial en la barra superior, el pie, los datos de contacto, el JSON-LD y el botón «Llamar» de la barra fija del móvil.
   - **Sin tocar:** el precio de herencias («desde 1.000 € + IVA») y las fechas de civil y de los artículos (solo cambia un botón).
   - **IndexNow enviado el 26/12** con la página de herencias (respuesta 200). Producción idéntica a local.
+- **Botones de llamada: «Llamar» sin número y reparto móvil/fijo por página (26/12/2026; commit 7c2832f; backup 20261226-171317, hora UTC). Sustituye al «Criterio de teléfonos a 26/12» de la entrada anterior:**
+  - **Al móvil 610 18 49 63, todos los botones de llamada (cabecera, lateral y línea «Llame»):** home, penal, violencia de género, familia y divorcios. Los artículos de penal del blog conservan sus botones de urgencias 24 h al móvil.
+  - **Al fijo 958 19 46 63:** el resto de páginas (administrativo, civil, herencias, herencia sin testamento, las otras diez subpáginas de familia, perfil, contacto, blog y sus artículos) y el botón «Llamar» de la barra fija del móvil en todas, también en home, familia y divorcios.
+  - **Ningún botón muestra el número:** dicen «Exponer mi caso», «📞 Llamar», «🚨 Llamar · Urgencias penales 24h» o «🚨 Llamar · Urgencias 24 h»; las 18 líneas «Llame al 958…» dicen solo «Llame». El número va en `aria-label`. El cliente no quiere números escritos en los botones.
+  - **Con el número a la vista, a propósito:** barra superior, menú, pie, las dos tarjetas de teléfono de contacto, `sidebar-phone-link` y las frases del texto que lo citan.
+  - **Decidido con criterio propio, pendiente de que el cliente lo confirme:** violencia de género tratada como penal (móvil).
+  - Cambiado también en las fuentes del blog, `plantilla-portada.html` y el artículo aparcado. **Sin mover fechas ni enviar IndexNow** (no cambia el contenido). Producción idéntica a local (38 páginas).

@@ -155,7 +155,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 // Trampa para robots: un campo oculto que una persona no rellena. Se responde como si todo fuera bien.
 if (linea($_POST['web'] ?? '', 50) !== '') {
-    responder(200, true, 'Consulta enviada. El despacho le responderá lo antes posible.');
+    responder(200, true, 'Consulta recibida. El abogado la lee personalmente y le responde en 24 horas, en días laborables.');
 }
 
 $nombre   = linea($_POST['nombre'] ?? '', 100);
@@ -220,4 +220,4 @@ if ($fallo !== '') {
     responder(502, false, 'No se ha podido enviar la consulta. ' . AVISO_ALTERNATIVA);
 }
 
-responder(200, true, 'Consulta enviada. El despacho le responderá lo antes posible.');
+responder(200, true, 'Consulta recibida. El abogado la lee personalmente y le responde en 24 horas, en días laborables.');

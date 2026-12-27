@@ -162,6 +162,7 @@ $nombre   = linea($_POST['nombre'] ?? '', 100);
 $telefono = linea($_POST['telefono'] ?? '', 25);
 $email    = linea($_POST['email'] ?? '', 150);
 $mensaje  = parrafo($_POST['mensaje'] ?? '', 3000);
+$plazo    = linea($_POST['plazo'] ?? '', 150); // opcional: citación o plazo con fecha
 $materias = [
     'penal' => 'Penal', 'familia' => 'Familia y divorcios', 'herencias' => 'Herencias',
     'civil' => 'Civil', 'administrativo' => 'Administrativo', 'otra' => 'Otra / no lo sé',
@@ -208,13 +209,14 @@ $cuerpo = "Consulta recibida desde el formulario de $origen\n"
         . "Nombre:   $nombre\n"
         . "Teléfono: $telefono\n"
         . 'Correo:   ' . ($email !== '' ? $email : '(no indicado)') . "\n"
-        . "Materia:  $materia\n\n"
+        . "Materia:  $materia\n"
+        . 'Plazo:    ' . ($plazo !== '' ? $plazo : '(no indicado)') . "\n\n"
         . "Mensaje:\n$mensaje\n\n"
         . "----------------------------------------------------\n"
         . 'Enviado el ' . date('d/m/Y \a \l\a\s H:i') . ' desde ' . DOMINIO . ".\n"
         . ($email !== '' ? "Puede contestar a este correo: la respuesta le llegará a la persona que escribió.\n" : '');
 
-$fallo = enviar_smtp($cfg, $destino, "Consulta web · $materia · $nombre", $cuerpo, $nombre, $email);
+$fallo = enviar_smtp($cfg, $destino, 'Consulta web · ' . ($plazo !== '' ? 'CON PLAZO · ' : '') . "$materia · $nombre", $cuerpo, $nombre, $email);
 if ($fallo !== '') {
     error_log("contacto.php: no se pudo enviar el correo (paso: $fallo)");
     responder(502, false, 'No se ha podido enviar la consulta. ' . AVISO_ALTERNATIVA);

@@ -123,7 +123,8 @@ for my $s (@pub) {
   # Un artículo sin imagen propia (ni foto ni ilustración con su slug) no lleva foto en la cabecera; en las tarjetas usa la genérica (blog.svg).
   if (grep { -e "$ROOT/assets/img/blog/$s.$_" } qw(webp jpg png svg)) { my $src = imagen($s);
     my ($hh) = $t =~ m{<h1 class="hero-h1">(.*?)</h1>}s; my $alt = alt_foto($hh);
-    my $foto = qq{<div class="hero-a-foto">\n<img alt="$alt" decoding="async" fetchpriority="high" height="540" src="$src" width="960"/>\n}
+    my ($tit) = $t =~ m{<title>(.*?)</title>}s;   # title de la foto: nombre del abogado y title de la página (29/12/2026)
+    my $foto = qq{<div class="hero-a-foto">\n<img alt="$alt" decoding="async" fetchpriority="high" height="540" src="$src" title="Fernando José Robledillo Melguizo · $tit" width="960"/>\n}
       . qq{<a class="hero-a-sello" href="/fernando-jose-robledillo-melguizo/"><strong>Fernando José Robledillo</strong><span>Abogado colegiado nº 6631 del ICAGR</span></a>\n</div>\n};
     $t =~ s{(<section[^>]*class="hero-[a-z]+">\s*<div class="container-rh"[^>]*>\n?)(.*?)([ \t]*</div>\s*</section>)}{$1<div class="hero-a">\n<div class="hero-a-texto">\n$2</div>\n$foto</div>\n$3}s
       or push @avisos, "$s: no se ha podido poner la foto en la cabecera"; }

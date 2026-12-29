@@ -10,7 +10,7 @@
 # Debe estar publicado en el servidor; si se borra, IndexNow deja de funcionar.
 use strict;
 use warnings;
-use File::Temp qw(tempfile);
+use IPC::Open2;
 
 my $HOST = 'abogadosyasesoresgranada.es';
 my $BASE = "https://$HOST";
@@ -37,13 +37,19 @@ die "No hay URL que enviar\n" unless @urls;
 my $json = sprintf '{"host":"%s","key":"%s","keyLocation":"%s/%s","urlList":[%s]}',
     $HOST, $key, $BASE, $keyfile, join(',', map { qq{"$_"} } @urls);
 
-my ($tmp, $tmpname) = tempfile(SUFFIX => '.json', UNLINK => 1);
-binmode $tmp, ':encoding(UTF-8)';
-print $tmp $json;
-close $tmp;
-
 print "Enviando ", scalar(@urls), " URL a IndexNow...\n";
-my $code = `curl -s -o /dev/null -w "%{http_code}" -X POST -H "Content-Type: application/json; charset=utf-8" --data-binary "\@$tmpname" https://api.indexnow.org/indexnow`;
+# El JSON va a curl por la entrada estándar, sin archivo temporal: desde Git Bash, el perl de MSYS crea
+# el temporal en /tmp y el curl de Windows no sabe leer esa ruta (falló el 29/12/2026).
+my $pid = open2(my $out, my $in, 'curl', '-s', '-o', '-', '-w', '%{http_code}', '-X', 'POST',
+    '-H', 'Content-Type: application/json; charset=utf-8', '--data-binary', '@-',
+    'https://api.indexnow.org/indexnow');
+binmode $in, ':encoding(UTF-8)';
+print $in $json;
+close $in;
+my $resp = do { local $/; <$out> } // '';
+waitpid $pid, 0;
+my ($code) = $resp =~ /(\d{3})\s*\z/;
+$code //= '';
 my %txt = (
     200 => 'OK: URL recibidas',
     202 => 'Aceptado: la clave se está validando (normal la primera vez)',

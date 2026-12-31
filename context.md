@@ -21,7 +21,7 @@
 
 ### Modelo de honorarios (IVA incluido)
 - 1ª valoración telefónica **gratis** si no hace falta ver documentación.
-- Consulta de estudio documental: **120 € (IVA incluido)**, precio cerrado desde el 20/12/2026 (antes 100 € + IVA), descontables si encarga el asunto. Incluye la viabilidad, la estrategia y el presupuesto por escrito en hoja de encargo.
+- Consulta de estudio documental: **180 € (IVA incluido)** desde el 01/01/2027 (antes 120 € IVA incluido, del 20/12/2026; antes 100 € + IVA), con informe jurídico en PDF, descontables si encarga el asunto. Incluye la viabilidad, la estrategia y el presupuesto por escrito en hoja de encargo.
 - Si el caso no es viable o no compensa, **no se acepta** ("honestidad radical").
 - Hoja de encargo por escrito con honorarios cerrados **por fases**; cada fase se abona antes de iniciarla (desde el 20/12/2026; antes, provisión del 50 % y cuotas). Se firma en el despacho, con cita previa, o a distancia con firma digital.
 - Referencias: contratos desde 200 € (IVA incluido), en función de la complejidad (desde el 20/12/2026; antes desde 100 € + IVA) · detenido 24 h desde 300 € · procedimiento penal desde 1.000 € + IVA · divorcio mutuo acuerdo 1.500 €.
@@ -688,3 +688,10 @@ _(Pendiente de definir con el cliente.)_
   - Civil: «Abogado civil e inmobiliario en Granada: Robledillo & Herrera» (61, sin «Abogados»). Antes «… | Contratos».
   - A juego en cada página: `name` del WebPage (JSON-LD) y `title` de la foto de cabecera. `dateModified` y `lastmod` al 30/12; la «Última actualización» visible no se mueve (el title no es texto visible). Los `og:title` de penal, divorcios, herencias, administrativo y civil eran distintos del title y se quedan. Las otras 12 subpáginas, sin cambios.
   - **Avisado al cliente:** se pierde el gancho tras la barra (en penal, «24 h» y «juicio rápido», que son de sus búsquedas mejor colocadas); administrativo era la única área que ganaba a la home; el cambio mezcla la medición prevista para febrero. Decisión del cliente.
+- **31/12 — consulta de estudio a 180 € (IVA incluido) desde el 01/01/2027, con informe jurídico en PDF. En local, sin commit ni despliegue: falta el visto bueno del cliente.**
+  - **Precio:** «120 €» pasa a «180 €» en 130 menciones de 57 archivos (páginas de servicio, portada, contacto, ficha del abogado, 17 artículos, sus fuentes, el aparcado y `llms.txt`); `price` 180 en la oferta de herencia sin testamento. Sigue descontándose si se encarga el asunto. Los contratos siguen «desde 200 €».
+  - **Informe jurídico en PDF (pedido por el cliente, redacción libre):** la frase común «incluye la viabilidad, la estrategia y el presupuesto por escrito» queda en «incluye un informe jurídico en PDF con la viabilidad y la estrategia, además del presupuesto por escrito» (23 veces: descripción de los datos estructurados de 21 páginas y la pregunta de precio de la portada, visible y JSON-LD); primer punto nuevo en la lista del recuadro de contacto; paso 2 de «Cómo se trabaja su caso» («le envía un informe jurídico en PDF con…»); `llms.txt`. Las menciones cortas de las páginas de servicio no cambian.
+  - **Fechas al 2026-12-31** (día en que se hicieron los cambios; decisión del cliente, en vez del 01/01): `dateModified`, «Última actualización» visible, `article:modified_time` y 38 `lastmod`.
+  - Quitados los dos comentarios de estilos que decían «100€» (administrativo y herencias). Comprobado: ningún «120 €» ni «100 €» en la web; 42 bloques JSON-LD válidos; `blog.pl` y `menu.pl` sin diferencias.
+  - **Pendiente fuera de la web:** ficha de Google, mensajes de WhatsApp y correos del despacho, si citan 120 €.
+  - **Texto junto al formulario (portada y contacto), añadido el 31/12 a petición del cliente:** «…el estudio cuesta 180 € (IVA incluido): incluye un informe jurídico en PDF con la viabilidad de su caso y los honorarios del procedimiento, y se descuenta si después encarga el asunto.»

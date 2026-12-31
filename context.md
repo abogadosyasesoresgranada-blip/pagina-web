@@ -696,3 +696,4 @@ _(Pendiente de definir con el cliente.)_
   - **Pendiente fuera de la web:** ficha de Google, mensajes de WhatsApp y correos del despacho, si citan 120 €.
   - **Texto junto al formulario (portada y contacto), añadido el 31/12 a petición del cliente:** «…el estudio cuesta 180 € (IVA incluido): incluye un informe jurídico en PDF con la viabilidad de su caso y los honorarios del procedimiento, y se descuenta si después encarga el asunto.»
   - **Desplegado el 31/12** (commit d1110d0; backup 20261231-115214, hora UTC), con el visto bueno del cliente. El precio final es **180 €** (el cliente lo subió de 150 € a 180 € antes de publicar). Comprobado en producción: las 39 URL del sitemap, `llms.txt` y `sitemap.xml` son idénticos a los archivos locales y ninguno dice 120 €, 150 € ni 100 € + IVA. **IndexNow enviado** con las 38 URL cambiadas.
+  - **Search Console:** sitemap reenviado por el cliente el 31/12, tras el despliegue.

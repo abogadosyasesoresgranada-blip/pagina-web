@@ -1244,6 +1244,7 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
 <div class="fc-campo"><label for="fc-materia">Materia</label><select id="fc-materia" name="materia"><option value="otra">No lo sé</option><option value="penal">Penal</option><option value="familia">Familia y divorcios</option><option value="herencias">Herencias</option><option value="civil">Civil</option><option value="administrativo">Administrativo</option></select></div>
 <div class="fc-campo fc-ancho"><label for="fc-plazo">¿Tiene alguna citación o plazo con fecha? <span class="fc-opcional">(opcional)</span></label><input id="fc-plazo" maxlength="150" name="plazo" placeholder="Por ejemplo: juicio el 14 de enero" type="text"/></div>
 <div class="fc-campo fc-ancho"><label for="fc-mensaje">Su caso</label><textarea id="fc-mensaje" maxlength="3000" minlength="10" name="mensaje" required="" rows="6"></textarea></div>
+<input name="t" type="hidden" value=""/>
 <div aria-hidden="true" class="fc-trampa"><label for="fc-web">No rellene este campo</label><input autocomplete="off" id="fc-web" name="web" tabindex="-1" type="text"/></div>
 <label class="fc-privacidad"><input name="privacidad" required="" type="checkbox" value="1"/><span>He leído y acepto la <a href="/politica-privacidad/" rel="noopener" target="_blank">política de privacidad</a>.</span></label>
 <p class="fc-legal"><strong>Protección de datos.</strong> Responsable: Fernando José Robledillo Melguizo. Finalidad: atender su consulta y valorar su caso. Legitimación: medidas precontractuales a petición suya. Sus datos no se ceden a terceros, salvo obligación legal. Puede acceder a ellos, rectificarlos y suprimirlos escribiendo a abogadosyasesoresgranada@gmail.com.</p>
@@ -1258,9 +1259,11 @@ a.hero-n-sello:hover, a.hero-n-sello:focus-visible { outline: 2px solid var(--go
   var f = document.getElementById('formulario-home');
   if (!f || !window.fetch || !window.FormData) return; /* sin esto, el formulario se envía de la forma normal */
   var estado = document.getElementById('fc-estado'), boton = f.querySelector('button[type="submit"]');
+  var abierto = Date.now(); /* antispam: segundos entre abrir la página y enviar */
   var fallo = 'No se ha podido enviar la consulta. Llame al 958 19 46 63 o escriba por WhatsApp al 610 18 49 63.';
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (f.elements.t) f.elements.t.value = Math.round((Date.now() - abierto) / 1000);
     boton.disabled = true;
     estado.className = 'fc-estado';
     estado.textContent = 'Enviando…';
